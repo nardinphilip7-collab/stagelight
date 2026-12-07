@@ -6,3 +6,5 @@ db.sqlite3
 _diag*.txt
 _err*.txt
 _diag*.json
+staticfiles/
+media/uploads/
