@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef, useCallback } from "react";
 import {
@@ -130,7 +130,7 @@ export function ReelRecorder({ reelType, onRecordingComplete }: ReelRecorderProp
   };
 
   return (
-    <div className="rounded-2xl overflow-hidden bg-black border border-white/10 relative">
+    <div className="rounded-2xl overflow-hidden bg-black border border-[rgb(var(--as-fg-rgb)/0.1)] relative">
       {/* Camera / Preview viewport */}
       <div className="relative w-full aspect-[9/16] bg-[#0a0a0a] flex items-center justify-center">
         {phase === "done" && previewUrl ? (
@@ -166,7 +166,7 @@ export function ReelRecorder({ reelType, onRecordingComplete }: ReelRecorderProp
           <div className="absolute top-4 right-4">
             <div className="relative w-10 h-10">
               <svg className="w-10 h-10 -rotate-90" viewBox="0 0 36 36">
-                <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="3" />
+                <circle cx="18" cy="18" r="14" fill="none" stroke="rgb(var(--as-fg-rgb)/0.15)" strokeWidth="3" />
                 <circle
                   cx="18" cy="18" r="14"
                   fill="none"
@@ -201,7 +201,7 @@ export function ReelRecorder({ reelType, onRecordingComplete }: ReelRecorderProp
 
         {/* Progress bar */}
         {phase === "recording" && (
-          <div className="h-1 bg-white/10 rounded-full overflow-hidden">
+          <div className="h-1 bg-[rgb(var(--as-fg-rgb)/0.1)] rounded-full overflow-hidden">
             <div
               className="h-full rounded-full transition-all"
               style={{
@@ -224,7 +224,7 @@ export function ReelRecorder({ reelType, onRecordingComplete }: ReelRecorderProp
 
           {phase === "preview" && (
             <>
-              <button onClick={toggleCam} className={`p-2.5 rounded-full ${camEnabled ? "bg-white/10" : "bg-red-500/20"} text-white hover:bg-white/20 transition-colors`}>
+              <button onClick={toggleCam} className={`p-2.5 rounded-full ${camEnabled ? "bg-[rgb(var(--as-fg-rgb)/0.1)]" : "bg-red-500/20"} text-white hover:bg-[rgb(var(--as-fg-rgb)/0.2)] transition-colors`}>
                 {camEnabled ? <Camera className="w-5 h-5" /> : <CameraOff className="w-5 h-5" />}
               </button>
               <button
@@ -233,7 +233,7 @@ export function ReelRecorder({ reelType, onRecordingComplete }: ReelRecorderProp
               >
                 <div className="w-5 h-5 rounded-full bg-white" />
               </button>
-              <button onClick={toggleMic} className={`p-2.5 rounded-full ${micEnabled ? "bg-white/10" : "bg-red-500/20"} text-white hover:bg-white/20 transition-colors`}>
+              <button onClick={toggleMic} className={`p-2.5 rounded-full ${micEnabled ? "bg-[rgb(var(--as-fg-rgb)/0.1)]" : "bg-red-500/20"} text-white hover:bg-[rgb(var(--as-fg-rgb)/0.2)] transition-colors`}>
                 {micEnabled ? <Mic className="w-5 h-5" /> : <MicOff className="w-5 h-5" />}
               </button>
             </>
@@ -241,7 +241,7 @@ export function ReelRecorder({ reelType, onRecordingComplete }: ReelRecorderProp
 
           {phase === "recording" && (
             <>
-              <button onClick={toggleCam} className={`p-2.5 rounded-full ${camEnabled ? "bg-white/10" : "bg-red-500/20"} text-white hover:bg-white/20 transition-colors`}>
+              <button onClick={toggleCam} className={`p-2.5 rounded-full ${camEnabled ? "bg-[rgb(var(--as-fg-rgb)/0.1)]" : "bg-red-500/20"} text-white hover:bg-[rgb(var(--as-fg-rgb)/0.2)] transition-colors`}>
                 {camEnabled ? <Camera className="w-5 h-5" /> : <CameraOff className="w-5 h-5" />}
               </button>
               <button
@@ -250,7 +250,7 @@ export function ReelRecorder({ reelType, onRecordingComplete }: ReelRecorderProp
               >
                 <Square className="w-6 h-6 text-white fill-white" />
               </button>
-              <button onClick={toggleMic} className={`p-2.5 rounded-full ${micEnabled ? "bg-white/10" : "bg-red-500/20"} text-white hover:bg-white/20 transition-colors`}>
+              <button onClick={toggleMic} className={`p-2.5 rounded-full ${micEnabled ? "bg-[rgb(var(--as-fg-rgb)/0.1)]" : "bg-red-500/20"} text-white hover:bg-[rgb(var(--as-fg-rgb)/0.2)] transition-colors`}>
                 {micEnabled ? <Mic className="w-5 h-5" /> : <MicOff className="w-5 h-5" />}
               </button>
             </>
@@ -258,7 +258,7 @@ export function ReelRecorder({ reelType, onRecordingComplete }: ReelRecorderProp
 
           {phase === "done" && (
             <div className="flex items-center gap-3">
-              <button onClick={reset} className="px-4 py-2 rounded-full bg-white/10 text-white text-sm hover:bg-white/20 transition-colors">
+              <button onClick={reset} className="px-4 py-2 rounded-full bg-[rgb(var(--as-fg-rgb)/0.1)] text-white text-sm hover:bg-[rgb(var(--as-fg-rgb)/0.2)] transition-colors">
                 Re-record
               </button>
               <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-semibold">

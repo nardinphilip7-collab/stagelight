@@ -12,7 +12,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -42,180 +41,127 @@ export default function LoginPage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{__html: `
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;600&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap');
 
-        .font-syne { font-family: 'Syne', sans-serif; }
-        .font-outfit { font-family: 'Outfit', sans-serif; }
+        .login-display { font-family: 'Syne', sans-serif; }
+        .login-body { font-family: 'Hanken Grotesk', sans-serif; }
 
-        .material-symbols-outlined {
-            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+        .gallery-shadow-l1 {
+            box-shadow: 0px 2px 4px rgba(0,0,0,0.02), 0px 1px 2px rgba(0,0,0,0.03);
         }
-        .glass-input {
-            background: rgba(10, 10, 11, 0.7);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
+        .login-spotlight-accent {
+            height: 4px;
+            width: 64px;
+            background-color: #ffd700;
+            margin-top: 8px;
         }
-        .glass-input:focus {
-            border-color: #ffd700;
-            box-shadow: inset 0 0 8px rgba(255, 215, 0, 0.2);
-            outline: none;
-        }
-        .spotlight-glow {
-            box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
-        }
-        .spotlight-hover:hover {
-            box-shadow: 0 0 35px rgba(255, 215, 0, 0.3);
-            transform: scale(1.02);
-        }
+        /* Preserved: current left-column image + dark-fade gradient */
         .split-screen-image {
             background-image: linear-gradient(to right, rgba(10, 10, 11, 0) 60%, rgba(10, 10, 11, 1) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfKbbwF3xaG_Hk900aFHQokCK42ybO9fzDYiqRx_Js9sA7omSqK80geg5NEqPDPidXTkfk2wUgHSBFfJ2RX5RtpCwhVoYfxIUM8HZjBquaWss7fzKXT_AlX-ZxfZRWszZ90qhqoZPZQr0YFFaqNM_6_YqN8NRMrCUZFe0vsOzL3vFcghvNmHiF3zZcYNIHID7HWt3GlzqOQEvKBZvotBvDmq4Ls2graZiy0lGqbsXd7Tkh1LzhJeacuSmxhd5s_n4mCQW0QuEjGYiv');
             background-size: cover;
             background-position: center;
         }
-        /* Custom scrollbar for premium feel */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0A0A0B;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #353436;
-            border-radius: 10px;
-        }
       `}} />
 
-      <div className="bg-[var(--as-bg)] text-[var(--as-text)] font-outfit text-[16px] leading-[1.6] selection:bg-[#ffd700] selection:text-[#705e00] min-h-screen">
-        <main className="flex min-h-screen w-full">
-          {/* Left Side: Cinematic High-Impact Image */}
-          <section className="hidden lg:block lg:w-1/2 relative overflow-hidden group sticky top-0 h-screen">
-            <div className="absolute inset-0 split-screen-image transition-transform duration-700 group-hover:scale-105"></div>
-            {/* Branding Overlay for Desktop */}
-            <div className="absolute bottom-[64px] left-[64px] z-10 max-w-lg">
-              <h1 className="font-syne text-[64px] leading-[1.1] tracking-[-0.02em] font-extrabold text-[#fff6df] mb-[8px] drop-shadow-2xl">
-                Where the Vision <br /> Takes Center Stage.
-              </h1>
-              <p className="font-outfit text-[18px] leading-[1.6] text-[#d0c6ab] max-w-sm">
-                Enter the production ecosystem designed for industry leaders and rising talent.
-              </p>
+      <div className="login-body bg-[#f8f9fa] text-[#191c1d] min-h-screen flex flex-col overflow-x-hidden">
+        {/* TopNavBar */}
+        <header className="w-full bg-[#f8f9fa] z-50">
+          <div className="flex justify-between items-center w-full px-5 md:px-16 py-2 max-w-[1440px] mx-auto">
+            <div className="login-display text-[24px] leading-[32px] font-bold text-[#191c1d] tracking-tighter">StageLight</div>
+            <div className="flex gap-6 items-center">
+              <Link className="login-body text-[14px] font-semibold tracking-[0.05em] text-[#5f5e5e] hover:text-[#705d00] transition-colors duration-300" href="#">Help Center</Link>
+              <Link className="bg-[#ffd700] text-[#705e00] login-body text-[14px] font-semibold tracking-[0.05em] px-6 py-2 rounded-[0.125rem] active:opacity-80 transition-all duration-200" href="/register">Join Now</Link>
             </div>
-            {/* Spotlight Rim Light Effect */}
-            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_30%,_rgba(255,215,0,0.05)_0%,_transparent_50%)]"></div>
+          </div>
+        </header>
+
+        <main className="flex-grow flex flex-col md:flex-row min-h-0">
+          {/* Visual Column (preserved current image + gradient) */}
+          <section className="hidden md:block md:w-1/2 relative overflow-hidden group">
+            <div className="absolute inset-0 split-screen-image transition-transform duration-700 group-hover:scale-105"></div>
+            <div className="absolute bottom-16 left-16 z-10 max-w-lg">
+              <h2 className="login-display text-[40px] leading-[1.1] tracking-[-0.01em] font-bold text-white drop-shadow-2xl">
+                Where the Vision<br />Takes Center Stage.
+              </h2>
+              <div className="login-spotlight-accent"></div>
+            </div>
+            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_30%,_rgba(112,93,0,0.05)_0%,_transparent_50%)]"></div>
           </section>
-          
-          {/* Right Side: Dark Charcoal Form Container */}
-          <section className="w-full lg:w-1/2 flex items-center justify-center bg-[#0e0e0f] px-[20px] md:px-[64px] relative py-12 min-h-screen">
-            {/* Atmospheric Glow Background */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#ffd700]/5 blur-[120px] rounded-full pointer-events-none"></div>
-            <div className="w-full max-w-md z-10">
-              {/* Header / Logo */}
-              <div className="mb-12 flex flex-col items-start">
-                <div className="flex items-center gap-3 mb-8 group cursor-pointer">
-                  <div className="w-10 h-10 bg-[#ffd700] rounded flex items-center justify-center spotlight-glow transition-transform group-hover:rotate-12">
-                    <span className="material-symbols-outlined text-[#705e00]" style={{ fontVariationSettings: "'FILL' 1" }}>movie_filter</span>
-                  </div>
-                  <span className="font-syne text-[32px] font-bold text-[#fff6df] tracking-tighter">StageLight</span>
-                </div>
-                <h2 className="font-syne text-[32px] leading-[1.3] font-bold text-[var(--as-text)] mb-2">Welcome Back</h2>
-                <p className="font-outfit text-[16px] leading-[1.6] text-[#d0c6ab]">Sign in to your production dashboard.</p>
+
+          {/* Login Column */}
+          <section className="w-full md:w-1/2 flex items-center justify-center bg-[#f8f9fa] px-6 md:px-0">
+            <div className="w-full max-w-md p-6 md:p-16">
+              <div className="mb-12">
+                <h1 className="login-display text-[40px] leading-[48px] font-bold text-[#191c1d] mb-2">Sign In</h1>
+                <div className="login-spotlight-accent"></div>
+                <p className="login-body text-[16px] leading-[24px] text-[#5f5e5e] mt-6">Welcome back to the industry&apos;s premier creative network.</p>
               </div>
 
-              {/* Login Form */}
               <form className="space-y-6" onSubmit={handleSubmit}>
-                {/* Email Field */}
-                <div className="space-y-2 relative">
-                  <label className="font-outfit text-[14px] leading-[1.2] tracking-[0.05em] font-semibold text-[#d0c6ab] block uppercase" htmlFor="email">Email Address</label>
-                  <div className="relative group">
-                    <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#4d4732] text-base">mail</span>
-                    <input 
-                      className="glass-input w-full h-14 pl-12 pr-4 rounded-lg text-[var(--as-text)] placeholder:text-[#4d4732]/50" 
-                      id="email" 
-                      name="email" 
-                      placeholder="producer@stagelight.com" 
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      onFocus={(e) => e.target.parentElement?.classList.add('scale-[1.01]')}
-                      onBlur={(e) => e.target.parentElement?.classList.remove('scale-[1.01]')}
-                    />
-                  </div>
+                <div>
+                  <label className="block login-body text-[14px] font-semibold tracking-[0.05em] text-[#5f5e5e] mb-2" htmlFor="email">Professional Email</label>
+                  <input
+                    className="w-full bg-white border-0 gallery-shadow-l1 focus:ring-1 focus:ring-[#191c1d] rounded-[0.125rem] p-4 text-[#191c1d] outline-none transition-all duration-200"
+                    id="email"
+                    name="email"
+                    placeholder="name@studio.com"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
                 </div>
-
-                {/* Password Field */}
-                <div className="space-y-2 relative">
-                  <label className="font-outfit text-[14px] leading-[1.2] tracking-[0.05em] font-semibold text-[#d0c6ab] block uppercase mb-2" htmlFor="password">Password</label>
-                  <div className="relative group">
-                    <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#4d4732] text-base">lock</span>
-                    <input 
-                      className="glass-input w-full h-14 pl-12 pr-12 rounded-lg text-[var(--as-text)] placeholder:text-[#4d4732]/50" 
-                      id="password" 
-                      name="password" 
-                      placeholder="••••••••" 
-                      type={showPassword ? "text" : "password"}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      required
-                      onFocus={(e) => e.target.parentElement?.classList.add('scale-[1.01]')}
-                      onBlur={(e) => e.target.parentElement?.classList.remove('scale-[1.01]')}
-                    />
-                    <button 
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4d4732] hover:text-[var(--as-text)] transition-colors" 
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      <span className="material-symbols-outlined text-base">{showPassword ? "visibility_off" : "visibility"}</span>
-                    </button>
+                <div>
+                  <div className="flex justify-between items-center mb-2">
+                    <label className="block login-body text-[14px] font-semibold tracking-[0.05em] text-[#5f5e5e]" htmlFor="password">Password</label>
+                    <Link className="login-body text-[12px] font-medium text-[#705d00] hover:underline" href="#">Forgot Password?</Link>
                   </div>
-                </div>
-
-                {/* Stay Signed In */}
-                <div className="flex items-center gap-3 group cursor-pointer relative">
-                  <div className="relative flex items-center">
-                    <input className="peer appearance-none w-5 h-5 border border-[#4d4732] rounded bg-transparent checked:bg-[#ffd700] checked:border-[#ffd700] transition-all cursor-pointer" id="remember" type="checkbox" />
-                    <span className="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#705e00] opacity-0 peer-checked:opacity-100 text-[16px] pointer-events-none" style={{ fontVariationSettings: "'wght' 700" }}>check</span>
-                  </div>
-                  <label className="font-outfit text-[16px] leading-[1.6] text-[#d0c6ab] group-hover:text-[var(--as-text)] cursor-pointer transition-colors select-none" htmlFor="remember">Remember this device</label>
+                  <input
+                    className="w-full bg-white border-0 gallery-shadow-l1 focus:ring-1 focus:ring-[#191c1d] rounded-[0.125rem] p-4 text-[#191c1d] outline-none transition-all duration-200"
+                    id="password"
+                    name="password"
+                    placeholder="••••••••"
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
                 </div>
 
                 {error && (
-                  <div className="text-red-500 text-sm">{error}</div>
+                  <div className="login-body text-[14px] text-[#ba1a1a]">{error}</div>
                 )}
 
-                {/* Action Button */}
-                <div className="pt-4">
-                  <button 
-                    disabled={loading}
-                    className="w-full h-14 bg-[#ffd700] text-[#221b00] font-outfit text-[14px] leading-[1.2] tracking-[0.05em] font-semibold rounded-lg spotlight-hover transition-all duration-300 flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed"
-                    type="submit"
-                  >
-                    {loading ? "Signing In..." : "Sign In"}
-                    {!loading && <span className="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>}
-                  </button>
-                </div>
+                <button
+                  className="w-full bg-[#ffd700] text-[#705e00] login-body text-[14px] font-bold tracking-wider py-4 rounded-[0.125rem] hover:bg-[#ebc700] transition-colors duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
+                  type="submit"
+                  disabled={loading}
+                >
+                  {loading ? "SIGNING IN…" : "SIGN IN"}
+                </button>
               </form>
 
-              {/* Footer Links */}
               <div className="mt-12 text-center">
-                <p className="font-outfit text-[16px] leading-[1.6] text-[#d0c6ab]">
-                  New to StageLight? 
-                  <Link className="text-[#fff6df] font-semibold hover:underline decoration-[#fff6df]/30 underline-offset-4 transition-all ml-1" href="/register">Join Now</Link>
+                <p className="login-body text-[16px] leading-[24px] text-[#5f5e5e]">
+                  New to StageLight?
+                  <Link className="text-[#705d00] font-semibold hover:underline ml-1" href="/register">Request an Invite</Link>
                 </p>
-              </div>
-
-              {/* Small Brand Footnote */}
-              <div className="mt-24 pt-8 border-t border-[#4d4732]/10 flex flex-col sm:flex-row justify-between items-center gap-4 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-                <span className="font-outfit font-semibold text-[10px] uppercase tracking-[0.2em] text-[#d0c6ab]">© 2024 StageLight Entertainment</span>
-                <div className="flex gap-6">
-                  <a className="font-outfit font-semibold text-[10px] uppercase tracking-[0.2em] hover:text-[#fff6df] transition-colors" href="#">Privacy</a>
-                  <a className="font-outfit font-semibold text-[10px] uppercase tracking-[0.2em] hover:text-[#fff6df] transition-colors" href="#">Terms</a>
-                </div>
               </div>
             </div>
           </section>
         </main>
+
+        {/* Footer */}
+        <footer className="w-full bg-[#f8f9fa]">
+          <div className="flex flex-col md:flex-row justify-between items-center w-full px-5 md:px-16 py-6 max-w-[1440px] mx-auto border-t border-[#e1e3e4]">
+            <div className="login-body text-[12px] text-[#5f5e5e]">© 2024 StageLight International. All rights reserved.</div>
+            <div className="flex gap-6 mt-4 md:mt-0">
+              <Link className="login-body text-[12px] text-[#5f5e5e] hover:text-[#705d00] underline transition-all duration-200" href="/privacy">Privacy Policy</Link>
+              <Link className="login-body text-[12px] text-[#5f5e5e] hover:text-[#705d00] underline transition-all duration-200" href="/terms">Terms of Service</Link>
+              <Link className="login-body text-[12px] text-[#5f5e5e] hover:text-[#705d00] underline transition-all duration-200" href="#">Contact</Link>
+            </div>
+          </div>
+        </footer>
       </div>
     </>
   );

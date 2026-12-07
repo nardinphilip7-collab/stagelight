@@ -21,7 +21,7 @@ from .models import (
     BookingOffer, Follow, SubscriptionTier, Report, Block,
     ArtistProfile, Credit, UnionAffiliation, SkillEntry, Reel, ReelStats, ReelLike, ReelComment, ArtStagePost,
     PostStats, PostLike, PostSave, ReelSave, LiveStream, LiveChatMessage, Duet, AvailabilityWindow, Event, EventTicket, Endorsement,
-    AuditionSlot, ApplicationAuditLog, CallbackRound,
+    AuditionSlot, ApplicationAuditLog, CallbackRound, CastingSession, CastingQueueEntry, CastingChatMessage,
 )
 from .serializers import (
     TalentSerializer, OpportunitySerializer, ApplicationSerializer,
@@ -34,6 +34,7 @@ from .serializers import (
     ReelCommentSerializer, ArtStagePostSerializer, LiveStreamSerializer, LiveChatMessageSerializer, DuetSerializer, AvailabilityWindowSerializer,
     EventSerializer, EventTicketSerializer, EndorsementSerializer,
     AuditionSlotSerializer, ApplicationAuditLogSerializer, CallbackRoundSerializer,
+    CastingSessionSerializer, CastingQueueEntrySerializer, CastingChatMessageSerializer,
 )
 
 _GRADIENTS = [
@@ -1684,3 +1685,195 @@ class CallbackRoundViewSet(viewsets.ModelViewSet):
         if app.opportunity.owner != self.request.user:
             raise PermissionDenied('Only the opportunity owner can create callback rounds.')
         serializer.save(opportunity=app.opportunity)
+
+
+class OpportunityCastingView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self, opp_id):
+        try:
+            opp = Opportunity.objects.get(pk=opp_id)
+            return opp
+        except Opportunity.DoesNotExist:
+            from rest_framework.exceptions import NotFound
+            raise NotFound('Opportunity not found.')
+
+    def get(self, request, opp_id):
+        opp = self.get_object(opp_id)
+        session, _ = CastingSession.objects.get_or_create(opportunity=opp)
+        return Response(CastingSessionSerializer(session).data)
+
+    def post(self, request, opp_id):
+        opp = self.get_object(opp_id)
+        if opp.owner != request.user:
+            raise PermissionDenied('Only the opportunity owner can modify the casting session.')
+        session, _ = CastingSession.objects.get_or_create(opportunity=opp)
+        session.is_active = True
+        session.save(update_fields=['is_active'])
+        return Response(CastingSessionSerializer(session).data)
+
+    def delete(self, request, opp_id):
+        opp = self.get_object(opp_id)
+        if opp.owner != request.user:
+            raise PermissionDenied('Only the opportunity owner can modify the casting session.')
+        session, _ = CastingSession.objects.get_or_create(opportunity=opp)
+        session.is_active = False
+        session.current_performer = None
+        session.save(update_fields=['is_active', 'current_performer'])
+        session.queue_entries.all().delete()
+        return Response(CastingSessionSerializer(session).data)
+
+
+class OpportunityCastingQueueView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get_session(self, opp_id):
+        try:
+            opp = Opportunity.objects.get(pk=opp_id)
+            session, _ = CastingSession.objects.get_or_create(opportunity=opp)
+            return session
+        except Opportunity.DoesNotExist:
+            from rest_framework.exceptions import NotFound
+            raise NotFound('Opportunity not found.')
+
+    def get(self, request, opp_id):
+        session = self.get_session(opp_id)
+        entries = session.queue_entries.all()
+        return Response(CastingQueueEntrySerializer(entries, many=True).data)
+
+    def post(self, request, opp_id):
+        session = self.get_session(opp_id)
+        action = request.data.get('action')
+        
+        talent = Talent.objects.filter(owner=request.user).first()
+        if not talent:
+            return Response({'detail': 'You need a talent profile to join the casting queue.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if action == 'join':
+            entry, created = CastingQueueEntry.objects.get_or_create(session=session, talent=talent)
+            return Response(CastingQueueEntrySerializer(entry).data, status=status.HTTP_201_CREATED)
+        elif action == 'leave':
+            CastingQueueEntry.objects.filter(session=session, talent=talent).delete()
+            return Response({'detail': 'Left the queue successfully.'}, status=status.HTTP_200_OK)
+        else:
+            return Response({'detail': 'Invalid action. Must be join or leave.'}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class BringToStageView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, opp_id):
+        try:
+            opp = Opportunity.objects.get(pk=opp_id)
+        except Opportunity.DoesNotExist:
+            from rest_framework.exceptions import NotFound
+            raise NotFound('Opportunity not found.')
+
+        if opp.owner != request.user:
+            raise PermissionDenied('Only the opportunity owner can modify the stage.')
+
+        session, _ = CastingSession.objects.get_or_create(opportunity=opp)
+        talent_id = request.data.get('talent_id')
+        if not talent_id:
+            return Response({'detail': 'talent_id is required.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            talent = Talent.objects.get(pk=talent_id)
+        except Talent.DoesNotExist:
+            return Response({'detail': 'Talent not found.'}, status=status.HTTP_404_NOT_FOUND)
+
+        session.current_performer = talent
+        session.save(update_fields=['current_performer'])
+        return Response(CastingSessionSerializer(session).data)
+
+
+class RemoveFromStageView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, opp_id):
+        try:
+            opp = Opportunity.objects.get(pk=opp_id)
+        except Opportunity.DoesNotExist:
+            from rest_framework.exceptions import NotFound
+            raise NotFound('Opportunity not found.')
+
+        if opp.owner != request.user:
+            raise PermissionDenied('Only the opportunity owner can modify the stage.')
+
+        session, _ = CastingSession.objects.get_or_create(opportunity=opp)
+        
+        # Remove active performer from queue as well since their performance is done
+        if session.current_performer:
+            session.queue_entries.filter(talent=session.current_performer).delete()
+
+        session.current_performer = None
+        session.save(update_fields=['current_performer'])
+        return Response(CastingSessionSerializer(session).data)
+
+
+class SubmitCastingReviewView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, opp_id):
+        try:
+            opp = Opportunity.objects.get(pk=opp_id)
+        except Opportunity.DoesNotExist:
+            from rest_framework.exceptions import NotFound
+            raise NotFound('Opportunity not found.')
+
+        if opp.owner != request.user:
+            raise PermissionDenied('Only the opportunity owner can submit casting reviews.')
+
+        talent_id = request.data.get('talent_id')
+        if not talent_id:
+            return Response({'detail': 'talent_id is required.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            app = Application.objects.get(opportunity=opp, talent_id=talent_id)
+        except Application.DoesNotExist:
+            return Response({'detail': 'Application not found.'}, status=status.HTTP_404_NOT_FOUND)
+
+        rating = request.data.get('rating')
+        notes = request.data.get('notes')
+        stage = request.data.get('stage')
+
+        if rating is not None:
+            try:
+                app.star_rating = int(rating)
+            except (ValueError, TypeError):
+                pass
+        
+        if notes is not None:
+            app.notes = str(notes).strip()
+
+        if stage in [choice[0] for choice in Application.STAGE_CHOICES]:
+            app.stage = stage
+
+        app.save()
+        return Response(ApplicationSerializer(app).data)
+
+
+class CastingChatView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get_session(self, opp_id):
+        try:
+            opp = Opportunity.objects.get(pk=opp_id)
+            session, _ = CastingSession.objects.get_or_create(opportunity=opp)
+            return session
+        except Opportunity.DoesNotExist:
+            from rest_framework.exceptions import NotFound
+            raise NotFound('Opportunity not found.')
+
+    def get(self, request, opp_id):
+        session = self.get_session(opp_id)
+        msgs = session.chat_messages.all()[:100]
+        return Response(CastingChatMessageSerializer(msgs, many=True).data)
+
+    def post(self, request, opp_id):
+        session = self.get_session(opp_id)
+        text = (request.data.get('text') or '').strip()
+        if not text:
+            return Response({'detail': 'Message text is required.'}, status=status.HTTP_400_BAD_REQUEST)
+        msg = CastingChatMessage.objects.create(session=session, user=request.user, text=text)
+        return Response(CastingChatMessageSerializer(msg).data, status=status.HTTP_201_CREATED)

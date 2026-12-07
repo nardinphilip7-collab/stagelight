@@ -1,5 +1,6 @@
 import { useProfile } from "../ProfileContext";
 import { Input } from "@/components/ui/input";
+import { Trash2 } from "lucide-react";
 
 export function AvailabilitySection() {
   const { availabilityStatus, setAvailabilityStatus, availabilityUntil, setAvailabilityUntil, availWindows, addAvailWindow, removeAvailWindow, addingWindow, setAddingWindow, newWindow, setNewWindow, savingWindow, windowSaveError } = useProfile();
@@ -115,7 +116,7 @@ export function AvailabilitySection() {
                     {w.note && <p className="text-xs text-muted-foreground">{w.note}</p>}
                   </div>
                   <button onClick={() => removeAvailWindow(w.id)} className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-md transition-colors">
-                    <span className="material-symbols-outlined text-lg">delete</span>
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               ))}

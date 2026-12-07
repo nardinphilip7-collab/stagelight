@@ -25,7 +25,7 @@ import { apiClient } from "@/lib/api";
 import { getUser } from "@/lib/auth";
 import { uploadFile } from "@/lib/upload";
 
-/* ═══════════════════════════════ TYPES ════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• TYPES â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 interface FeedItem {
   id: string;
   author_name: string;
@@ -96,7 +96,7 @@ function formatTimeAgo(timeString: string) {
   return `${diffInYears}y ago`;
 }
 
-/* ═══════════════ SHARED UI (ArtStage styled) ═════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• SHARED UI (ArtStage styled) â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function Pill({ children, active = false }: { children: React.ReactNode; active?: boolean }) {
   return (
     <span className={`as-pill ${active ? '!bg-[var(--as-accent)] !text-white !border-[var(--as-accent)]' : ''}`}>
@@ -106,7 +106,7 @@ function Pill({ children, active = false }: { children: React.ReactNode; active?
 }
 
 
-/* ═══════════════ ANALYTICS MINI PANEL ════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• ANALYTICS MINI PANEL â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function MiniAnalyticsPanel({ profileViews }: { profileViews: number | null }) {
   return (
     <div className="as-surface rounded-lg p-5">
@@ -118,12 +118,12 @@ function MiniAnalyticsPanel({ profileViews }: { profileViews: number | null }) {
         <Pill>Only you</Pill>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div className="bg-[rgba(255,255,255,0.05)] rounded-lg p-3 text-center border border-[var(--as-border)]">
+        <div className="bg-[rgb(var(--as-fg-rgb)/0.05)] rounded-lg p-3 text-center border border-[var(--as-border)]">
           <Users className="w-4 h-4 as-accent mx-auto mb-1" />
           <p className="text-xl font-bold as-text">{profileViews !== null ? profileViews : '—'}</p>
           <p className="text-[10px] as-text-muted">Profile views</p>
         </div>
-        <div className="bg-[rgba(255,255,255,0.05)] rounded-lg p-3 text-center border border-[var(--as-border)]">
+        <div className="bg-[rgb(var(--as-fg-rgb)/0.05)] rounded-lg p-3 text-center border border-[var(--as-border)]">
           <Eye className="w-4 h-4 as-accent mx-auto mb-1" />
           <p className="text-xl font-bold as-text">—</p>
           <p className="text-[10px] as-text-muted">Post reach</p>
@@ -133,7 +133,7 @@ function MiniAnalyticsPanel({ profileViews }: { profileViews: number | null }) {
   );
 }
 
-/* ─── Component ───────────────────────────────────────────────────── */
+/* â”€â”€â”€ Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 export default function FeedPage() {
   const router = useRouter();
   const currentUser = getUser();
@@ -182,7 +182,7 @@ export default function FeedPage() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const postImgInputRef = useRef<HTMLInputElement>(null);
 
-  /* ── Initial load ── */
+  /* â”€â”€ Initial load â”€â”€ */
   useEffect(() => {
     if (!currentUser) { router.replace("/login"); return; }
     setIsMounted(true);
@@ -221,7 +221,7 @@ export default function FeedPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /* ── Toggle Like ── */
+  /* â”€â”€ Toggle Like â”€â”€ */
   const handleLike = useCallback(async (postId: string) => {
     const wasLiked = likedPosts.has(postId);
 
@@ -258,7 +258,7 @@ export default function FeedPage() {
     }
   }, [likedPosts]);
 
-  /* ── Load Comments ── */
+  /* â”€â”€ Load Comments â”€â”€ */
   const loadComments = useCallback(async (postId: string) => {
     if (comments[postId]) return;
     setCommentLoading(prev => new Set(prev).add(postId));
@@ -276,7 +276,7 @@ export default function FeedPage() {
     }
   }, [comments]);
 
-  /* ── Toggle comment section ── */
+  /* â”€â”€ Toggle comment section â”€â”€ */
   const toggleComments = useCallback((postId: string) => {
     setExpandedComments(prev => {
       const next = new Set(prev);
@@ -290,7 +290,7 @@ export default function FeedPage() {
     });
   }, [loadComments]);
 
-  /* ── Submit Comment ── */
+  /* â”€â”€ Submit Comment â”€â”€ */
   const handleCommentSubmit = useCallback(async (postId: string) => {
     const text = (commentInputs[postId] ?? '').trim();
     if (!text) return;
@@ -320,7 +320,7 @@ export default function FeedPage() {
     }
   }, [commentInputs]);
 
-  /* ── Upload images for quick-post ── */
+  /* â”€â”€ Upload images for quick-post â”€â”€ */
   async function handlePostImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? []);
     if (!files.length || postImages.length >= 4) return;
@@ -336,7 +336,7 @@ export default function FeedPage() {
     }
   }
 
-  /* ── Save / bookmark post ── */
+  /* â”€â”€ Save / bookmark post â”€â”€ */
   function handleSave(postId: string) {
     setSavedPosts(prev => {
       const next = new Set(prev);
@@ -346,7 +346,7 @@ export default function FeedPage() {
     });
   }
 
-  /* ── Repost ── */
+  /* â”€â”€ Repost â”€â”€ */
   async function handleRepostSubmit(postId: string, text: string) {
     setReposting(true);
     try {
@@ -371,7 +371,7 @@ export default function FeedPage() {
     }
   }
 
-  /* ── Create Post ── */
+  /* â”€â”€ Create Post â”€â”€ */
   async function handlePost(e: React.FormEvent) {
     e.preventDefault();
     if (!postText.trim()) return;
@@ -394,7 +394,7 @@ export default function FeedPage() {
     }
   }
 
-  /* ── Derived display values ── */
+  /* â”€â”€ Derived display values â”€â”€ */
   const fallbackLetter = isMounted
     ? (myProfile?.name ?? currentUser?.email ?? 'U').slice(0, 1).toUpperCase()
     : 'U';
@@ -409,15 +409,15 @@ export default function FeedPage() {
     ? (myProfile?.id ? `/profile/${myProfile.id}` : isHirerUser ? '/profile/hirer' : '#')
     : '#';
 
-  /* ── Render ── */
+  /* â”€â”€ Render â”€â”€ */
   return (
-    <div className="artstage artstage-dark pt-6 pb-10 px-4 max-w-6xl mx-auto flex flex-col md:flex-row gap-6">
+    <div className="artstage artstage-dark as-grain pt-6 pb-10 px-4 max-w-6xl mx-auto flex flex-col md:flex-row gap-6">
 
-      {/* ── Left Sidebar ── */}
+      {/* â”€â”€ Left Sidebar â”€â”€ */}
       <div className="hidden md:block w-64 shrink-0 space-y-4">
         {/* Profile card */}
         <div className="as-surface rounded-xl overflow-hidden">
-          <div className="h-20 bg-gradient-to-r from-[var(--as-accent)]/30 to-[rgba(255,255,255,0.04)] relative">
+          <div className="h-20 bg-gradient-to-r from-[var(--as-accent)]/30 to-[rgb(var(--as-fg-rgb)/0.04)] relative">
             <div className="absolute -bottom-9 left-1/2 -translate-x-1/2 w-18 h-18 rounded-xl border-2 border-[var(--as-border)] bg-[var(--as-surface)] overflow-hidden shadow-sm">
               {myProfile?.avatar ? (
                 <img src={myProfile.avatar} alt={myProfile.name} className="w-full h-full object-cover" />
@@ -436,7 +436,7 @@ export default function FeedPage() {
             </Link>
             <p className="text-xs as-text-muted mt-1">{displayRole}</p>
           </div>
-          <div className="py-3 px-4 hover:bg-[rgba(255,255,255,0.06)] cursor-pointer text-xs font-medium as-text-muted flex justify-between">
+          <div className="py-3 px-4 hover:bg-[rgb(var(--as-fg-rgb)/0.06)] cursor-pointer text-xs font-medium as-text-muted flex justify-between">
             <span>Followers</span>
             <span className="as-accent font-semibold">{myProfile?.followers?.toLocaleString() ?? '—'}</span>
           </div>
@@ -446,7 +446,7 @@ export default function FeedPage() {
         <MiniAnalyticsPanel profileViews={profileViews} />
       </div>
 
-      {/* ── Main Feed ── */}
+      {/* â”€â”€ Main Feed â”€â”€ */}
       <div className="flex-1 max-w-2xl space-y-5">
 
         {/* Create Post */}
@@ -474,12 +474,12 @@ export default function FeedPage() {
                   onChange={e => setPostText(e.target.value)}
                   rows={3}
                   placeholder="Share what's on your mind..."
-                  className="w-full bg-[rgba(255,255,255,0.05)] border border-[var(--as-border)] rounded-xl px-4 py-3 text-sm as-text placeholder:as-text-muted outline-none focus:border-[var(--as-accent)] focus:ring-1 focus:ring-[var(--as-accent)]/20 resize-none"
+                  className="w-full bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[var(--as-border)] rounded-xl px-4 py-3 text-sm as-text placeholder:as-text-muted outline-none focus:border-[var(--as-accent)] focus:ring-1 focus:ring-[var(--as-accent)]/20 resize-none"
                 />
                 {postImages.length > 0 && (
                   <div className={`grid gap-1 rounded-xl overflow-hidden ${postImages.length === 1 ? '' : 'grid-cols-2'}`}>
                     {postImages.map((url, i) => (
-                      <div key={i} className="relative aspect-square bg-[#201f20]">
+                      <div key={i} className="relative aspect-square bg-[var(--as-surface-2)]">
                         <img src={url} alt="" className="w-full h-full object-cover" />
                         <button
                           type="button"
@@ -548,7 +548,7 @@ export default function FeedPage() {
             No posts yet. Be the first to post!
           </div>
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-5 as-stagger relative z-[1]">
             {feedData.map((post) => {
               const isLiked = likedPosts.has(post.id);
               const isSaved = savedPosts.has(post.id);
@@ -594,7 +594,7 @@ export default function FeedPage() {
                           <span className="text-[10px] as-text-muted tracking-wider block mt-0.5">{formatTimeAgo(post.created_at || post.time)}</span>
                         </div>
                       </div>
-                      <button className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[rgba(255,255,255,0.06)] transition-colors as-text-muted">
+                      <button className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[rgb(var(--as-fg-rgb)/0.06)] transition-colors as-text-muted">
                         <MoreHorizontal className="w-4 h-4" />
                       </button>
                     </div>
@@ -615,7 +615,7 @@ export default function FeedPage() {
 
                   {/* Media or Embedded Repost */}
                   {post.repost_of_detail ? (
-                    <div className="mx-4 mb-3 mt-1 border border-[var(--as-border)] rounded-xl overflow-hidden bg-[rgba(255,255,255,0.02)]">
+                    <div className="mx-4 mb-3 mt-1 border border-[var(--as-border)] rounded-xl overflow-hidden bg-[rgb(var(--as-fg-rgb)/0.02)]">
                       <div className="flex items-start p-3 gap-3">
                         <div className="w-10 h-10 rounded-xl overflow-hidden bg-[var(--as-border)] flex items-center justify-center">
                           {post.repost_of_detail.author_avatar ? (
@@ -639,7 +639,7 @@ export default function FeedPage() {
                       )}
 
                       {post.repost_of_detail.attachments && post.repost_of_detail.attachments.length > 0 && (
-                        <div className={`w-full bg-[#201f20] ${post.repost_of_detail.attachments.length === 1 ? '' : 'grid grid-cols-2 gap-0.5'}`}>
+                        <div className={`w-full bg-[var(--as-surface-2)] ${post.repost_of_detail.attachments.length === 1 ? '' : 'grid grid-cols-2 gap-0.5'}`}>
                           {post.repost_of_detail.attachments.slice(0, 4).map((att: any, i: number) => (
                             <img
                               key={i}
@@ -653,7 +653,7 @@ export default function FeedPage() {
                     </div>
                   ) : (
                     post.attachments && post.attachments.length > 0 && (
-                      <div className={`w-full bg-[#201f20] overflow-hidden ${post.attachments.length === 1 ? '' : 'grid grid-cols-2 gap-0.5'}`}>
+                      <div className={`w-full bg-[var(--as-surface-2)] overflow-hidden ${post.attachments.length === 1 ? '' : 'grid grid-cols-2 gap-0.5'}`}>
                         {post.attachments.slice(0, 4).map((att, i) => (
                           <img
                             key={i}
@@ -694,14 +694,14 @@ export default function FeedPage() {
                   <div className="px-2 py-1 flex justify-between items-center relative">
                     <button
                       onClick={() => handleLike(post.id)}
-                      className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgba(255,255,255,0.04)] ${isLiked ? 'text-[#e10111]' : 'as-text-muted hover:as-text'}`}
+                      className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgb(var(--as-fg-rgb)/0.04)] ${isLiked ? 'text-[#e10111]' : 'as-text-muted hover:as-text'}`}
                     >
                       <Heart className="w-5 h-5" fill={isLiked ? 'currentColor' : 'none'} />
                       Like
                     </button>
                     <button
                       onClick={() => toggleComments(post.id)}
-                      className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgba(255,255,255,0.04)] ${isExpanded ? 'as-text' : 'as-text-muted hover:as-text'}`}
+                      className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgb(var(--as-fg-rgb)/0.04)] ${isExpanded ? 'as-text' : 'as-text-muted hover:as-text'}`}
                     >
                       <MessageCircle className="w-5 h-5" />
                       Comment
@@ -710,7 +710,7 @@ export default function FeedPage() {
                     <div className="flex-1 relative flex justify-center">
                       <button
                         onClick={() => setRepostMenuOpenId(repostMenuOpenId === post.id ? null : post.id)}
-                        className={`w-full flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgba(255,255,255,0.04)] ${repostMenuOpenId === post.id ? 'as-text' : 'as-text-muted hover:as-text'}`}
+                        className={`w-full flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgb(var(--as-fg-rgb)/0.04)] ${repostMenuOpenId === post.id ? 'as-text' : 'as-text-muted hover:as-text'}`}
                       >
                         <Repeat className="w-5 h-5" />
                         Repost
@@ -719,7 +719,7 @@ export default function FeedPage() {
                         <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 as-surface rounded-xl border border-[var(--as-border)] shadow-2xl z-[100] overflow-hidden text-sm">
                           <button
                             onClick={() => handleRepostSubmit(post.id, "")}
-                            className="w-full text-left px-4 py-3 as-text hover:bg-[rgba(255,255,255,0.06)] transition-colors flex items-center gap-3 font-medium"
+                            className="w-full text-left px-4 py-3 as-text hover:bg-[rgb(var(--as-fg-rgb)/0.06)] transition-colors flex items-center gap-3 font-medium"
                           >
                             <Repeat className="w-4 h-4" />
                             Repost
@@ -730,7 +730,7 @@ export default function FeedPage() {
                               setRepostModalOpen(true);
                               setRepostMenuOpenId(null);
                             }}
-                            className="w-full text-left px-4 py-3 as-text hover:bg-[rgba(255,255,255,0.06)] transition-colors flex items-center gap-3 font-medium"
+                            className="w-full text-left px-4 py-3 as-text hover:bg-[rgb(var(--as-fg-rgb)/0.06)] transition-colors flex items-center gap-3 font-medium"
                           >
                             <FileText className="w-4 h-4" />
                             Repost with thoughts
@@ -741,7 +741,7 @@ export default function FeedPage() {
 
                     <button
                       onClick={() => handleSave(post.id)}
-                      className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgba(255,255,255,0.04)] ${isSaved ? 'as-accent' : 'as-text-muted hover:as-text'}`}
+                      className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgb(var(--as-fg-rgb)/0.04)] ${isSaved ? 'as-accent' : 'as-text-muted hover:as-text'}`}
                     >
                       <Bookmark className="w-5 h-5" fill={isSaved ? 'currentColor' : 'none'} />
                       Save
@@ -788,7 +788,7 @@ export default function FeedPage() {
                         <div className="w-7 h-7 rounded-lg bg-[var(--as-border)] flex items-center justify-center text-xs font-bold as-accent shrink-0">
                           {fallbackLetter}
                         </div>
-                        <div className="flex-1 flex items-center gap-2 bg-[rgba(255,255,255,0.05)] rounded-full px-3 py-1.5 border border-[var(--as-border)] focus-within:border-[var(--as-accent)] transition-colors">
+                        <div className="flex-1 flex items-center gap-2 bg-[rgb(var(--as-fg-rgb)/0.05)] rounded-full px-3 py-1.5 border border-[var(--as-border)] focus-within:border-[var(--as-accent)] transition-colors">
                           <input
                             type="text"
                             value={commentInput}
@@ -799,7 +799,7 @@ export default function FeedPage() {
                                 handleCommentSubmit(post.id);
                               }
                             }}
-                            placeholder="Add a comment…"
+                            placeholder="Add a commentâ€¦"
                             className="flex-1 bg-transparent text-sm as-text placeholder:as-text-muted outline-none"
                           />
                           <button
@@ -845,11 +845,11 @@ export default function FeedPage() {
               </div>
               {(() => {
                 // If the target is itself a repost, the image/description live on the
-                // embedded original, not on the wrapper — preview that source so it
+                // embedded original, not on the wrapper â€” preview that source so it
                 // matches what actually gets posted.
                 const src = postToRepost.repost_of_detail ?? postToRepost;
                 return (
-                  <div className="border border-[var(--as-border)] rounded-xl p-4 bg-[rgba(255,255,255,0.02)]">
+                  <div className="border border-[var(--as-border)] rounded-xl p-4 bg-[rgb(var(--as-fg-rgb)/0.02)]">
                     <div className="flex items-center gap-2 mb-2">
                       <div className="w-6 h-6 rounded-md overflow-hidden bg-[var(--as-border)]">
                         {src.author_avatar ? (
@@ -862,7 +862,7 @@ export default function FeedPage() {
                     </div>
                     {src.description && <p className="text-xs as-text line-clamp-2">{src.description}</p>}
                     {src.attachments && src.attachments.length > 0 && (
-                      <div className="mt-2 h-24 bg-[#201f20] rounded-lg overflow-hidden">
+                      <div className="mt-2 h-24 bg-[var(--as-surface-2)] rounded-lg overflow-hidden">
                         <img src={src.attachments[0].url} className="w-full h-full object-cover" alt="" />
                       </div>
                     )}

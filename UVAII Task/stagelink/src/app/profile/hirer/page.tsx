@@ -6,6 +6,7 @@ import Link from "next/link";
 import { apiClient } from "@/lib/api";
 import { getUser } from "@/lib/auth";
 import { CountrySelect } from "@/components/ui/country-select";
+import { Globe, MapPin, BadgeCheck, Pencil, Users, BarChart3, Award, Film, PlusCircle } from "lucide-react";
 
 interface MeData {
   id: number;
@@ -45,24 +46,24 @@ interface Connection {
 }
 
 const T = {
-  bg:            "#131314",
-  surface:       "#201f20",
-  surfaceLow:    "#1c1b1c",
-  surfaceLowest: "#0e0e0f",
-  surfaceHigh:   "#2a2a2b",
-  surfaceHighest:"#353436",
-  glass:         "rgba(22, 22, 24, 0.7)",
+  bg:            "var(--as-bg)",
+  surface:       "var(--as-surface-2)",
+  surfaceLow:    "var(--as-surface)",
+  surfaceLowest: "var(--as-surface-deep)",
+  surfaceHigh:   "var(--as-surface-2)",
+  surfaceHighest:"var(--as-surface-2)",
+  glass:         "var(--as-glass)",
   border:        "rgba(77, 71, 50, 0.2)",
-  primary:       "#fff6df",
-  gold:          "#ffd700",
-  goldFixed:     "#ffe16d",
-  onGold:        "#3a3000",
+  primary:       "var(--as-text)",
+  gold:          "var(--as-primary)",
+  goldFixed:     "var(--as-accent-hover)",
+  onGold:        "var(--as-primary-ink)",
   red:           "#e10111",
-  outline:       "#999077",
-  text:          "#e5e2e3",
-  muted:         "#d0c6ab",
-  mutedDim:      "#999077",
-  syne:          "var(--font-syne, 'Syne', sans-serif)",
+  outline:       "var(--as-text-muted)",
+  text:          "var(--as-text)",
+  muted:         "var(--as-text-secondary)",
+  mutedDim:      "var(--as-text-muted)",
+  syne:          "var(--font-display, 'Syne', sans-serif)",
   outfit:        "var(--font-outfit, 'Outfit', sans-serif)",
 };
 
@@ -138,7 +139,7 @@ export default function HirerProfilePage() {
       <div style={{ backgroundColor: T.bg, minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px", width: "400px", padding: "32px" }}>
           {[1, 2, 3].map(i => (
-            <div key={i} style={{ height: "80px", borderRadius: "12px", background: "linear-gradient(90deg,#1c1b1c 25%,#2a2a2b 50%,#1c1b1c 75%)", backgroundSize: "200% 100%", animation: "h-shimmer 1.5s infinite" }} />
+            <div key={i} style={{ height: "80px", borderRadius: "12px", background: "linear-gradient(90deg,var(--as-surface) 25%,var(--as-surface-2) 50%,var(--as-surface) 75%)", backgroundSize: "200% 100%", animation: "h-shimmer 1.5s infinite" }} />
           ))}
         </div>
       </div>
@@ -148,14 +149,14 @@ export default function HirerProfilePage() {
   return (
     <div style={{ backgroundColor: T.bg, minHeight: "100vh", color: T.text, fontFamily: T.outfit }}>
 
-      {/* ── Main ── */}
+      {/* â”€â”€ Main â”€â”€ */}
       <main className="hp-main">
 
         {/* Hero */}
         <section style={{ position: "relative", height: "clamp(440px, 70vh, 614px)", width: "100%", overflow: "hidden" }}>
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, #1a1a1b 0%, #131314 35%, #0e0e0f 100%)" }} />
-          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255,215,0,0.07) 0%, transparent 70%)" }} />
-          <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, #1a1a1b 0%, var(--as-bg) 35%, var(--as-surface-deep) 100%)" }} />
+          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 50% at 50% 100%, rgba(112,93,0,0.07) 0%, transparent 70%)" }} />
+          <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgb(var(--as-fg-rgb)/0.025) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
           <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "320px", background: `linear-gradient(to top, ${T.bg} 0%, transparent 100%)`, zIndex: 10 }} />
 
           <div style={{ position: "absolute", bottom: 0, left: 0, width: "100%", padding: "0 clamp(20px, 5vw, 64px) 48px", zIndex: 20, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "32px", flexWrap: "wrap" }}>
@@ -163,12 +164,12 @@ export default function HirerProfilePage() {
               {/* Studio logo */}
               <div className="hp-glass hp-rim" style={{ width: "128px", height: "128px", borderRadius: "16px", padding: "16px", flexShrink: 0 }}>
                 <div style={{ width: "100%", height: "100%", backgroundColor: T.surfaceLowest, borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <span className="material-symbols-outlined" style={{ color: T.goldFixed, fontSize: "56px", fontVariationSettings: "'FILL' 1" }}>public</span>
+                  <Globe style={{ color: T.goldFixed, width: "56px", height: "56px" }} />
                 </div>
               </div>
               {/* Studio info */}
               <div>
-                <h1 style={{ fontFamily: T.syne, fontSize: "clamp(36px, 4vw, 64px)", fontWeight: "800", color: T.goldFixed, margin: "0 0 10px", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+                <h1 style={{ fontFamily: T.syne, fontSize: "clamp(36px, 4vw, 64px)", fontWeight: "800", color: "var(--as-text)", margin: "0 0 10px", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                   {displayName}
                 </h1>
                 {me?.company && (
@@ -176,12 +177,12 @@ export default function HirerProfilePage() {
                 )}
                 <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
                   <span style={{ display: "flex", alignItems: "center", gap: "4px", color: T.muted, fontSize: "14px" }}>
-                    <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>location_on</span>
+                    <MapPin style={{ width: "16px", height: "16px" }} />
                     {me?.location || "Location not set"}
                   </span>
                   <span style={{ width: "4px", height: "4px", backgroundColor: T.outline, borderRadius: "50%", display: "inline-block" }} />
                   <span style={{ display: "flex", alignItems: "center", gap: "4px", color: T.muted, fontSize: "14px" }}>
-                    <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>verified</span>
+                    <BadgeCheck style={{ width: "16px", height: "16px" }} />
                     {me?.role === "AGENCY" ? "Agency" : "Verified Organization"}
                   </span>
                 </div>
@@ -196,13 +197,13 @@ export default function HirerProfilePage() {
                 onMouseEnter={e => { e.currentTarget.style.backgroundColor = "#e9c400"; e.currentTarget.style.boxShadow = "0 0 15px rgba(255,225,109,0.2)"; }}
                 onMouseLeave={e => { e.currentTarget.style.backgroundColor = T.gold; e.currentTarget.style.boxShadow = "none"; }}
               >
-                <span className="material-symbols-outlined" style={{ fontSize: "18px", fontVariationSettings: "'FILL' 1" }}>edit</span>
+                <Pencil style={{ width: "18px", height: "18px" }} />
                 Edit Profile
               </button>
               <Link href="/manage-gigs/new" style={{ textDecoration: "none" }}>
                 <button
                   style={{ padding: "12px 32px", border: `1px solid rgba(77,71,50,0.5)`, color: T.goldFixed, borderRadius: "9999px", fontFamily: T.outfit, fontSize: "14px", fontWeight: "600", backgroundColor: "transparent", cursor: "pointer", transition: "background 0.15s" }}
-                  onMouseEnter={e => { e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.08)"; }}
+                  onMouseEnter={e => { e.currentTarget.style.backgroundColor = "rgb(var(--as-fg-rgb)/0.08)"; }}
                   onMouseLeave={e => { e.currentTarget.style.backgroundColor = "transparent"; }}
                 >
                   Post a Casting
@@ -212,7 +213,7 @@ export default function HirerProfilePage() {
           </div>
         </section>
 
-        {/* ── Main Grid ── */}
+        {/* â”€â”€ Main Grid â”€â”€ */}
         <div className="hp-grid" style={{ maxWidth: "1440px", margin: "0 auto", padding: "clamp(24px, 5vw, 64px)" }}>
 
           {/* Left Column */}
@@ -221,7 +222,7 @@ export default function HirerProfilePage() {
             {/* Our Legacy */}
             <div className="hp-glass hp-rim" style={{ padding: "32px", borderRadius: "16px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
-                <h2 style={{ fontFamily: T.syne, fontSize: "24px", fontWeight: "700", color: T.goldFixed, margin: 0 }}>Our Legacy</h2>
+                <h2 style={{ fontFamily: T.syne, fontSize: "24px", fontWeight: "700", color: "var(--as-text)", margin: 0 }}>Our Legacy</h2>
                 <button
                   onClick={() => {
                     if (editingBio) {
@@ -231,7 +232,7 @@ export default function HirerProfilePage() {
                       setEditingBio(true);
                     }
                   }}
-                  className="flex items-center gap-2 font-outfit text-[13px] font-bold text-[#ffd700] px-4 py-2 rounded-xl border border-[#ffd700]/30 bg-[#ffd700]/5 hover:bg-[#ffd700]/15 transition-all"
+                  className="flex items-center gap-2 font-outfit text-[13px] font-bold text-[var(--as-accent)] px-4 py-2 rounded-xl border border-[var(--as-accent)]/30 bg-[var(--as-accent)]/5 hover:bg-[var(--as-accent)]/15 transition-all"
                 >
                   {editingBio ? "Save" : "Edit"}
                 </button>
@@ -240,7 +241,7 @@ export default function HirerProfilePage() {
                 <textarea
                   value={customBio}
                   onChange={(e) => setCustomBio(e.target.value)}
-                  className="w-full bg-[rgba(255,255,255,0.05)] border border-white/10 rounded-xl p-4 text-[#d0c6ab] font-outfit text-[15px] focus:outline-none focus:border-[#ffd700]/50 min-h-[120px] mb-6"
+                  className="w-full bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.1)] rounded-xl p-4 text-[var(--as-text-secondary)] font-outfit text-[15px] focus:outline-none focus:border-[var(--as-accent)]/50 min-h-[120px] mb-6"
                   placeholder="Tell us about your legacy..."
                 />
               ) : customBio ? (
@@ -251,8 +252,8 @@ export default function HirerProfilePage() {
                 <button
                   type="button"
                   onClick={() => setEditingBio(true)}
-                  className="hover:bg-[#ffd700]/10 transition-all"
-                  style={{ width: "100%", textAlign: "left", marginBottom: "24px", padding: "16px", borderRadius: "12px", border: "1px dashed rgba(255,215,0,0.3)", background: "rgba(255,215,0,0.04)", color: T.mutedDim, fontSize: "15px", lineHeight: "1.6", cursor: "pointer" }}
+                  className="hover:bg-[var(--as-accent)]/10 transition-all"
+                  style={{ width: "100%", textAlign: "left", marginBottom: "24px", padding: "16px", borderRadius: "12px", border: "1px dashed rgba(112,93,0,0.3)", background: "rgba(112,93,0,0.04)", color: T.mutedDim, fontSize: "15px", lineHeight: "1.6", cursor: "pointer" }}
                 >
                   + Add your legacy — tell talent about your {me?.role === "AGENCY" ? "agency" : "production house"}, your mission, and what you are known for.
                 </button>
@@ -273,12 +274,12 @@ export default function HirerProfilePage() {
 
             {/* Network Perks */}
             <div>
-              <h3 style={{ fontFamily: T.syne, fontSize: "24px", fontWeight: "700", color: T.goldFixed, marginBottom: "24px" }}>Network Perks</h3>
+              <h3 style={{ fontFamily: T.syne, fontSize: "24px", fontWeight: "700", color: "var(--as-text)", marginBottom: "24px" }}>Network Perks</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                 {[
-                  { icon: "groups",             title: "Priority Casting",     desc: "First access to emerging talent across all disciplines." },
-                  { icon: "analytics",           title: "Production Analytics", desc: "Real-time metrics on applications and talent engagement." },
-                  { icon: "workspace_premium",   title: "Verified Badge",       desc: "Enhanced visibility and trust across the platform." },
+                  { icon: Users,    title: "Priority Casting",     desc: "First access to emerging talent across all disciplines." },
+                  { icon: BarChart3, title: "Production Analytics", desc: "Real-time metrics on applications and talent engagement." },
+                  { icon: Award,    title: "Verified Badge",       desc: "Enhanced visibility and trust across the platform." },
                 ].map(perk => (
                   <div
                     key={perk.title}
@@ -288,7 +289,7 @@ export default function HirerProfilePage() {
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(77,71,50,0.2)"; }}
                   >
                     <div style={{ width: "40px", height: "40px", borderRadius: "10px", backgroundColor: T.surfaceHigh, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                      <span className="material-symbols-outlined" style={{ color: T.goldFixed, fontSize: "20px" }}>{perk.icon}</span>
+                      <perk.icon className="w-5 h-5" style={{ color: T.goldFixed }} />
                     </div>
                     <div>
                       <h4 style={{ fontSize: "14px", fontWeight: "700", color: T.primary, margin: "0 0 4px" }}>{perk.title}</h4>
@@ -307,7 +308,7 @@ export default function HirerProfilePage() {
             <section>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "32px" }}>
                 <div>
-                  <h2 style={{ fontFamily: T.syne, fontSize: "28px", fontWeight: "700", color: T.goldFixed, margin: "0 0 6px" }}>Active Productions</h2>
+                  <h2 style={{ fontFamily: T.syne, fontSize: "28px", fontWeight: "700", color: "var(--as-text)", margin: "0 0 6px" }}>Active Productions</h2>
                   <p style={{ color: T.mutedDim, fontSize: "14px", margin: 0 }}>Currently open or in active development.</p>
                 </div>
                 <Link
@@ -322,7 +323,7 @@ export default function HirerProfilePage() {
 
               {jobs.length === 0 ? (
                 <div className="hp-glass" style={{ borderRadius: "16px", padding: "48px", textAlign: "center" }}>
-                  <span className="material-symbols-outlined" style={{ color: T.mutedDim, fontSize: "48px", display: "block", marginBottom: "12px", opacity: 0.5 }}>movie_creation</span>
+                  <Film style={{ color: T.mutedDim, width: "48px", height: "48px", display: "block", marginBottom: "12px", opacity: 0.5 }} />
                   <p style={{ color: T.mutedDim, fontSize: "14px", marginBottom: "20px" }}>No active productions yet.</p>
                   <Link href="/manage-gigs/new" style={{ textDecoration: "none" }}>
                     <button style={{ padding: "10px 24px", backgroundColor: T.gold, color: T.onGold, border: "none", borderRadius: "9999px", fontSize: "14px", fontWeight: "700", cursor: "pointer" }}>
@@ -381,7 +382,7 @@ export default function HirerProfilePage() {
             <section>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "32px" }}>
                 <div>
-                  <h2 style={{ fontFamily: T.syne, fontSize: "28px", fontWeight: "700", color: T.goldFixed, margin: "0 0 6px" }}>Talent Network</h2>
+                  <h2 style={{ fontFamily: T.syne, fontSize: "28px", fontWeight: "700", color: "var(--as-text)", margin: "0 0 6px" }}>Talent Network</h2>
                   <p style={{ color: T.mutedDim, fontSize: "14px", margin: 0 }}>
                     {me?.role === "AGENCY" ? "Artists represented by your agency." : "Professionals in your network."}
                   </p>
@@ -400,28 +401,32 @@ export default function HirerProfilePage() {
                 {talentItems.map(item => {
                   const hue = (item.name.charCodeAt(0) * 47) % 360;
                   return (
-                    <div key={item.key} className="hp-talent-tile">
-                      <div style={{ width: "100%", height: "100%", background: `hsl(${hue}, 20%, 15%)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "28px", fontWeight: "800", color: `hsl(${hue}, 60%, 65%)`, fontFamily: T.syne }}>
+                    <div key={item.key} className="hp-talent-tile group transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]">
+                      <div 
+                        className="hp-talent-avatar-inner w-full h-full flex items-center justify-center text-3xl font-extrabold transition-colors duration-200"
+                        style={{ 
+                          fontFamily: T.syne,
+                          ['--tile-hue' as any]: hue
+                        }}
+                      >
                         {item.name.slice(0, 2).toUpperCase()}
                       </div>
-                      <div className="hp-talent-overlay">
-                        <p style={{ color: T.goldFixed, fontSize: "13px", fontWeight: "700", margin: "0 0 2px" }}>{item.name}</p>
-                        <p style={{ color: T.text, fontSize: "11px", margin: 0 }}>{item.role}</p>
+                      <div className="hp-talent-overlay group-hover:opacity-100 transition-opacity duration-200">
+                        <p style={{ color: "#ffd700", fontSize: "13px", fontWeight: "700", margin: "0 0 2px" }}>{item.name}</p>
+                        <p style={{ color: "#ffffff", fontSize: "11px", margin: 0 }}>{item.role}</p>
                       </div>
                     </div>
                   );
                 })}
 
                 {/* Join Network CTA tile */}
-                <Link href="/network" style={{ textDecoration: "none" }}>
+                <Link href="/network" className="no-underline">
                   <div
-                    className="hp-glass"
-                    style={{ aspectRatio: "1/1", borderRadius: "12px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "16px", textAlign: "center", cursor: "pointer", transition: "background 0.2s" }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(58,57,58,0.6)"; }}
-                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "rgba(22,22,24,0.7)"; }}
+                    className="hp-glass flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-200 hover:bg-[rgb(var(--as-fg-rgb)/0.08)] hover:scale-[1.03] active:scale-[0.98]"
+                    style={{ aspectRatio: "1/1", borderRadius: "12px" }}
                   >
-                    <span className="material-symbols-outlined" style={{ color: T.goldFixed, fontSize: "28px", display: "block", marginBottom: "8px" }}>add_circle</span>
-                    <span style={{ fontSize: "12px", fontWeight: "600", color: T.text }}>Join the Network</span>
+                    <PlusCircle style={{ color: T.goldFixed }} className="w-7 h-7 mb-2" />
+                    <span className="text-xs font-semibold text-[var(--as-text)]">Join the Network</span>
                   </div>
                 </Link>
               </div>
@@ -451,8 +456,8 @@ export default function HirerProfilePage() {
         <footer style={{ backgroundColor: T.surfaceLowest, borderTop: `1px solid rgba(77,71,50,0.15)`, marginTop: "48px" }}>
           <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "48px clamp(20px, 5vw, 64px)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "24px" }}>
             <div>
-              <span style={{ fontFamily: T.syne, fontSize: "22px", fontWeight: "800", color: T.goldFixed }}>StageLight</span>
-              <p style={{ color: T.mutedDim, fontSize: "13px", marginTop: "6px", marginBottom: 0 }}>© 2024 StageLight Pro. All rights reserved.</p>
+              <span style={{ fontFamily: T.syne, fontSize: "22px", fontWeight: "800", color: "var(--as-text)" }}>StageLight</span>
+              <p style={{ color: T.mutedDim, fontSize: "13px", marginTop: "6px", marginBottom: 0 }}>Â© 2024 StageLight Pro. All rights reserved.</p>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "32px" }}>
               {["Terms of Service", "Privacy Policy", "Cookie Settings", "Support"].map(link => (

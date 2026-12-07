@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, useRef, useCallback, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -12,7 +12,7 @@ import {
   Music, Mic, Drama, Plus, BookOpen, Building2,
 } from "lucide-react";
 
-// ─── Types ───────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Types â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 interface Talent {
   id: string; name: string; category: string; avatar: string;
@@ -59,7 +59,7 @@ interface TypeaheadResults {
   talents: Talent[]; opportunities: Opportunity[]; reels: ReelResult[];
 }
 
-// ─── Constants ────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Constants â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const DISCIPLINES = [
   { value: "actor", label: "Actor" },
@@ -108,7 +108,7 @@ const EMPTY_BRIEF: BriefFilters = {
 };
 const EMPTY_CONTENT: ContentFilters = { type: "", title: "" };
 
-// ─── localStorage helpers ─────────────────────────────────────────────────────
+// â”€â”€â”€ localStorage helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function loadLS<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -119,7 +119,7 @@ function saveLS(key: string, value: unknown) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
 }
 
-// ─── Filter active counts ─────────────────────────────────────────────────────
+// â”€â”€â”€ Filter active counts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function artistCount(f: ArtistFilters) {
   return [f.discipline, f.location, f.union, f.training].filter(Boolean).length +
@@ -132,7 +132,7 @@ function contentCount(f: ContentFilters) {
   return Object.values(f).filter(Boolean).length;
 }
 
-// ─── URL builders ─────────────────────────────────────────────────────────────
+// â”€â”€â”€ URL builders â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function talentUrl(q: string, f: ArtistFilters) {
   const p = new URLSearchParams();
@@ -167,7 +167,7 @@ function contentUrl(q: string, f: ContentFilters) {
   return `/reels/?${p}`;
 }
 
-// ─── Toggle component ─────────────────────────────────────────────────────────
+// â”€â”€â”€ Toggle component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -181,7 +181,7 @@ function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void 
   );
 }
 
-// ─── Filter sidebars ──────────────────────────────────────────────────────────
+// â”€â”€â”€ Filter sidebars â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const labelCls = "block text-[11px] font-bold uppercase tracking-wide text-[var(--as-text-muted)] mb-1.5";
 const inputCls = "w-full px-3 py-2 rounded-xl border border-[var(--as-border)] bg-[var(--as-bg)] text-sm text-[var(--as-text)] outline-none focus:border-[var(--as-accent)] transition-colors";
@@ -196,7 +196,7 @@ function ArtistFilterSidebar({
         <span className="font-bold text-[var(--as-text)] flex items-center gap-2 text-sm">
           <SlidersHorizontal className="w-4 h-4 text-[var(--as-accent)]" />
           Artist Filters
-          {count > 0 && <span className="bg-[var(--as-accent)] text-[#221b00] text-[10px] font-bold px-1.5 py-0.5 rounded-full">{count}</span>}
+          {count > 0 && <span className="bg-[var(--as-accent)] text-[#705e00] text-[10px] font-bold px-1.5 py-0.5 rounded-full">{count}</span>}
         </span>
         {count > 0 && <button onClick={onClear} className="text-xs text-[var(--as-accent)] hover:underline font-semibold">Clear</button>}
       </div>
@@ -229,7 +229,7 @@ function ArtistFilterSidebar({
       <div>
         <label className={labelCls}>Location</label>
         <input type="text" value={f.location} onChange={e => onChange({ ...f, location: e.target.value })}
-          placeholder="City, region…" className={inputCls} />
+          placeholder="City, regionâ€¦" className={inputCls} />
         {f.location && (
           <select value={f.radius} onChange={e => onChange({ ...f, radius: e.target.value })}
             className={`${inputCls} mt-2`}>
@@ -242,14 +242,14 @@ function ArtistFilterSidebar({
       <div>
         <label className={labelCls}>Union / Guild</label>
         <input type="text" value={f.union} onChange={e => onChange({ ...f, union: e.target.value })}
-          placeholder="SAG-AFTRA, Equity…" className={inputCls} />
+          placeholder="SAG-AFTRA, Equityâ€¦" className={inputCls} />
       </div>
 
       {/* Training */}
       <div>
         <label className={labelCls}>Training / School</label>
         <input type="text" value={f.training} onChange={e => onChange({ ...f, training: e.target.value })}
-          placeholder="RADA, Juilliard…" className={inputCls} />
+          placeholder="RADA, Juilliardâ€¦" className={inputCls} />
       </div>
 
       {/* Toggles */}
@@ -279,7 +279,7 @@ function BriefFilterSidebar({
         <span className="font-bold text-[var(--as-text)] flex items-center gap-2 text-sm">
           <SlidersHorizontal className="w-4 h-4 text-[var(--as-accent)]" />
           Brief Filters
-          {count > 0 && <span className="bg-[var(--as-accent)] text-[#221b00] text-[10px] font-bold px-1.5 py-0.5 rounded-full">{count}</span>}
+          {count > 0 && <span className="bg-[var(--as-accent)] text-[#705e00] text-[10px] font-bold px-1.5 py-0.5 rounded-full">{count}</span>}
         </span>
         {count > 0 && <button onClick={onClear} className="text-xs text-[var(--as-accent)] hover:underline font-semibold">Clear</button>}
       </div>
@@ -295,25 +295,25 @@ function BriefFilterSidebar({
       <div>
         <label className={labelCls}>Role Type</label>
         <input type="text" value={f.roleType} onChange={e => onChange({ ...f, roleType: e.target.value })}
-          placeholder="Lead, Supporting, Extra…" className={inputCls} />
+          placeholder="Lead, Supporting, Extraâ€¦" className={inputCls} />
       </div>
 
       <div>
         <label className={labelCls}>Pay Range</label>
         <input type="text" value={f.payRange} onChange={e => onChange({ ...f, payRange: e.target.value })}
-          placeholder="e.g. 500, union scale…" className={inputCls} />
+          placeholder="e.g. 500, union scaleâ€¦" className={inputCls} />
       </div>
 
       <div>
         <label className={labelCls}>Location</label>
         <input type="text" value={f.location} onChange={e => onChange({ ...f, location: e.target.value })}
-          placeholder="City, region…" className={inputCls} />
+          placeholder="City, regionâ€¦" className={inputCls} />
       </div>
 
       <div>
         <label className={labelCls}>Union / Guild</label>
         <input type="text" value={f.union} onChange={e => onChange({ ...f, union: e.target.value })}
-          placeholder="SAG-AFTRA, Equity…" className={inputCls} />
+          placeholder="SAG-AFTRA, Equityâ€¦" className={inputCls} />
       </div>
 
       <div>
@@ -336,7 +336,7 @@ function ContentFilterSidebar({
         <span className="font-bold text-[var(--as-text)] flex items-center gap-2 text-sm">
           <SlidersHorizontal className="w-4 h-4 text-[var(--as-accent)]" />
           Content Filters
-          {count > 0 && <span className="bg-[var(--as-accent)] text-[#221b00] text-[10px] font-bold px-1.5 py-0.5 rounded-full">{count}</span>}
+          {count > 0 && <span className="bg-[var(--as-accent)] text-[#705e00] text-[10px] font-bold px-1.5 py-0.5 rounded-full">{count}</span>}
         </span>
         {count > 0 && <button onClick={onClear} className="text-xs text-[var(--as-accent)] hover:underline font-semibold">Clear</button>}
       </div>
@@ -351,14 +351,14 @@ function ContentFilterSidebar({
       <div>
         <label className={labelCls}>Title / Keywords</label>
         <input type="text" value={f.title} onChange={e => onChange({ ...f, title: e.target.value })}
-          placeholder="Song title, scene, monologue…" className={inputCls} />
+          placeholder="Song title, scene, monologueâ€¦" className={inputCls} />
         <p className="text-[10px] text-[var(--as-text-muted)] mt-1.5">Searches titles, transcriptions, and descriptions</p>
       </div>
     </div>
   );
 }
 
-// ─── Save Search Panel ────────────────────────────────────────────────────────
+// â”€â”€â”€ Save Search Panel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function SavedSearchesPanel({
   savedSearches, onLoad, onDelete, onUpdateNotification, onClose,
@@ -424,7 +424,7 @@ function SavedSearchesPanel({
   );
 }
 
-// ─── Save Search Inline Form ──────────────────────────────────────────────────
+// â”€â”€â”€ Save Search Inline Form â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function SaveSearchForm({
   onSave, onCancel,
@@ -436,7 +436,7 @@ function SaveSearchForm({
       <p className="text-xs font-bold text-[var(--as-text)] uppercase tracking-wide">Save this search</p>
       <input
         type="text" value={name} onChange={e => setName(e.target.value)}
-        placeholder="Name this search…" autoFocus
+        placeholder="Name this searchâ€¦" autoFocus
         className={inputCls}
       />
       <div>
@@ -450,7 +450,7 @@ function SaveSearchForm({
       </div>
       <div className="flex gap-2">
         <button onClick={() => name.trim() && onSave(name.trim(), notif)}
-          className="flex-1 py-2 rounded-xl bg-[var(--as-accent)] text-[#221b00] text-sm font-bold hover:shadow-md transition-all disabled:opacity-50"
+          className="flex-1 py-2 rounded-xl bg-[var(--as-accent)] text-[#705e00] text-sm font-bold hover:shadow-md transition-all disabled:opacity-50"
           disabled={!name.trim()}>
           Save
         </button>
@@ -463,7 +463,7 @@ function SaveSearchForm({
   );
 }
 
-// ─── Content type icon helper ─────────────────────────────────────────────────
+// â”€â”€â”€ Content type icon helper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function ContentTypeIcon({ type }: { type: string }) {
   const icons: Record<string, React.ReactNode> = {
@@ -475,7 +475,7 @@ function ContentTypeIcon({ type }: { type: string }) {
   return <>{icons[type] || <Film className="w-4 h-4" />}</>;
 }
 
-// ─── Main Search Component ────────────────────────────────────────────────────
+// â”€â”€â”€ Main Search Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function SearchResults() {
   const searchParams = useSearchParams();
@@ -664,11 +664,11 @@ function SearchResults() {
                 value={inputValue}
                 onChange={e => { setInputValue(e.target.value); setShowTypeahead(true); }}
                 onFocus={() => setShowTypeahead(true)}
-                placeholder="Search artists, productions, briefs, and content…"
+                placeholder="Search artists, productions, briefs, and contentâ€¦"
                 className="w-full pl-10 pr-24 py-3 rounded-2xl border border-[var(--as-border)] bg-[var(--as-bg)] text-[var(--as-text)] focus:outline-none focus:border-[var(--as-accent)] focus:ring-4 focus:ring-[var(--as-accent)]/10 transition-all text-sm"
               />
               <button type="submit"
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-[var(--as-accent)] text-[#221b00] px-4 py-1.5 rounded-xl font-bold hover:shadow-lg transition-all text-sm">
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-[var(--as-accent)] text-[#705e00] px-4 py-1.5 rounded-xl font-bold hover:shadow-lg transition-all text-sm">
                 Search
               </button>
 
@@ -720,7 +720,7 @@ function SearchResults() {
                     <div>
                       {typeaheadLoading ? (
                         <div className="flex items-center gap-2 px-4 py-3 text-sm text-[var(--as-text-muted)]">
-                          <Loader2 className="w-4 h-4 animate-spin" /> Searching…
+                          <Loader2 className="w-4 h-4 animate-spin" /> Searchingâ€¦
                         </div>
                       ) : !typeaheadHasContent ? (
                         <div className="px-4 py-3 text-sm text-[var(--as-text-muted)]">No results for "{inputValue}"</div>
@@ -774,7 +774,7 @@ function SearchResults() {
                                   </div>
                                   <div className="flex-1 min-w-0">
                                     <p className="text-sm font-semibold text-[var(--as-text)] truncate">{r.title}</p>
-                                    <p className="text-xs text-[var(--as-text-muted)] truncate capitalize">{r.type} · {r.talent_name}</p>
+                                    <p className="text-xs text-[var(--as-text-muted)] truncate capitalize">{r.type} Â· {r.talent_name}</p>
                                   </div>
                                 </Link>
                               ))}
@@ -792,7 +792,7 @@ function SearchResults() {
                   )}
 
                   {inputValue.length < 2 && recentSearches.length === 0 && savedSearches.length === 0 && (
-                    <div className="px-4 py-3 text-sm text-[var(--as-text-muted)]">Start typing to search…</div>
+                    <div className="px-4 py-3 text-sm text-[var(--as-text-muted)]">Start typing to searchâ€¦</div>
                   )}
                 </div>
               )}
@@ -803,7 +803,7 @@ function SearchResults() {
               className="shrink-0 flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-[var(--as-border)] text-sm font-semibold text-[var(--as-text-muted)] hover:border-[var(--as-accent)] hover:text-[var(--as-accent)] transition-all">
               <Bookmark className="w-4 h-4" />
               <span className="hidden sm:inline">Saved</span>
-              {savedSearches.length > 0 && <span className="bg-[var(--as-accent)] text-[#221b00] text-[10px] font-bold px-1.5 py-0.5 rounded-full">{savedSearches.length}</span>}
+              {savedSearches.length > 0 && <span className="bg-[var(--as-accent)] text-[#705e00] text-[10px] font-bold px-1.5 py-0.5 rounded-full">{savedSearches.length}</span>}
             </button>
           </div>
 
@@ -834,7 +834,7 @@ function SearchResults() {
             <button onClick={() => setFilterOpen(o => !o)}
               className="flex lg:hidden items-center gap-2 px-3 py-2 rounded-full border border-[var(--as-border)] text-sm font-semibold text-[var(--as-text-muted)] hover:border-[var(--as-accent)] hover:text-[var(--as-accent)] transition-all">
               <Filter className="w-4 h-4" /> Filters
-              {currentFilterCount > 0 && <span className="bg-[var(--as-accent)] text-[#221b00] text-[10px] font-bold px-1.5 py-0.5 rounded-full">{currentFilterCount}</span>}
+              {currentFilterCount > 0 && <span className="bg-[var(--as-accent)] text-[#705e00] text-[10px] font-bold px-1.5 py-0.5 rounded-full">{currentFilterCount}</span>}
             </button>
           </div>
         </div>
@@ -896,16 +896,16 @@ function SearchResults() {
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20">
               <Loader2 className="w-8 h-8 text-[var(--as-accent)] animate-spin mb-4" />
-              <p className="text-[var(--as-text-muted)] font-medium">Searching…</p>
+              <p className="text-[var(--as-text-muted)] font-medium">Searchingâ€¦</p>
             </div>
           ) : !hasActivity ? (
             <div className="text-center py-20">
-              <div className="w-20 h-20 mx-auto bg-gradient-to-br from-[rgba(255,215,0,0.05)] to-[#F0EDE8] rounded-3xl flex items-center justify-center mb-6 shadow-sm border border-[var(--as-border)]">
+              <div className="w-20 h-20 mx-auto bg-gradient-to-br from-[rgba(112,93,0,0.05)] to-[#F0EDE8] rounded-3xl flex items-center justify-center mb-6 shadow-sm border border-[var(--as-border)]">
                 <Search className="w-10 h-10 text-[var(--as-accent)] opacity-80" />
               </div>
               <h2 className="text-2xl font-bold font-display text-[var(--as-text)] mb-2">Find your next star or gig</h2>
               <p className="text-[var(--as-text-muted)] max-w-md mx-auto">
-                Search across artists, casting briefs, and performance content — all in one place.
+                Search across artists, casting briefs, and performance content â€” all in one place.
               </p>
               <div className="flex flex-wrap justify-center gap-2 mt-6">
                 {["Actor", "Singer", "Dancer", "Voice Actor"].map(d => (
@@ -926,7 +926,7 @@ function SearchResults() {
               </div>
               <h3 className="text-xl font-bold text-[var(--as-text)] mb-2">No results found</h3>
               <p className="text-[var(--as-text-muted)]">
-                {query ? `Nothing matching "${query}"` : "No matches for these filters"} — try adjusting your search.
+                {query ? `Nothing matching "${query}"` : "No matches for these filters"} â€” try adjusting your search.
               </p>
             </div>
           ) : (
@@ -990,7 +990,7 @@ function SearchResults() {
                           </div>
                           <p className="text-sm text-[var(--as-text-secondary)] truncate">{h.email}</p>
                           <div className="flex items-center gap-2 mt-1">
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[rgba(255,215,0,0.1)] border border-[rgba(255,215,0,0.2)] text-[var(--as-accent)]">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[rgba(112,93,0,0.1)] border border-[rgba(112,93,0,0.2)] text-[var(--as-accent)]">
                               {h.role === "AGENCY" ? "Agency" : "Hirer"}
                             </span>
                             {h.date_joined && (
@@ -1098,7 +1098,7 @@ function SearchResults() {
   );
 }
 
-// ─── Page wrapper ─────────────────────────────────────────────────────────────
+// â”€â”€â”€ Page wrapper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export default function SearchPage() {
   return (

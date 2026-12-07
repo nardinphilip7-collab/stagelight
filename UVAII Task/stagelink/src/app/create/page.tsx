@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -72,7 +72,7 @@ const REEL_TYPE_ICONS: Record<string, React.ElementType> = {
 
 type LiveResult = { id: number; title: string; scheduled_for: string | null; is_live: boolean };
 
-// ── Shared helpers ────────────────────────────────────────────────────────────
+// â”€â”€ Shared helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const inputCls = "w-full px-3 py-2.5 rounded-xl border border-[var(--as-border)] bg-[var(--as-bg)] text-sm text-[var(--as-text)] outline-none focus:border-[var(--as-accent)] focus:ring-2 focus:ring-[var(--as-accent)]/10 transition-all";
 const labelCls = "block text-[11px] font-bold uppercase tracking-wider text-[var(--as-text-muted)] mb-1.5";
@@ -86,7 +86,7 @@ function SectionHeader({ icon: Icon, title }: { icon: React.ElementType; title: 
   );
 }
 
-// ── Camera snapshot widget ────────────────────────────────────────────────────
+// â”€â”€ Camera snapshot widget â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function CameraSnapshotWidget({
   onCapture,
   onCancel,
@@ -137,32 +137,32 @@ function CameraSnapshotWidget({
       <canvas ref={canvasRef} style={{ display: "none" }} />
       {state === "starting" && (
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.7)" }}>
-          <Loader2 style={{ width: "28px", height: "28px", color: "white", animation: "spin 0.8s linear infinite" }} />
+          <Loader2 style={{ width: "28px", height: "28px", color: "#ffffff", animation: "spin 0.8s linear infinite" }} />
         </div>
       )}
       {state === "uploading" && (
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.7)", flexDirection: "column", gap: "10px" }}>
-          <Loader2 style={{ width: "28px", height: "28px", color: "white", animation: "spin 0.8s linear infinite" }} />
-          <span style={{ color: "white", fontSize: "13px" }}>Uploading photo…</span>
+          <Loader2 style={{ width: "28px", height: "28px", color: "#ffffff", animation: "spin 0.8s linear infinite" }} />
+          <span style={{ color: "#ffffff", fontSize: "13px" }}>Uploading photoâ€¦</span>
         </div>
       )}
       {state === "error" && (
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.7)", flexDirection: "column", gap: "8px", padding: "16px" }}>
           <span style={{ color: "#FF6B6B", fontSize: "13px", textAlign: "center" }}>{errMsg}</span>
-          <button onClick={onCancel} style={{ color: "white", fontSize: "12px", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>Close</button>
+          <button onClick={onCancel} style={{ color: "#ffffff", fontSize: "12px", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>Close</button>
         </div>
       )}
       {state === "live" && (
         <div style={{ position: "absolute", bottom: "12px", left: 0, right: 0, display: "flex", justifyContent: "center", gap: "12px" }}>
-          <button onClick={capture} style={{ padding: "10px 24px", borderRadius: "9999px", backgroundColor: "var(--as-accent)", color: "white", border: "none", fontWeight: "700", fontSize: "13px", cursor: "pointer" }}>Capture</button>
-          <button onClick={() => { streamRef.current?.getTracks().forEach((t) => t.stop()); onCancel(); }} style={{ padding: "10px 18px", borderRadius: "9999px", backgroundColor: "rgba(0,0,0,0.5)", color: "white", border: "1px solid rgba(255,255,255,0.3)", fontSize: "13px", cursor: "pointer" }}>Cancel</button>
+          <button onClick={capture} style={{ padding: "10px 24px", borderRadius: "9999px", backgroundColor: "var(--as-accent)", color: "#ffffff", border: "none", fontWeight: "700", fontSize: "13px", cursor: "pointer" }}>Capture</button>
+          <button onClick={() => { streamRef.current?.getTracks().forEach((t) => t.stop()); onCancel(); }} style={{ padding: "10px 18px", borderRadius: "9999px", backgroundColor: "rgba(0,0,0,0.5)", color: "#ffffff", border: "1px solid rgb(var(--as-fg-rgb)/0.3)", fontSize: "13px", cursor: "pointer" }}>Cancel</button>
         </div>
       )}
     </div>
   );
 }
 
-// ── Webcam recorder ───────────────────────────────────────────────────────────
+// â”€â”€ Webcam recorder â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function WebcamRecorder({ onDone, onCancel }: { onDone: (url: string) => void; onCancel: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -205,34 +205,34 @@ function WebcamRecorder({ onDone, onCancel }: { onDone: (url: string) => void; o
       <video ref={videoRef} autoPlay playsInline muted style={{ width: "100%", display: "block", maxHeight: "300px", objectFit: "cover" }} />
       {state === "requesting" && (
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.7)", flexDirection: "column", gap: "10px" }}>
-          <Loader2 style={{ width: "28px", height: "28px", color: "white", animation: "spin 0.8s linear infinite" }} />
-          <span style={{ color: "white", fontSize: "13px" }}>Requesting camera access…</span>
+          <Loader2 style={{ width: "28px", height: "28px", color: "#ffffff", animation: "spin 0.8s linear infinite" }} />
+          <span style={{ color: "#ffffff", fontSize: "13px" }}>Requesting camera accessâ€¦</span>
         </div>
       )}
       {state === "uploading" && (
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.7)", flexDirection: "column", gap: "10px" }}>
-          <Loader2 style={{ width: "28px", height: "28px", color: "white", animation: "spin 0.8s linear infinite" }} />
-          <span style={{ color: "white", fontSize: "13px" }}>Uploading recording…</span>
+          <Loader2 style={{ width: "28px", height: "28px", color: "#ffffff", animation: "spin 0.8s linear infinite" }} />
+          <span style={{ color: "#ffffff", fontSize: "13px" }}>Uploading recordingâ€¦</span>
         </div>
       )}
       {state === "error" && (
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.7)", flexDirection: "column", gap: "8px", padding: "16px" }}>
           <span style={{ color: "#FF6B6B", fontSize: "13px", textAlign: "center" }}>{errMsg}</span>
-          <button onClick={onCancel} style={{ color: "white", fontSize: "12px", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>Close</button>
+          <button onClick={onCancel} style={{ color: "#ffffff", fontSize: "12px", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>Close</button>
         </div>
       )}
       {(state === "idle" || state === "recording") && (
         <div style={{ position: "absolute", bottom: "12px", left: 0, right: 0, display: "flex", justifyContent: "center", gap: "12px" }}>
           {state === "idle" && (
             <>
-              <button onClick={startRecording} style={{ padding: "10px 24px", borderRadius: "9999px", backgroundColor: "var(--as-accent)", color: "white", border: "none", fontWeight: "700", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
+              <button onClick={startRecording} style={{ padding: "10px 24px", borderRadius: "9999px", backgroundColor: "var(--as-accent)", color: "#ffffff", border: "none", fontWeight: "700", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
                 <Play style={{ width: "14px", height: "14px" }} /> Start Recording
               </button>
-              <button onClick={() => { streamRef.current?.getTracks().forEach((t) => t.stop()); onCancel(); }} style={{ padding: "10px 18px", borderRadius: "9999px", backgroundColor: "rgba(0,0,0,0.5)", color: "white", border: "1px solid rgba(255,255,255,0.3)", fontSize: "13px", cursor: "pointer" }}>Cancel</button>
+              <button onClick={() => { streamRef.current?.getTracks().forEach((t) => t.stop()); onCancel(); }} style={{ padding: "10px 18px", borderRadius: "9999px", backgroundColor: "rgba(0,0,0,0.5)", color: "#ffffff", border: "1px solid rgb(var(--as-fg-rgb)/0.3)", fontSize: "13px", cursor: "pointer" }}>Cancel</button>
             </>
           )}
           {state === "recording" && (
-            <button onClick={stopRecording} style={{ padding: "10px 24px", borderRadius: "9999px", backgroundColor: "#EF4444", color: "white", border: "none", fontWeight: "700", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
+            <button onClick={stopRecording} style={{ padding: "10px 24px", borderRadius: "9999px", backgroundColor: "#EF4444", color: "#ffffff", border: "none", fontWeight: "700", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
               <StopCircle style={{ width: "14px", height: "14px" }} /> Stop Recording
             </button>
           )}
@@ -241,14 +241,14 @@ function WebcamRecorder({ onDone, onCancel }: { onDone: (url: string) => void; o
       {state === "recording" && (
         <div style={{ position: "absolute", top: "12px", left: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
           <div style={{ width: "10px", height: "10px", borderRadius: "50%", backgroundColor: "#EF4444", animation: "pulse 1s infinite" }} />
-          <span style={{ color: "white", fontSize: "11px", fontWeight: "600" }}>REC</span>
+          <span style={{ color: "#ffffff", fontSize: "11px", fontWeight: "600" }}>REC</span>
         </div>
       )}
     </div>
   );
 }
 
-// ── Main page ─────────────────────────────────────────────────────────────────
+// â”€â”€ Main page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export default function CreatePage() {
   const router = useRouter();
   const currentUser = getUser();
@@ -325,7 +325,7 @@ export default function CreatePage() {
 
   async function submitReel() {
     if (!reelTitle.trim()) { setError("Title is required."); return; }
-    if (!reelVideoUrl.trim()) { setError("Video is required — upload a file, record, or paste a URL."); return; }
+    if (!reelVideoUrl.trim()) { setError("Video is required â€” upload a file, record, or paste a URL."); return; }
     setSubmitting(true); setError("");
     try {
       await apiClient.post("/reels/", { title: reelTitle.trim(), type: reelType, video_url: reelVideoUrl.trim(), thumbnail_url: reelThumbnail.trim(), description: reelDesc.trim(), duration: reelDuration ? parseInt(reelDuration) : 0, visibility: reelVisibility, has_captions: reelCaptions });
@@ -352,8 +352,8 @@ export default function CreatePage() {
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
       `}</style>
 
-      {/* ── LEFT PANEL (Media) ── */}
-      <section className="relative w-full md:w-1/2 h-[50vh] md:h-[calc(100vh-73px)] flex flex-col md:sticky md:top-0 border-r border-white/5 bg-[#0a0a0a]">
+      {/* â”€â”€ LEFT PANEL (Media) â”€â”€ */}
+      <section className="relative w-full md:w-1/2 h-[50vh] md:h-[calc(100vh-73px)] flex flex-col md:sticky md:top-0 border-r border-[var(--as-border)] bg-[var(--as-surface-2)]">
         <div className="absolute inset-0 flex items-center justify-center p-6 md:p-12 overflow-y-auto">
           <div className="w-full max-w-md mx-auto flex flex-col justify-center h-full">
 
@@ -367,7 +367,7 @@ export default function CreatePage() {
                         <img src={url} alt="" className="w-full h-full object-cover rounded-xl border border-[var(--as-border)]" />
                         <button
                           onClick={() => setPostImages(prev => prev.filter((_, j) => j !== i))}
-                          className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[var(--as-accent)] text-[#221b00] flex items-center justify-center border-2 border-white cursor-pointer"
+                          className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#ffd700] text-[#705e00] flex items-center justify-center border-2 border-white cursor-pointer"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -391,7 +391,7 @@ export default function CreatePage() {
                       {postImgUploadState === "uploading"
                         ? <Loader2 className="w-4 h-4 animate-spin" />
                         : <ImageIcon className="w-4 h-4" />}
-                      {postImgUploadState === "uploading" ? "Uploading…" : "Choose Photo"}
+                      {postImgUploadState === "uploading" ? "Uploadingâ€¦" : "Choose Photo"}
                     </button>
                     <button
                       onClick={() => setShowPostCamera(true)}
@@ -402,7 +402,7 @@ export default function CreatePage() {
                   </div>
                 )}
                 {postImages.length === 0 && !showPostCamera && (
-                  <div className="mt-8 text-center text-white/30">
+                  <div className="mt-8 text-center text-[var(--as-text-muted)]">
                     <ImageIcon className="w-16 h-16 mx-auto mb-4 opacity-50" />
                     <p>Share photos with your post</p>
                   </div>
@@ -429,7 +429,7 @@ export default function CreatePage() {
                       {reelUploadState === "uploading" ? (
                         <>
                           <Loader2 className="w-10 h-10 text-[var(--as-accent)] animate-spin" />
-                          <p className="text-sm font-semibold text-[var(--as-text-muted)]">Uploading…</p>
+                          <p className="text-sm font-semibold text-[var(--as-text-muted)]">Uploadingâ€¦</p>
                         </>
                       ) : reelUploadState === "done" ? (
                         <>
@@ -446,7 +446,7 @@ export default function CreatePage() {
                           </div>
                           <div className="text-center">
                             <p className="text-base font-semibold text-[var(--as-text)]">Upload your video</p>
-                            <p className="text-xs text-[var(--as-text-muted)] mt-1.5">MP4, MOV, WebM · up to 200 MB</p>
+                            <p className="text-xs text-[var(--as-text-muted)] mt-1.5">MP4, MOV, WebM Â· up to 200 MB</p>
                           </div>
                         </>
                       )}
@@ -459,7 +459,7 @@ export default function CreatePage() {
                       >
                         <Video className="w-4 h-4" /> Record webcam
                       </button>
-                      <span>·</span>
+                      <span>Â·</span>
                       <button
                         onClick={() => { setVideoSource("url"); setShowRecorder(false); }}
                         className="flex items-center gap-2 font-semibold hover:text-[var(--as-accent)] transition-colors cursor-pointer"
@@ -489,7 +489,7 @@ export default function CreatePage() {
                     )}
                     <button onClick={() => { setVideoSource("upload"); setShowRecorder(false); }}
                       className="text-sm text-[var(--as-text-muted)] hover:text-[var(--as-accent)] transition-colors self-center cursor-pointer mt-2">
-                      ← Use file upload instead
+                      â† Use file upload instead
                     </button>
                   </div>
                 )}
@@ -501,7 +501,7 @@ export default function CreatePage() {
                       className={inputCls} type="url" />
                     <button onClick={() => { setVideoSource("upload"); setReelVideoUrl(""); }}
                       className="text-sm text-[var(--as-text-muted)] hover:text-[var(--as-accent)] transition-colors self-center cursor-pointer mt-2">
-                      ← Use file upload instead
+                      â† Use file upload instead
                     </button>
                   </div>
                 )}
@@ -524,7 +524,7 @@ export default function CreatePage() {
         </div>
       </section>
 
-      {/* ── RIGHT PANEL (Form) ── */}
+      {/* â”€â”€ RIGHT PANEL (Form) â”€â”€ */}
       <section className="relative w-full md:w-1/2 bg-[var(--as-surface)] flex flex-col">
         <div className="flex-1 overflow-y-auto">
           <div className="p-6 md:p-10 max-w-xl mx-auto w-full">
@@ -561,10 +561,10 @@ export default function CreatePage() {
 
             {/* Profile required alert */}
             {hasProfile === false && (tab === "reel" || tab === "live") && (
-              <div className="flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-[rgba(255,215,0,0.1)] border border-[var(--as-accent)]/40 text-sm text-[var(--as-text)] mb-6">
+              <div className="flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-[rgba(112,93,0,0.1)] border border-[var(--as-accent)]/40 text-sm text-[var(--as-text)] mb-6">
                 <span>You need a talent profile to create reels and go live.</span>
                 <button onClick={() => router.push("/profile/edit")}
-                  className="shrink-0 px-4 py-2 rounded-lg bg-[var(--as-accent)] text-[#221b00] text-xs font-semibold cursor-pointer">
+                  className="shrink-0 px-4 py-2 rounded-lg bg-[#ffd700] text-[#705e00] text-xs font-semibold cursor-pointer hover:brightness-95 transition-all">
                   Set up profile
                 </button>
               </div>
@@ -572,14 +572,14 @@ export default function CreatePage() {
 
             {/* Error banner */}
             {error && (
-              <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-[rgba(225,1,17,0.12)] border border-[rgba(225,1,17,0.25)] text-[#FF6B6B] text-sm mb-6">
+              <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-[rgba(225,1,17,0.08)] border border-[rgba(225,1,17,0.25)] text-[#ba1a1a] text-sm mb-6">
                 <X className="w-4 h-4 shrink-0" />
                 {error}
               </div>
             )}
 
             <div className="space-y-8 pb-20">
-              {/* ── POST TAB FORM ── */}
+              {/* â”€â”€ POST TAB FORM â”€â”€ */}
               {tab === "post" && (
                 <>
                   <div>
@@ -619,7 +619,7 @@ export default function CreatePage() {
                 </>
               )}
 
-              {/* ── REEL TAB FORM ── */}
+              {/* â”€â”€ REEL TAB FORM â”€â”€ */}
               {tab === "reel" && (
                 <>
                   <div>
@@ -660,11 +660,11 @@ export default function CreatePage() {
                     <div className="flex flex-col gap-5">
                       <div>
                         <label className={labelCls}>Thumbnail URL</label>
-                        <input value={reelThumbnail} onChange={e => setReelThumbnail(e.target.value)} placeholder="https://…" className={inputCls} type="url" />
+                        <input value={reelThumbnail} onChange={e => setReelThumbnail(e.target.value)} placeholder="https://â€¦" className={inputCls} type="url" />
                       </div>
                       <div>
                         <label className={labelCls}>Description</label>
-                        <textarea value={reelDesc} onChange={e => setReelDesc(e.target.value)} placeholder="Describe this reel…" rows={3} className={`${inputCls} resize-y`} />
+                        <textarea value={reelDesc} onChange={e => setReelDesc(e.target.value)} placeholder="Describe this reelâ€¦" rows={3} className={`${inputCls} resize-y`} />
                       </div>
                     </div>
                   </div>
@@ -703,7 +703,7 @@ export default function CreatePage() {
                 </>
               )}
 
-              {/* ── LIVE TAB FORM ── */}
+              {/* â”€â”€ LIVE TAB FORM â”€â”€ */}
               {tab === "live" && (
                 <>
                   {liveResult ? (
@@ -751,7 +751,7 @@ export default function CreatePage() {
           </div>
         </div>
 
-        {/* ── STICKY FOOTER (Submit Actions) ── */}
+        {/* â”€â”€ STICKY FOOTER (Submit Actions) â”€â”€ */}
         <div className="sticky bottom-0 left-0 right-0 border-t border-[var(--as-border)] bg-[var(--as-surface)]/95 backdrop-blur-md p-6 flex justify-end z-20">
           <div className="w-full max-w-xl mx-auto flex gap-4 items-center">
             {tab === "post" && <SubmitButton label="Publish Post" loading={submitting} onClick={submitPost} />}
@@ -770,7 +770,7 @@ function SubmitButton({ label, loading, onClick }: { label: string; loading: boo
     <button
       onClick={onClick}
       disabled={loading}
-      className="w-full py-3.5 rounded-xl bg-[var(--as-accent)] text-[#221b00] text-sm font-bold flex items-center justify-center gap-2 transition-opacity cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed hover:shadow-lg"
+      className="w-full py-3.5 rounded-xl bg-[#ffd700] text-[#705e00] text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed hover:brightness-95 hover:shadow-lg"
     >
       {loading && <Loader2 className="w-4 h-4 animate-spin" />}
       {label}
@@ -793,7 +793,7 @@ function LiveConfirmation({ result, onReset }: { result: LiveResult; onReset: ()
       <div className="flex flex-col gap-3 items-center">
         <button
           onClick={() => router.push(`/lives/${result.id}`)}
-          className="px-8 py-2.5 rounded-xl bg-[var(--as-accent)] text-[#221b00] text-sm font-semibold cursor-pointer hover:shadow-lg transition-shadow"
+          className="px-8 py-2.5 rounded-xl bg-[#ffd700] text-[#705e00] text-sm font-semibold cursor-pointer hover:brightness-95 hover:shadow-lg transition-all"
         >
           Enter Your Stream
         </button>

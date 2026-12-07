@@ -874,3 +874,39 @@ class Endorsement(models.Model):
 
     def __str__(self):
         return f"{self.author.email} → {self.talent.name}"
+
+
+class CastingSession(models.Model):
+    opportunity = models.OneToOneField(Opportunity, on_delete=models.CASCADE, related_name='casting_session')
+    is_active = models.BooleanField(default=False)
+    current_performer = models.ForeignKey(Talent, null=True, blank=True, on_delete=models.SET_NULL, related_name='active_casting_performances')
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Casting Session - {self.opportunity.title}"
+
+
+class CastingQueueEntry(models.Model):
+    session = models.ForeignKey(CastingSession, on_delete=models.CASCADE, related_name='queue_entries')
+    talent = models.ForeignKey(Talent, on_delete=models.CASCADE, related_name='casting_queue_entries')
+    joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['joined_at']
+        unique_together = ('session', 'talent')
+
+    def __str__(self):
+        return f"{self.talent.name} in queue for {self.session.opportunity.title}"
+
+
+class CastingChatMessage(models.Model):
+    session = models.ForeignKey(CastingSession, on_delete=models.CASCADE, related_name='chat_messages')
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    text = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['created_at']
+
+    def __str__(self):
+        return f"{self.user.email} in {self.session.opportunity.title}: {self.text[:30]}"

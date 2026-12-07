@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -80,7 +80,7 @@ export default function TalentPostsPage({ params }: { params: Promise<{ id: stri
           {!loading && (
             <span
               className="ml-1 text-xs font-semibold px-2 py-0.5 rounded-full"
-              style={{ background: "var(--as-accent)", color: "#fff" }}
+              style={{ background: "var(--as-accent)", color: "var(--as-text)" }}
             >
               {posts.length}
             </span>
@@ -108,8 +108,8 @@ export default function TalentPostsPage({ params }: { params: Promise<{ id: stri
         ) : posts.length === 0 ? (
           <div
             style={{
-              background: "rgba(22,22,24,0.6)",
-              border: "1px solid rgba(255,255,255,0.06)",
+              background: "var(--as-glass)",
+              border: "1px solid rgb(var(--as-fg-rgb)/0.06)",
               borderRadius: "14px",
               padding: "64px 24px",
               textAlign: "center",

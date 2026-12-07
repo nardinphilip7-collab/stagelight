@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api";
 import { getUser } from "@/lib/auth";
@@ -33,7 +34,7 @@ function formatTimeAgo(dateStr?: string | null): string {
   return date.toLocaleDateString(undefined, { day: "numeric", month: "short" });
 }
 
-/* ═══════════════════════════════ TYPES ════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• TYPES â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 interface Talent {
   id: string;
   owner: number | null;
@@ -76,7 +77,7 @@ interface Talent {
   pinned_post_id: string;
   name_audio_url: string | null;
   languages: string[];
-  // §8.1 fields
+  // Â§8.1 fields
   sub_disciplines?: string[];
   press_mentions?: Array<{ publication: string; headline: string; date?: string; url?: string }>;
   external_links?: Record<string, string>;
@@ -152,7 +153,7 @@ interface Opportunity {
   owner?: number;
 }
 
-/* ═══════════════ SHARED UI (ArtStage styled) ═════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• SHARED UI (ArtStage styled) â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 function EditShortcut({ section }: { section: string }) {
   return (
@@ -180,7 +181,7 @@ function SectionHeading({ children, editSection, isOwner }: {
 
 function Pill({ children, active, className = "" }: { children: React.ReactNode; active?: boolean; className?: string }) {
   return (
-    <span className={`as-pill ${active ? '!bg-[var(--as-accent)] !text-[#221b00] !border-[var(--as-accent)]' : ''} ${className}`}>
+    <span className={`as-pill ${active ? '!bg-[#ffd700] !text-[#705e00] !border-[#ffd700]' : ''} ${className}`}>
       {children}
     </span>
   );
@@ -193,12 +194,12 @@ function AvailBadge({ status, until }: { status: string; until: string }) {
   return (
     <span className={`inline-flex items-center gap-2 text-sm font-medium ${textColor}`}>
       <span className={`w-2 h-2 rounded-full as-live-pulse ${dotColor}`} />
-      {status}{until ? ` · ${until}` : ""}
+      {status}{until ? ` Â· ${until}` : ""}
     </span>
   );
 }
 
-/* ═══════════════ LIGHTBOX GALLERY ════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• LIGHTBOX GALLERY â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function LightboxGallery({ images }: { images: string[] }) {
   const [open, setOpen] = useState<number | null>(null);
   if (!images || images.length === 0) return null;
@@ -207,7 +208,7 @@ function LightboxGallery({ images }: { images: string[] }) {
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {images.map((src, i) => (
           <button key={i} onClick={() => setOpen(i)}
-            className="aspect-square overflow-hidden rounded-lg bg-[rgba(255,255,255,0.04)] group relative cursor-pointer">
+            className="aspect-square overflow-hidden rounded-lg bg-[rgb(var(--as-fg-rgb)/0.04)] group relative cursor-pointer">
             <img src={src} alt={`Headshot ${i + 1}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
           </button>
@@ -240,14 +241,14 @@ function LightboxGallery({ images }: { images: string[] }) {
 }
 
 
-/* ═══════════════ ABOUT TAB ═══════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• ABOUT TAB â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistProfile | null; isOwner?: boolean }) {
   const [availWindows, setAvailWindows] = useState<AvailWindow[]>([]);
   useEffect(() => {
     apiClient.get<AvailWindow[]>(`/availability/?talent=${talent.id}`).then(setAvailWindows).catch(() => {});
   }, [talent.id]);
 
-  // ── Booking (hirers / agencies only) ──
+  // â”€â”€ Booking (hirers / agencies only) â”€â”€
   const me = getUser();
   const canBook = !isOwner && (me?.role === "HIRER" || me?.role === "AGENCY");
   const [showBooking, setShowBooking] = useState(false);
@@ -359,22 +360,20 @@ function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistP
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                         <span style={{ fontSize: "13px", fontWeight: 500, color: "var(--as-text)" }}>
-                          {w.start_date} – {w.end_date}
+                          {w.start_date} - {w.end_date}
                         </span>
                         <span style={{ fontSize: "11px", fontWeight: 600, color: colors.text, textTransform: "capitalize", background: colors.bg, border: `1px solid ${colors.border}30`, padding: "2px 8px", borderRadius: "999px" }}>
                           {w.state}
                         </span>
                         {w.willing_to_travel && (
-                          <span style={{ fontSize: "11px", color: "var(--as-text-muted)", background: "rgba(255,255,255,0.06)", padding: "2px 8px", borderRadius: "999px" }}>Will travel</span>
+                          <span style={{ fontSize: "11px", color: "var(--as-text-muted)", background: "rgb(var(--as-fg-rgb)/0.06)", padding: "2px 8px", borderRadius: "999px" }}>Will travel</span>
                         )}
                       </div>
-                      {w.note && <p style={{ fontSize: "12px", color: "var(--as-text-muted)", marginTop: "4px" }}>{w.note}</p>}
                     </div>
                     {bookable && (
                       <button
                         onClick={() => openBooking(w)}
-                        className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
-                        style={{ background: "rgba(255,215,0,0.12)", color: "#ffd700", border: "1px solid rgba(255,215,0,0.3)" }}
+                        className="text-xs font-semibold px-4 py-1.5 rounded-full bg-[var(--as-accent)] text-[#705e00] hover:opacity-90 transition-opacity shrink-0"
                       >
                         Book this window
                       </button>
@@ -388,17 +387,17 @@ function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistP
       </div>
 
       {/* Booking Modal */}
-      {showBooking && (
+      {showBooking && typeof document !== "undefined" && createPortal(
         <div
           onClick={() => setShowBooking(false)}
           style={{ position: "fixed", inset: 0, zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
         >
           <div
             onClick={e => e.stopPropagation()}
-            style={{ width: "100%", maxWidth: "440px", borderRadius: "20px", padding: "28px", background: "rgba(22,22,24,0.97)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.1)" }}
+            style={{ width: "100%", maxWidth: "440px", borderRadius: "20px", padding: "28px", background: "var(--as-glass-strong)", backdropFilter: "blur(20px)", border: "1px solid rgb(var(--as-fg-rgb)/0.1)" }}
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "18px" }}>
-              <h3 style={{ fontSize: "20px", fontWeight: 700, color: "#fff", margin: 0 }}>Book {talent.name}</h3>
+              <h3 style={{ fontSize: "20px", fontWeight: 700, color: "var(--as-text)", margin: 0 }}>Book {talent.name}</h3>
               <button onClick={() => setShowBooking(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--as-text-muted)" }}>
                 <X className="w-5 h-5" />
               </button>
@@ -409,12 +408,12 @@ function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistP
                 <div style={{ flex: 2 }}>
                   <label style={{ fontSize: "12px", fontWeight: 600, color: "var(--as-text-muted)", display: "block", marginBottom: "5px" }}>Offer Amount</label>
                   <input value={bookForm.amount} onChange={e => setBookForm(p => ({ ...p, amount: e.target.value }))} placeholder="e.g. 2500/day"
-                    style={{ width: "100%", padding: "10px 12px", borderRadius: "10px", background: "#0e0e0f", border: "1px solid rgba(255,255,255,0.1)", color: "var(--as-text)", fontSize: "14px", outline: "none" }} />
+                    style={{ width: "100%", padding: "10px 12px", borderRadius: "10px", background: "var(--as-surface-deep)", border: "1px solid rgb(var(--as-fg-rgb)/0.1)", color: "var(--as-text)", fontSize: "14px", outline: "none" }} />
                 </div>
                 <div style={{ flex: 1 }}>
                   <label style={{ fontSize: "12px", fontWeight: 600, color: "var(--as-text-muted)", display: "block", marginBottom: "5px" }}>Currency</label>
                   <select value={bookForm.currency} onChange={e => setBookForm(p => ({ ...p, currency: e.target.value }))}
-                    style={{ width: "100%", padding: "10px 12px", borderRadius: "10px", background: "#0e0e0f", border: "1px solid rgba(255,255,255,0.1)", color: "var(--as-text)", fontSize: "14px", outline: "none" }}>
+                    style={{ width: "100%", padding: "10px 12px", borderRadius: "10px", background: "var(--as-surface-deep)", border: "1px solid rgb(var(--as-fg-rgb)/0.1)", color: "var(--as-text)", fontSize: "14px", outline: "none" }}>
                     {["USD", "EUR", "GBP"].map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
@@ -424,36 +423,37 @@ function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistP
                 <div style={{ flex: 1 }}>
                   <label style={{ fontSize: "12px", fontWeight: 600, color: "var(--as-text-muted)", display: "block", marginBottom: "5px" }}>Start date</label>
                   <input type="date" value={bookForm.start_date} onChange={e => setBookForm(p => ({ ...p, start_date: e.target.value }))}
-                    style={{ width: "100%", padding: "10px 12px", borderRadius: "10px", background: "#0e0e0f", border: "1px solid rgba(255,255,255,0.1)", color: "var(--as-text)", fontSize: "14px", outline: "none" }} />
+                    style={{ width: "100%", padding: "10px 12px", borderRadius: "10px", background: "var(--as-surface-deep)", border: "1px solid rgb(var(--as-fg-rgb)/0.1)", color: "var(--as-text)", fontSize: "14px", outline: "none" }} />
                 </div>
                 <div style={{ flex: 1 }}>
                   <label style={{ fontSize: "12px", fontWeight: 600, color: "var(--as-text-muted)", display: "block", marginBottom: "5px" }}>End date</label>
                   <input type="date" value={bookForm.end_date} onChange={e => setBookForm(p => ({ ...p, end_date: e.target.value }))}
-                    style={{ width: "100%", padding: "10px 12px", borderRadius: "10px", background: "#0e0e0f", border: "1px solid rgba(255,255,255,0.1)", color: "var(--as-text)", fontSize: "14px", outline: "none" }} />
+                    style={{ width: "100%", padding: "10px 12px", borderRadius: "10px", background: "var(--as-surface-deep)", border: "1px solid rgb(var(--as-fg-rgb)/0.1)", color: "var(--as-text)", fontSize: "14px", outline: "none" }} />
                 </div>
               </div>
 
               <div>
                 <label style={{ fontSize: "12px", fontWeight: 600, color: "var(--as-text-muted)", display: "block", marginBottom: "5px" }}>Message (optional)</label>
-                <textarea value={bookForm.message} onChange={e => setBookForm(p => ({ ...p, message: e.target.value }))} rows={3} placeholder="Tell them about the role and dates…"
-                  style={{ width: "100%", padding: "10px 12px", borderRadius: "10px", background: "#0e0e0f", border: "1px solid rgba(255,255,255,0.1)", color: "var(--as-text)", fontSize: "14px", outline: "none", resize: "vertical" }} />
+                <textarea value={bookForm.message} onChange={e => setBookForm(p => ({ ...p, message: e.target.value }))} rows={3} placeholder="Tell them about the role and dates..."
+                  style={{ width: "100%", padding: "10px 12px", borderRadius: "10px", background: "var(--as-surface-deep)", border: "1px solid rgb(var(--as-fg-rgb)/0.1)", color: "var(--as-text)", fontSize: "14px", outline: "none", resize: "vertical" }} />
               </div>
 
               {bookingResult && (
-                <p style={{ fontSize: "13px", fontWeight: 500, margin: 0, color: bookingResult.ok ? "#00dbe8" : "#ffb4ab" }}>{bookingResult.text}</p>
+                <p style={{ fontSize: "13px", fontWeight: 500, margin: 0, color: bookingResult.ok ? "var(--as-verified)" : "#ffb4ab" }}>{bookingResult.text}</p>
               )}
 
               <button
                 onClick={submitBooking}
                 disabled={bookingSubmitting || bookingResult?.ok === true}
-                style={{ width: "100%", padding: "12px", borderRadius: "12px", background: "#ffd700", color: "#221b00", border: "none", fontWeight: 700, fontSize: "15px", cursor: bookingSubmitting ? "not-allowed" : "pointer", opacity: bookingSubmitting ? 0.7 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
+                style={{ width: "100%", padding: "12px", borderRadius: "12px", background: "var(--as-accent)", color: "#705e00", border: "none", fontWeight: 700, fontSize: "15px", cursor: bookingSubmitting ? "not-allowed" : "pointer", opacity: bookingSubmitting ? 0.7 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
               >
                 {bookingSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Briefcase className="w-4 h-4" />}
                 Send Booking Offer
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Training */}
@@ -463,7 +463,7 @@ function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistP
           <div className="as-surface rounded-lg divide-y divide-[var(--as-border)]">
           {training.map((t, i) => (
             <div key={i} className="flex items-start gap-4 p-4">
-              <div className="w-10 h-10 rounded-full bg-[rgba(255,215,0,0.1)] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-10 h-10 rounded-full bg-[rgba(112,93,0,0.1)] flex items-center justify-center shrink-0 mt-0.5">
                 <GraduationCap className="w-5 h-5 as-accent" />
               </div>
               <div>
@@ -473,7 +473,7 @@ function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistP
                 )}
                 <p className="text-xs as-text-muted">
                   {t.start_year
-                    ? `${t.start_year}${t.end_year ? `–${t.end_year}` : '–present'}`
+                    ? `${t.start_year}${t.end_year ? `-${t.end_year}` : '-present'}`
                     : (t.year ?? '')}
                   {t.instructor ? `${(t.start_year || t.year) ? ' · ' : ''}Instructor: ${t.instructor}` : ''}
                 </p>
@@ -556,9 +556,9 @@ function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistP
                   <p className="text-[10px] uppercase tracking-[0.1em] as-text-muted mb-2">{labels[cat] ?? cat}</p>
                     <div className="flex flex-wrap gap-2">
                       {entries!.map(s => (
-                        <span key={s.id} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors border border-[var(--as-border)] text-xs text-[#d0c6ab] font-medium">
+                        <span key={s.id} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[rgb(var(--as-fg-rgb)/0.05)] hover:bg-[rgb(var(--as-fg-rgb)/0.1)] transition-colors border border-[var(--as-border)] text-xs text-[var(--as-text-secondary)] font-medium">
                           {s.name}
-                          {s.proficiency && <span className="opacity-50">· {s.proficiency}</span>}
+                          {s.proficiency && <span className="opacity-50">Â· {s.proficiency}</span>}
                         </span>
                       ))}
                     </div>
@@ -576,7 +576,7 @@ function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistP
           <div className="as-surface rounded-lg divide-y divide-[var(--as-border)]">
             {(talent.press_mentions ?? []).map((pm, i) => (
               <div key={i} className="flex items-start gap-4 p-4">
-                <div className="w-8 h-8 rounded-full bg-[rgba(255,215,0,0.1)] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-[rgba(112,93,0,0.1)] flex items-center justify-center shrink-0">
                   <Newspaper className="w-4 h-4 as-accent" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -585,7 +585,7 @@ function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistP
                   ) : (
                     <p className="font-medium text-sm as-text">{pm.headline}</p>
                   )}
-                  <p className="text-xs as-text-muted mt-0.5">{pm.publication}{pm.date ? ` · ${pm.date}` : ""}</p>
+                  <p className="text-xs as-text-muted mt-0.5">{pm.publication}{pm.date ? ` Â· ${pm.date}` : ""}</p>
                 </div>
               </div>
             ))}
@@ -604,7 +604,7 @@ function AboutTab({ talent, artist, isOwner }: { talent: Talent; artist: ArtistP
   );
 }
 
-/* ═══════════════ AWARDS TAB ═════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• AWARDS TAB â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function AwardsTab({ talent, isOwner }: { talent: Talent; isOwner?: boolean }) {
   const awards = talent.awards ?? [];
   // Editor saves award_type as won | nominated | official_selection (older rows used
@@ -632,8 +632,8 @@ function AwardsTab({ talent, isOwner }: { talent: Talent; isOwner?: boolean }) {
                       <h4 className="font-semibold as-text">{award.name}</h4>
                     )}
                     {award.festival && <p className="text-sm as-accent font-medium mt-0.5">{award.festival}</p>}
-                    {award.project && <p className="text-xs as-text-muted mt-1">{award.project}{award.year ? ` · ${award.year}` : ''}</p>}
-                    <Pill active className="mt-2">🏆 Winner</Pill>
+                    {award.project && <p className="text-xs as-text-muted mt-1">{award.project}{award.year ? ` Â· ${award.year}` : ''}</p>}
+                    <Pill active className="mt-2">ðŸ† Winner</Pill>
                   </div>
                 </div>
               </div>
@@ -648,7 +648,7 @@ function AwardsTab({ talent, isOwner }: { talent: Talent; isOwner?: boolean }) {
             {selections.map((award, i) => (
               <div key={i} className="as-surface p-5 rounded-lg hover:shadow-sm transition-shadow">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[rgba(255,215,0,0.1)] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[rgba(112,93,0,0.1)] flex items-center justify-center shrink-0">
                     <Award className="w-5 h-5 as-accent" />
                   </div>
                   <div>
@@ -671,7 +671,7 @@ function AwardsTab({ talent, isOwner }: { talent: Talent; isOwner?: boolean }) {
   );
 }
 
-/* ═══════════════ ENDORSEMENTS TAB ═══════════════════════════════ */
+/* ————————————————— ENDORSEMENTS TAB ——————————————————————————————————————————— */
 function EndorsementsTab({ talentId, isOwner, currentUserId }: { talentId: string; isOwner: boolean; currentUserId: number | null }) {
   const [endorsements, setEndorsements] = useState<EndorsementRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -718,7 +718,7 @@ function EndorsementsTab({ talentId, isOwner, currentUserId }: { talentId: strin
         <p className="text-sm as-text-muted">{endorsements.length} endorsement{endorsements.length !== 1 ? "s" : ""}</p>
         {canEndorse && !showForm && (
           <button onClick={() => setShowForm(true)}
-            className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-lg border border-[var(--as-accent)] as-accent font-medium hover:bg-[rgba(255,215,0,0.1)] transition-colors">
+            className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-lg border border-[var(--as-accent)] as-accent font-medium hover:bg-[rgba(112,93,0,0.1)] transition-colors">
             <Plus className="w-4 h-4" /> Endorse
           </button>
         )}
@@ -740,7 +740,7 @@ function EndorsementsTab({ talentId, isOwner, currentUserId }: { talentId: strin
           </select>
           <div className="flex gap-2">
             <button onClick={submitEndorsement} disabled={submitting}
-              className="px-4 py-2 bg-[var(--as-accent)] text-[#221b00] rounded-lg text-sm font-medium hover:opacity-90 disabled:opacity-60 flex items-center gap-1.5">
+              className="px-4 py-2 bg-[#ffd700] text-[#705e00] rounded-lg text-sm font-medium hover:brightness-95 disabled:opacity-60 flex items-center gap-1.5">
               {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null} Submit
             </button>
             <button onClick={() => { setShowForm(false); setFormText(""); setError(""); }}
@@ -762,7 +762,7 @@ function EndorsementsTab({ talentId, isOwner, currentUserId }: { talentId: strin
             <span className="inline-block text-[10px] px-2 py-0.5 rounded-full border border-[var(--as-border)] as-text-muted mb-3 capitalize">{e.skill_category}</span>
           )}
           <div className="flex items-center gap-3 pt-4 border-t border-[var(--as-border)]">
-            <div className="w-9 h-9 rounded-full bg-[rgba(255,215,0,0.1)] flex items-center justify-center font-semibold as-accent text-sm shrink-0">
+            <div className="w-9 h-9 rounded-full bg-[rgba(112,93,0,0.1)] flex items-center justify-center font-semibold as-accent text-sm shrink-0">
               {e.author_name?.charAt(0) ?? "?"}
             </div>
             <div className="flex-1">
@@ -786,7 +786,7 @@ function EndorsementsTab({ talentId, isOwner, currentUserId }: { talentId: strin
   );
 }
 
-/* ═══════════════ CONTENT TAB ════════════════════════════════════ */
+/* ————————————————— CONTENT TAB ——————————————————————————————————————————— */
 function ContentTab({
   talent,
   profileLiveStreams,
@@ -842,10 +842,10 @@ function ContentTab({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {profileReels.length > 0 ? profileReels.slice(0, 4).map((reel: any) => (
             <Link key={reel.id} href={`/profile/${talent.id}/reels`}>
-              <div className="aspect-[9/16] bg-black rounded-xl relative overflow-hidden group cursor-pointer ring-1 ring-white/10 hover:ring-[#ffe16d]/30 transition-all duration-300">
+              <div className="aspect-[9/16] bg-black rounded-xl relative overflow-hidden group cursor-pointer ring-1 ring-[rgb(var(--as-fg-rgb)/0.1)] hover:ring-[var(--as-accent-hover)]/30 transition-all duration-300">
                 {reel.thumbnail_url
                   ? <img src={reel.thumbnail_url} alt={reel.title} className="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300" />
-                  : <div className="w-full h-full bg-gradient-to-br from-[#2a1a08] to-[#0e0e0f]" />
+                  : <div className="w-full h-full bg-gradient-to-br from-[#e7e8e9] to-[#f3f4f5]" />
                 }
                 {/* type chip */}
                 {reel.type && (
@@ -868,8 +868,8 @@ function ContentTab({
             </Link>
           )) : (
             <div className="col-span-4">
-              <div className="flex flex-col items-center justify-center p-10 text-center rounded-2xl bg-black/40 border border-[#ffd700]/10 shadow-[0_0_30px_rgba(255,215,0,0.03)] backdrop-blur-md">
-                <Film className="w-8 h-8 mb-3 text-[#ffd700]/40" />
+              <div className="flex flex-col items-center justify-center p-10 text-center rounded-2xl bg-white border border-[#e1e3e4] shadow-[0_0_30px_rgba(112,93,0,0.03)] backdrop-blur-md">
+                <Film className="w-8 h-8 mb-3 text-[var(--as-accent)]/40" />
                 <p className="text-sm font-medium text-[var(--as-text)]">No reels yet</p>
               </div>
             </div>
@@ -886,8 +886,8 @@ function ContentTab({
           </Link>
         </div>
         {profilePosts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center p-10 text-center rounded-2xl bg-black/40 border border-[#ffd700]/10 shadow-[0_0_30px_rgba(255,215,0,0.03)] backdrop-blur-md">
-            <FileText className="w-8 h-8 mb-3 text-[#ffd700]/40" />
+          <div className="flex flex-col items-center justify-center p-10 text-center rounded-2xl bg-white border border-[#e1e3e4] shadow-[0_0_30px_rgba(112,93,0,0.03)] backdrop-blur-md">
+            <FileText className="w-8 h-8 mb-3 text-[var(--as-accent)]/40" />
             <p className="text-sm font-medium text-[var(--as-text)]">No posts yet</p>
           </div>
         ) : (
@@ -930,7 +930,7 @@ function ContentTab({
   );
 }
 
-/* ═══════════════ ANALYTICS PANEL ════════════════════════════════ */
+/* ————————————————— ANALYTICS PANEL ——————————————————————————————————————————— */
 function AnalyticsPanel({ analytics }: {
   analytics: { profile_views: number; submission_count: number; shortlisted_count: number; active_briefs: number; } | null;
 }) {
@@ -970,7 +970,7 @@ function AnalyticsPanel({ analytics }: {
   );
 }
 
-/* ═══════════════ MAIN PROFILE PAGE ══════════════════════════════ */
+/* ————————————————— MAIN PROFILE PAGE ——————————————————————————————————————————— */
 export default function ProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
@@ -1211,10 +1211,10 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
 
     return (
       <>
-        {/* ══════════ ANALYTICS (owner-only) ══════════ */}
+        {/* ————————————————— ANALYTICS (owner-only) ——————————————————————————————————————————— */}
         {isOwner && <div className="mb-6"><AnalyticsPanel analytics={analytics} /></div>}
 
-        {/* ══════════ TABS ══════════ */}
+        {/* ————————————————— TABS ——————————————————————————————————————————— */}
         <div className="as-sticky-tabs mb-8 -mx-4 sm:-mx-6 px-4 sm:px-6">
           <div className="flex gap-6 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
             {tabs.map(tab => (
@@ -1230,14 +1230,14 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
           </div>
         </div>
 
-        {/* ══════════ TAB CONTENT ══════════ */}
+        {/* ————————————————— TAB CONTENT ——————————————————————————————————————————— */}
         {activeTab === "portfolio" && (
           <div className="space-y-10">
             <div className="flex items-center justify-between">
               <h3 className="as-display text-[22px] font-semibold as-text tracking-tight">Portfolio</h3>
               {isOwner && (
                 <Link href="/profile/edit?section=media"
-                  className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-lg border border-[var(--as-accent)] as-accent font-medium hover:bg-[rgba(255,215,0,0.1)] transition-colors">
+                  className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-lg border border-[var(--as-accent)] as-accent font-medium hover:bg-[rgba(112,93,0,0.1)] transition-colors">
                   <Pencil className="w-4 h-4" /> Edit portfolio
                 </Link>
               )}
@@ -1253,10 +1253,10 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                   {profileReels.map((reel: any) => (
                     <Link key={reel.id} href={`/profile/${talent!.id}/reels`}
-                      className="group aspect-[9/16] rounded-xl overflow-hidden relative bg-black ring-1 ring-white/10 hover:ring-[var(--as-accent)]/40 transition-all">
+                      className="group aspect-[9/16] rounded-xl overflow-hidden relative bg-black ring-1 ring-[rgb(var(--as-fg-rgb)/0.1)] hover:ring-[var(--as-accent)]/40 transition-all">
                       {reel.thumbnail_url
                         ? <img src={reel.thumbnail_url} alt={reel.title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300" />
-                        : <div className="w-full h-full bg-gradient-to-br from-[#2a1a08] to-[#0e0e0f]" />}
+                        : <div className="w-full h-full bg-gradient-to-br from-[#e7e8e9] to-[#f3f4f5]" />}
                       <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/80 to-transparent" />
                       <div className="absolute bottom-2 left-2 right-2 flex items-center gap-1 text-white text-xs font-medium">
                         <Play className="w-3 h-3 fill-white shrink-0" /><span className="truncate">{reel.title}</span>
@@ -1282,7 +1282,7 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
                 <div className="space-y-2">
                   {profileCredits.slice(0, 6).map((c, i) => (
                     <div key={i} className="as-surface p-4 rounded-lg flex items-center gap-4">
-                      <div className="w-9 h-9 rounded-full bg-[rgba(255,215,0,0.1)] flex items-center justify-center shrink-0"><FileVideo className="w-4 h-4 as-accent" /></div>
+                      <div className="w-9 h-9 rounded-full bg-[rgba(112,93,0,0.1)] flex items-center justify-center shrink-0"><FileVideo className="w-4 h-4 as-accent" /></div>
                       <div className="flex-1 min-w-0">
                         <p className="font-semibold as-text text-sm truncate">{c.title}</p>
                         <p className="text-xs as-text-muted">{c.role}{c.year ? ` · ${c.year}` : ""}</p>
@@ -1295,13 +1295,13 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
 
             {/* Empty state */}
             {profileReels.length === 0 && (artist?.headshots?.length ?? 0) === 0 && profileCredits.length === 0 && (
-              <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl bg-black/40 border border-[#ffd700]/10">
-                <ImageIcon className="w-8 h-8 mb-3 text-[#ffd700]/40" />
+              <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl bg-white border border-[#e1e3e4]">
+                <ImageIcon className="w-8 h-8 mb-3 text-[var(--as-accent)]/40" />
                 <p className="text-sm font-medium as-text mb-1">{isOwner ? "Your portfolio is empty" : "No portfolio items yet"}</p>
                 {isOwner && (
                   <>
                     <p className="text-xs as-text-muted mb-4">Add reels, headshots and credits to showcase your work.</p>
-                    <Link href="/profile/edit?section=media" className="text-sm px-4 py-2 rounded-lg bg-[var(--as-accent)] text-[#221b00] font-semibold">Build your portfolio</Link>
+                    <Link href="/profile/edit?section=media" className="text-sm px-4 py-2 rounded-lg bg-[#ffd700] text-[#705e00] font-semibold">Build your portfolio</Link>
                   </>
                 )}
               </div>
@@ -1348,7 +1348,7 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
                 {orgJobs.map(job => (
                   <Link key={job.id} href={`/opportunities/${job.id}`} className="group bg-[var(--as-surface)] border border-[var(--as-border)] rounded-2xl p-5 hover:border-[var(--as-accent)] hover:shadow-lg transition-all">
                     <div className="flex gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-[rgba(255,215,0,0.1)] flex items-center justify-center shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-[rgba(112,93,0,0.1)] flex items-center justify-center shrink-0">
                         <Briefcase className="w-6 h-6 as-accent" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -1434,7 +1434,7 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
 
                   {/* Media or Embedded Repost */}
                   {post.repost_of_detail ? (
-                    <div className="mx-4 mb-3 mt-1 border border-[var(--as-border)] rounded-xl overflow-hidden bg-[rgba(255,255,255,0.02)]">
+                    <div className="mx-4 mb-3 mt-1 border border-[var(--as-border)] rounded-xl overflow-hidden bg-[rgb(var(--as-fg-rgb)/0.02)]">
                       <div className="flex items-start p-3 gap-3">
                         <div className="w-10 h-10 rounded-xl overflow-hidden bg-[var(--as-border)] flex items-center justify-center">
                           {post.repost_of_detail.author_avatar ? (
@@ -1458,7 +1458,7 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
                       )}
 
                       {post.repost_of_detail.attachments && post.repost_of_detail.attachments.length > 0 && (
-                        <div className={`w-full bg-[#201f20] ${post.repost_of_detail.attachments.length === 1 ? '' : 'grid grid-cols-2 gap-0.5'}`}>
+                        <div className={`w-full bg-[var(--as-surface-2)] ${post.repost_of_detail.attachments.length === 1 ? '' : 'grid grid-cols-2 gap-0.5'}`}>
                           {post.repost_of_detail.attachments.slice(0, 4).map((att: any, i: number) => (
                             <img
                               key={i}
@@ -1472,7 +1472,7 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
                     </div>
                   ) : (
                     post.attachments && post.attachments.length > 0 && (
-                      <div className={`w-full bg-[#201f20] overflow-hidden ${post.attachments.length === 1 ? '' : 'grid grid-cols-2 gap-0.5'}`}>
+                      <div className={`w-full bg-[var(--as-surface-2)] overflow-hidden ${post.attachments.length === 1 ? '' : 'grid grid-cols-2 gap-0.5'}`}>
                         {post.attachments.slice(0, 4).map((att: any, i: number) => (
                           <img
                             key={i}
@@ -1510,19 +1510,19 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
 
                   {/* Action Buttons (Read-only for profile page) */}
                   <div className="px-2 py-1 flex justify-between items-center relative">
-                    <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgba(255,255,255,0.04)] as-text-muted hover:as-text">
+                    <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgb(var(--as-fg-rgb)/0.04)] as-text-muted hover:as-text">
                       <Heart className="w-5 h-5" />
                       Like
                     </button>
-                    <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgba(255,255,255,0.04)] as-text-muted hover:as-text">
+                    <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgb(var(--as-fg-rgb)/0.04)] as-text-muted hover:as-text">
                       <MessageSquare className="w-5 h-5" />
                       Comment
                     </button>
-                    <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgba(255,255,255,0.04)] as-text-muted hover:as-text">
+                    <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgb(var(--as-fg-rgb)/0.04)] as-text-muted hover:as-text">
                       <Repeat className="w-5 h-5" />
                       Repost
                     </button>
-                    <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgba(255,255,255,0.04)] as-text-muted hover:as-text">
+                    <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg transition-all font-medium text-[13px] hover:bg-[rgb(var(--as-fg-rgb)/0.04)] as-text-muted hover:as-text">
                       <Bookmark className="w-5 h-5" />
                       Save
                     </button>
@@ -1553,8 +1553,8 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
             {profileCredits.length > 0 ? (
               <div className="space-y-3">
                 {profileCredits.map((credit, i) => {
-                  const title = credit.title?.replace(/â€“/g, '–').replace(/â€”/g, '—').replace(/â€™/g, "'");
-                  const role = credit.role?.replace(/â€“/g, '–').replace(/â€”/g, '—').replace(/â€™/g, "'");
+                  const title = credit.title?.replace(/Ã¢â‚¬â€œ/g, '–').replace(/â€“/g, '–').replace(/Ã¢â‚¬â€/g, '—').replace(/â€”/g, '—').replace(/Ã¢â‚¬â„¢/g, "'").replace(/â€™/g, "'");
+                  const role = credit.role?.replace(/Ã¢â‚¬â€œ/g, '–').replace(/â€“/g, '–').replace(/Ã¢â‚¬â€/g, '—').replace(/â€”/g, '—').replace(/Ã¢â‚¬â„¢/g, "'").replace(/â€™/g, "'");
                   const year = credit.year;
                   const verification = creditVerifications.find(v => v.credit_title === title);
                   // Prefer the Credit row's own verification ('self_asserted'|'pending'|'verified');
@@ -1563,21 +1563,21 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
                   const barClass = verStatus === 'VERIFIED' ? 'as-verified-bar' : verStatus === 'PENDING' ? 'as-pending-bar' : 'as-self-asserted-bar';
                   return (
                     <div key={i} className={`as-surface p-4 rounded-lg flex items-start gap-4 ${barClass}`}>
-                      <div className="w-10 h-10 rounded-full bg-[rgba(255,215,0,0.1)] flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-[rgba(112,93,0,0.1)] flex items-center justify-center shrink-0">
                         <FileVideo className="w-5 h-5 as-accent" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-0.5">
                           <h4 className="font-semibold as-text text-sm">{title}</h4>
-                          {verStatus === 'VERIFIED' && <span className="text-[10px] font-semibold as-verified-color">✓ Verified</span>}
-                          {verStatus === 'PENDING' && <span className="text-[10px] font-semibold text-[#C8A882]">⏳ Pending</span>}
+                          {verStatus === 'VERIFIED' && <span className="text-[10px] font-semibold as-verified-color">âœ“ Verified</span>}
+                          {verStatus === 'PENDING' && <span className="text-[10px] font-semibold text-[#C8A882]">â³ Pending</span>}
                           {verStatus === 'SELF_ASSERTED' && <span className="text-[10px] as-text-muted">Self-Asserted</span>}
                         </div>
-                        <p className="text-xs as-text-muted">{role}{year ? ` · ${year}` : ''}</p>
+                        <p className="text-xs as-text-muted">{role}{year ? ` Â· ${year}` : ''}</p>
                         {credit.collaborators && credit.collaborators.length > 0 && (
                           <div className="flex flex-wrap gap-1 mt-1.5">
                             {credit.collaborators.map((c, ci) => (
-                              <span key={ci} className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 as-text-secondary">{c}</span>
+                              <span key={ci} className="text-[10px] px-2 py-0.5 rounded-full bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.1)] as-text-secondary">{c}</span>
                             ))}
                           </div>
                         )}
@@ -1617,10 +1617,10 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
                     <p className="text-sm as-text-muted line-clamp-1">{app.cover_note}</p>
                     <Link
                       href={`/opportunities/${app.opportunity}`}
-                      style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "12px", fontWeight: 600, color: "#ffe16d", textDecoration: "none", marginTop: "8px" }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "12px", fontWeight: 600, color: "var(--as-accent)", textDecoration: "none", marginTop: "8px" }}
                       onClick={e => e.stopPropagation()}
                     >
-                      View Job →
+                      View Job &rarr;
                     </Link>
                   </div>
                 ))}
@@ -1637,7 +1637,7 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
     );
   }
 
-  // ── TALENT / CINEMATIC PROFILE ──
+  // â”€â”€ TALENT / CINEMATIC PROFILE â”€â”€
   if (!isHirerProfile) {
     return (
       <CinematicProfile 
@@ -1653,20 +1653,20 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
         onAcceptConnection={handleAcceptConnection}
         onRejectConnection={handleRejectConnection}
       >
-        <div className="bg-[rgba(22,22,24,0.7)] backdrop-blur-[20px] border border-white/5 p-8 rounded-2xl mt-4">
+        <div className="bg-[var(--as-glass)] backdrop-blur-[20px] border border-[rgb(var(--as-fg-rgb)/0.05)] p-8 rounded-2xl mt-4">
           {renderTabContent()}
         </div>
       </CinematicProfile>
     );
   }
 
-  // ── HIRER / STUDIO PROFILE ──
+  // â”€â”€ HIRER / STUDIO PROFILE â”€â”€
   return (
     <div className="artstage">
       {/* COVER */}
-      <div className="h-48 md:h-56 w-full bg-[#0e0e0f] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#ffd700]/10 blur-[120px] rounded-full pointer-events-none"></div>
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_30%,_rgba(255,215,0,0.05)_0%,_transparent_50%)]"></div>
+      <div className="h-48 md:h-56 w-full bg-[var(--as-surface-deep)] relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--as-accent)]/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_30%,_rgba(112,93,0,0.05)_0%,_transparent_50%)]"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent" />
       </div>
 
@@ -1679,7 +1679,7 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
               {talent.avatar ? (
                 <img src={talent.avatar} alt={talent.name} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-3xl font-bold as-accent bg-[rgba(255,215,0,0.1)]">
+                <div className="w-full h-full flex items-center justify-center text-3xl font-bold as-accent bg-[rgba(112,93,0,0.1)]">
                   {talent.name.substring(0, 2).toUpperCase()}
                 </div>
               )}
@@ -1704,7 +1704,7 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
 
               <p className="as-text-secondary text-sm mb-2">
                 Organization Location: <span className="font-semibold text-gray-900">{talent.location}</span>
-                {talent.agency && <span> · {talent.agency}</span>}
+                {talent.agency && <span> Â· {talent.agency}</span>}
               </p>
 
               <div className="flex flex-wrap items-center gap-4 text-sm as-text-muted mb-4">
@@ -1740,17 +1740,17 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
                       </button>
                     </div>
                   ) : (
-                    <button className="w-full md:w-auto rounded-[24px] bg-[#a80000] text-white font-bold py-2.5 px-8 flex items-center justify-center gap-2 hover:bg-[#8b0000] transition-colors disabled:opacity-50" onClick={handleConnect} disabled={connecting || connectionStatus !== null || !talent.owner}>
+                    <button className="w-full md:w-auto rounded-[24px] bg-[#ffd700] text-[#705e00] font-bold py-2.5 px-8 flex items-center justify-center gap-2 hover:bg-[#e9c400] transition-colors disabled:opacity-50" onClick={handleConnect} disabled={connecting || connectionStatus !== null || !talent.owner}>
                       {connectionStatus === null && <Plus className="w-5 h-5" />}
                       {connectionStatus === 'ACCEPTED' ? "Connected" : connectionStatus === 'PENDING' ? "Requested" : "Request connection"}
                     </button>
                   )}
-                  <button className="w-full md:w-auto rounded-[24px] bg-[var(--as-bg)] text-[var(--as-text)] border-[1.5px] border-[var(--as-border)] font-bold py-2.5 px-8 flex items-center justify-center gap-2 hover:bg-white/5 transition-colors disabled:opacity-50 shadow-sm" onClick={() => talent.owner ? router.push(`/messages/${talent.owner}`) : alert("This talent has not yet claimed their profile.")}>
+                  <button className="w-full md:w-auto rounded-[24px] bg-[var(--as-bg)] text-[var(--as-text)] border-[1.5px] border-[var(--as-border)] font-bold py-2.5 px-8 flex items-center justify-center gap-2 hover:bg-[rgb(var(--as-fg-rgb)/0.05)] transition-colors disabled:opacity-50 shadow-sm" onClick={() => talent.owner ? router.push(`/messages/${talent.owner}`) : alert("This talent has not yet claimed their profile.")}>
                     <MessageSquare className="w-5 h-5" /> Message
                   </button>
                 </>
               ) : (
-                <button className="w-full md:w-auto rounded-[24px] bg-[#a80000] text-white font-bold py-2.5 px-8 flex items-center justify-center gap-2 hover:bg-[#8b0000] transition-colors" onClick={() => router.push('/login')}>
+                <button className="w-full md:w-auto rounded-[24px] bg-[#ffd700] text-[#705e00] font-bold py-2.5 px-8 flex items-center justify-center gap-2 hover:bg-[#e9c400] transition-colors" onClick={() => router.push('/login')}>
                   Sign in to connect
                 </button>
               )}

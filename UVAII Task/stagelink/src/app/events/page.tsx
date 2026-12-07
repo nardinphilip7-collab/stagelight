@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -190,7 +190,7 @@ export default function EventsPage() {
               </div>
               <div>
                 <label style={{ fontSize: "12px", fontWeight: "600", color: "var(--as-text-muted)", display: "block", marginBottom: "4px" }}>Venue</label>
-                <input value={createForm.venue} onChange={e => setCreateForm(p => ({ ...p, venue: e.target.value }))} placeholder="Theatre name, studio…"
+                <input value={createForm.venue} onChange={e => setCreateForm(p => ({ ...p, venue: e.target.value }))} placeholder="Theatre name, studioâ€¦"
                   style={{ width: "100%", padding: "9px 12px", borderRadius: "9px", border: "1px solid var(--as-border)", fontSize: "14px", outline: "none", boxSizing: "border-box" }} />
               </div>
               <div>
@@ -217,24 +217,24 @@ export default function EventsPage() {
               {createForm.is_virtual && (
                 <div style={{ gridColumn: "1 / -1" }}>
                   <label style={{ fontSize: "12px", fontWeight: "600", color: "var(--as-text-muted)", display: "block", marginBottom: "4px" }}>Stream URL</label>
-                  <input type="url" value={createForm.stream_url} onChange={e => setCreateForm(p => ({ ...p, stream_url: e.target.value }))} placeholder="https://…"
+                  <input type="url" value={createForm.stream_url} onChange={e => setCreateForm(p => ({ ...p, stream_url: e.target.value }))} placeholder="https://â€¦"
                     style={{ width: "100%", padding: "9px 12px", borderRadius: "9px", border: "1px solid var(--as-border)", fontSize: "14px", outline: "none", boxSizing: "border-box" }} />
                 </div>
               )}
               <div style={{ gridColumn: "1 / -1" }}>
                 <label style={{ fontSize: "12px", fontWeight: "600", color: "var(--as-text-muted)", display: "block", marginBottom: "4px" }}>Cover Image URL (optional)</label>
-                <input type="url" value={createForm.cover_image} onChange={e => setCreateForm(p => ({ ...p, cover_image: e.target.value }))} placeholder="https://…"
+                <input type="url" value={createForm.cover_image} onChange={e => setCreateForm(p => ({ ...p, cover_image: e.target.value }))} placeholder="https://â€¦"
                   style={{ width: "100%", padding: "9px 12px", borderRadius: "9px", border: "1px solid var(--as-border)", fontSize: "14px", outline: "none", boxSizing: "border-box" }} />
               </div>
             </div>
             <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
               <button type="submit" disabled={creating} style={{
                 padding: "10px 24px", borderRadius: "9px", backgroundColor: "var(--as-accent)",
-                color: "white", border: "none", fontSize: "14px", fontWeight: "600", cursor: creating ? "not-allowed" : "pointer", opacity: creating ? 0.7 : 1,
+                color: "var(--as-text)", border: "none", fontSize: "14px", fontWeight: "600", cursor: creating ? "not-allowed" : "pointer", opacity: creating ? 0.7 : 1,
                 display: "flex", alignItems: "center", gap: "6px",
               }}>
                 {creating && <Loader2 style={{ width: "14px", height: "14px", animation: "spin 1s linear infinite" }} />}
-                {creating ? "Creating…" : "Publish Event"}
+                {creating ? "Creatingâ€¦" : "Publish Event"}
               </button>
               <button type="button" onClick={() => setShowCreate(false)} style={{
                 padding: "10px 20px", borderRadius: "9px", backgroundColor: "transparent",
@@ -247,7 +247,7 @@ export default function EventsPage() {
         {loading ? (
           <div style={{ textAlign: "center", padding: "80px 0" }}>
             <Loader2 style={{ width: "36px", height: "36px", color: "var(--as-accent)", margin: "0 auto 12px", animation: "spin 1s linear infinite" }} />
-            <p style={{ color: "var(--as-text-muted)", fontSize: "14px" }}>Loading events…</p>
+            <p style={{ color: "var(--as-text-muted)", fontSize: "14px" }}>Loading eventsâ€¦</p>
             <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
           </div>
         ) : error ? (
@@ -329,7 +329,7 @@ function EventCard({
           alignItems: "center",
           justifyContent: "center",
         }}>
-          <Calendar style={{ width: "40px", height: "40px", color: "white", opacity: 0.7 }} />
+          <Calendar style={{ width: "40px", height: "40px", color: "var(--as-text)", opacity: 0.7 }} />
         </div>
       )}
 
@@ -367,7 +367,7 @@ function EventCard({
         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
           <p style={{ fontSize: "12px", color: "var(--as-text-muted)", display: "flex", alignItems: "center", gap: "5px", margin: 0 }}>
             <Clock style={{ width: "11px", height: "11px", flexShrink: 0 }} />
-            {formatDate(event.event_date)} · {formatTime(event.event_date)}
+            {formatDate(event.event_date)} Â· {formatTime(event.event_date)}
           </p>
           {(event.venue || event.city) && (
             <p style={{ fontSize: "12px", color: "var(--as-text-muted)", display: "flex", alignItems: "center", gap: "5px", margin: 0 }}>

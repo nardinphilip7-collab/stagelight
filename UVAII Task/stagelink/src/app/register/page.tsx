@@ -1,40 +1,28 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { register } from "@/lib/auth";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const [fullName, setFullName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("ARTIST");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({
-        x: (e.clientX / window.innerWidth) * 100,
-        y: (e.clientY / window.innerHeight) * 100
-      });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
 
   function isWorkEmail(emailStr: string): boolean {
     const freeDomains = [
-      'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 
-      'icloud.com', 'aol.com', 'zoho.com', 'proton.me', 'protonmail.com',
-      'mail.com', 'yandex.com', 'gmx.com', 'live.com', 'msn.com'
+      "gmail.com", "yahoo.com", "hotmail.com", "outlook.com",
+      "icloud.com", "aol.com", "zoho.com", "proton.me", "protonmail.com",
+      "mail.com", "yandex.com", "gmx.com", "live.com", "msn.com",
     ];
-    const domain = emailStr.split('@')[1]?.toLowerCase().trim();
+    const domain = emailStr.split("@")[1]?.toLowerCase().trim();
     if (!domain) return false;
     return !freeDomains.includes(domain);
   }
@@ -48,18 +36,14 @@ export default function RegisterPage() {
       return;
     }
 
-    if (role === 'HIRER' && !isWorkEmail(email)) {
+    if (role === "HIRER" && !isWorkEmail(email)) {
       setError("Hirers must register with a valid company work email (e.g. name@company.com). Free public emails like @gmail, @yahoo, etc. are not accepted.");
       return;
     }
 
-    const nameParts = fullName.trim().split(" ");
-    const firstName = nameParts[0] || "";
-    const lastName = nameParts.slice(1).join(" ") || " ";
-
     setLoading(true);
     try {
-      await register(email, password, role, firstName, lastName);
+      await register(email, password, role, firstName.trim(), lastName.trim() || " ");
       router.push("/login?registered=true");
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Registration failed. Please try again.");
@@ -70,210 +54,219 @@ export default function RegisterPage() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{__html: `
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;600&display=swap');
+      <style dangerouslySetInnerHTML={{ __html: `
+        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap');
         @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
 
-        .font-syne { font-family: 'Syne', sans-serif; }
-        .font-outfit { font-family: 'Outfit', sans-serif; }
+        .reg-display { font-family: 'Syne', sans-serif; }
+        .reg-body { font-family: 'Hanken Grotesk', sans-serif; }
 
-        .material-symbols-outlined {
-            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+        .reg-page .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            direction: ltr;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
-        
-        .bg-cinematic {
-            background-image: linear-gradient(rgba(10, 10, 11, 0.85), rgba(10, 10, 11, 0.85)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBZoS4TeT-k3Nw1hflQ6Cv2R25Lxg1zo8xK-bv2PpmC0hPQwDUA2xopfvQEGqJWdxnglT61PVxj5EmE6oKFw9AkmFZeqeM7aJBr42LfyQa9-opRPoectCg6T99DAbnl9cMxABskjahHQAqYMOFA8tyv7cc6FQSEwCL9xWGzPK_E4IjN5wltdbte0P2mjMxv_dhbhfwpNbzqst8TH7vlNmCFHNUT9jTzMCRBfQKU7IiiUs80PN5wydy2XnvACmuPJ1mnvIYOHWtDdlLG');
-            background-size: cover;
-            background-position: center;
+        .spotlight-accent::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 6px;
+            background-color: #ffd700;
+            margin-top: 12px;
         }
-
-        .glass-panel {
-            background: rgba(22, 22, 24, 0.75);
-            backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+        .gallery-card-shadow {
+            box-shadow: 0px 2px 4px rgba(0,0,0,0.02), 0px 1px 2px rgba(0,0,0,0.03);
         }
-
-        .rim-light {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            border-left: 1px solid rgba(255, 255, 255, 0.05);
+        .reg-fade-in {
+            animation: regFadeIn 0.8s ease-out forwards;
         }
-
-        .input-focus-effect:focus {
-            outline: none;
-            border-color: #ffd700;
-            box-shadow: inset 0 0 8px rgba(255, 215, 0, 0.2);
+        @keyframes regFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
       `}} />
 
-      <div className="min-h-screen flex flex-col font-outfit text-[var(--as-text)] antialiased bg-cinematic bg-[#0A0A0B] overflow-x-hidden selection:bg-[#ffd700] selection:text-[#705e00]">
-        
-        {/* Header / Brand Anchor */}
-        <header className="fixed top-0 w-full z-50 flex justify-between items-center px-[20px] md:px-[64px] h-20 bg-[var(--as-bg)]/80 backdrop-blur-3xl border-b border-[#4d4732]/30">
-          <div className="font-syne text-[32px] leading-[1.3] font-bold text-[#ffd700] tracking-tighter">
-            StageLight
+      <div className="reg-page reg-body bg-[#f8f9fa] text-[#191c1d] min-h-screen overflow-x-hidden">
+        {/* TopNavBar */}
+        <nav className="fixed top-0 w-full z-50 bg-[#f8f9fa]/80 backdrop-blur-3xl border-b border-[#d0c6ab]/30 h-20 flex justify-between items-center px-5 md:px-16">
+          <div className="reg-display text-[40px] leading-[48px] font-bold text-[#191c1d] tracking-tighter">StageLight</div>
+          <div className="hidden md:flex items-center gap-2">
+            <Link className="reg-body text-[14px] font-semibold tracking-[0.05em] text-[#4d4732] hover:text-[#191c1d] transition-colors px-4" href="/explore">Talent</Link>
+            <Link className="reg-body text-[14px] font-semibold tracking-[0.05em] text-[#4d4732] hover:text-[#191c1d] transition-colors px-4" href="/opportunities">Production</Link>
+            <Link className="ml-4 px-6 py-2 bg-[#ffd700] text-[#705e00] reg-body text-[14px] font-semibold tracking-[0.05em] rounded-[0.25rem] active:scale-95 duration-150 transition-all" href="/login">Sign In</Link>
           </div>
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/explore" className="text-[#d0c6ab] hover:text-[var(--as-text)] transition-colors font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em]">Explore</Link>
-            <Link href="/talent" className="text-[#d0c6ab] hover:text-[var(--as-text)] transition-colors font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em]">Talent</Link>
-            <Link href="/login" className="bg-[#ffd700] text-[#221b00] px-6 py-2 rounded-lg font-outfit font-bold text-[14px] leading-[1.2] tracking-[0.05em] active:scale-95 transition-all">Sign In</Link>
+          <div className="md:hidden flex items-center gap-4">
+            <span className="material-symbols-outlined text-[#705d00]">search</span>
+            <span className="material-symbols-outlined text-[#705d00]">menu</span>
           </div>
-        </header>
+        </nav>
 
-        {/* Main Content Container */}
-        <main className="flex-grow flex items-center justify-center pt-24 pb-12 px-[20px]">
-          <div 
-            className="fixed inset-0 pointer-events-none transition-all duration-75"
-            style={{ background: `radial-gradient(circle at ${mousePos.x}% ${mousePos.y}%, rgba(255, 215, 0, 0.08) 0%, transparent 70%)` }}
-          ></div>
-          
-          <div className="w-full max-w-[480px] glass-panel rim-light rounded-xl p-10 relative z-10">
-            {/* Form Header */}
-            <div className="mb-10 text-center">
-              <h1 className="font-syne text-[48px] leading-[1.2] font-bold text-[#fff6df] mb-3">Create Your Backstage Pass</h1>
-              <p className="text-[#d0c6ab] font-outfit text-[16px] leading-[1.6]">Join the elite network of entertainment professionals.</p>
+        <main className="pt-20 min-h-screen flex flex-col md:flex-row max-w-[1440px] mx-auto">
+          {/* Content Side */}
+          <div className="flex-1 px-5 md:px-16 py-12 md:py-24 flex flex-col justify-center reg-fade-in">
+            <div className="mb-12">
+              <span className="reg-body text-[14px] font-semibold text-[#705d00] tracking-[0.2em] mb-4 block">ENTER THE SPOTLIGHT</span>
+              <h1 className="reg-display text-[32px] leading-[40px] md:text-[64px] md:leading-[72px] font-extrabold tracking-[-0.02em] text-[#191c1d] spotlight-accent mb-8">Join the Elite Network.</h1>
+              <p className="reg-body text-[18px] leading-[28px] text-[#5f5e5e] max-w-xl">
+                Elevate your professional trajectory in the entertainment industry. Connect with world-class talent, high-impact productions, and an archive of creative excellence.
+              </p>
             </div>
 
-            {/* Registration Form */}
-            <form className="space-y-6" onSubmit={handleSubmit}>
-              
-              {/* Full Name Field */}
-              <div className="space-y-2">
-                <label className="block font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em] text-[#d0c6ab] uppercase" htmlFor="full_name">Full Name</label>
-                <div className="relative group">
-                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#4d4732]">person</span>
-                  <input 
-                    className="w-full bg-[#0e0e0f] border border-[#4d4732]/50 rounded-lg py-4 pl-12 pr-4 text-[var(--as-text)] font-outfit text-[16px] input-focus-effect transition-all placeholder:text-[#4d4732]/50" 
-                    id="full_name" 
-                    name="fullName"
-                    placeholder="Stage name or legal name" 
-                    type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    required
-                  />
-                </div>
+            {/* Bento Grid Highlights */}
+            <div className="grid grid-cols-2 gap-6 max-w-xl">
+              <div className="p-6 bg-white gallery-card-shadow rounded-[0.25rem]">
+                <span className="material-symbols-outlined text-[#705d00] mb-4" style={{ fontVariationSettings: "'FILL' 1" }}>movie_filter</span>
+                <h3 className="reg-body text-[14px] font-semibold tracking-[0.05em] text-[#191c1d] mb-2">Exclusive Castings</h3>
+                <p className="reg-body text-[12px] leading-[16px] text-[#4d4732]">Access unlisted opportunities in film and stage.</p>
               </div>
+              <div className="p-6 bg-white gallery-card-shadow rounded-[0.25rem]">
+                <span className="material-symbols-outlined text-[#705d00] mb-4" style={{ fontVariationSettings: "'FILL' 1" }}>hub</span>
+                <h3 className="reg-body text-[14px] font-semibold tracking-[0.05em] text-[#191c1d] mb-2">Global Network</h3>
+                <p className="reg-body text-[12px] leading-[16px] text-[#4d4732]">Seamlessly collaborate with artists across continents.</p>
+              </div>
+            </div>
+          </div>
 
-              {/* Email Field */}
-              <div className="space-y-2">
-                <label className="block font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em] text-[#d0c6ab] uppercase" htmlFor="email">Email Address</label>
-                <div className="relative group">
-                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#4d4732]">mail</span>
-                  <input 
-                    className="w-full bg-[#0e0e0f] border border-[#4d4732]/50 rounded-lg py-4 pl-12 pr-4 text-[var(--as-text)] font-outfit text-[16px] input-focus-effect transition-all placeholder:text-[#4d4732]/50" 
-                    id="email" 
-                    name="email"
-                    placeholder="professional@industry.com" 
+          {/* Form Side */}
+          <div className="flex-1 px-5 md:px-16 py-12 md:py-24 bg-[#f3f4f5]/30 flex items-center justify-center">
+            <div className="w-full max-w-md bg-white p-8 md:p-12 gallery-card-shadow rounded-[0.25rem] border border-[#d0c6ab]/10 reg-fade-in" style={{ animationDelay: "0.2s" }}>
+              <h2 className="reg-display text-[24px] leading-[32px] font-bold text-[#191c1d] mb-8">Registration</h2>
+              <form className="space-y-6" onSubmit={handleSubmit}>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-2">
+                    <label className="reg-body text-[12px] font-medium text-[#5f5e5e] px-1">First Name</label>
+                    <input
+                      className="bg-white border-none gallery-card-shadow px-4 py-3 text-[#191c1d] focus:ring-1 focus:ring-[#191c1d] transition-all outline-none rounded-[0.125rem]"
+                      placeholder="Julian"
+                      type="text"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className="reg-body text-[12px] font-medium text-[#5f5e5e] px-1">Last Name</label>
+                    <input
+                      className="bg-white border-none gallery-card-shadow px-4 py-3 text-[#191c1d] focus:ring-1 focus:ring-[#191c1d] transition-all outline-none rounded-[0.125rem]"
+                      placeholder="Sterling"
+                      type="text"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                    />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label className="reg-body text-[12px] font-medium text-[#5f5e5e] px-1">Professional Email</label>
+                  <input
+                    className="bg-white border-none gallery-card-shadow px-4 py-3 text-[#191c1d] focus:ring-1 focus:ring-[#191c1d] transition-all outline-none rounded-[0.125rem]"
+                    placeholder="julian@stagelight.pro"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
                   />
                 </div>
-              </div>
-
-              {/* Password Field */}
-              <div className="space-y-2 relative">
-                <label className="block font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em] text-[#d0c6ab] uppercase" htmlFor="password">Password</label>
-                <div className="relative group">
-                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#4d4732]">lock</span>
-                  <input 
-                    className="w-full bg-[#0e0e0f] border border-[#4d4732]/50 rounded-lg py-4 pl-12 pr-12 text-[var(--as-text)] font-outfit text-[16px] input-focus-effect transition-all placeholder:text-[#4d4732]/50" 
-                    id="password" 
-                    name="password"
-                    placeholder="Create a secure password" 
-                    type={showPassword ? "text" : "password"}
+                <div className="flex flex-col gap-2">
+                  <label className="reg-body text-[12px] font-medium text-[#5f5e5e] px-1">Professional Role</label>
+                  <select
+                    className="bg-white border-none gallery-card-shadow px-4 py-3 text-[#191c1d] focus:ring-1 focus:ring-[#191c1d] transition-all outline-none rounded-[0.125rem] appearance-none cursor-pointer"
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                    required
+                  >
+                    <option value="ARTIST">Actor / Performer / Talent</option>
+                    <option value="HIRER">Director / Casting / Producer</option>
+                    <option value="FAN">Industry Enthusiast / Fan</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label className="reg-body text-[12px] font-medium text-[#5f5e5e] px-1">Create Password</label>
+                  <input
+                    className="bg-white border-none gallery-card-shadow px-4 py-3 text-[#191c1d] focus:ring-1 focus:ring-[#191c1d] transition-all outline-none rounded-[0.125rem]"
+                    placeholder="••••••••"
+                    type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
                     minLength={8}
                   />
-                  <button 
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4d4732] hover:text-[var(--as-text)] transition-colors" 
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                  >
-                    <span className="material-symbols-outlined text-base">{showPassword ? "visibility_off" : "visibility"}</span>
-                  </button>
                 </div>
-              </div>
-
-              {/* Role Dropdown */}
-              <div className="space-y-2">
-                <label className="block font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em] text-[#d0c6ab] uppercase" htmlFor="role">Professional Role</label>
-                <div className="relative">
-                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#4d4732]">theaters</span>
-                  <select 
-                    className="w-full appearance-none bg-[#0e0e0f] border border-[#4d4732]/50 rounded-lg py-4 pl-12 pr-10 text-[var(--as-text)] font-outfit text-[16px] input-focus-effect transition-all cursor-pointer" 
-                    id="role"
-                    value={role}
-                    onChange={(e) => setRole(e.target.value)}
-                    required
-                  >
-                    <option value="" disabled className="bg-[var(--as-bg)]">Select your craft</option>
-                    <option value="ARTIST" className="bg-[var(--as-bg)]">Actor / Performer / Talent</option>
-                    <option value="HIRER" className="bg-[var(--as-bg)]">Director / Casting / Producer</option>
-                    <option value="FAN" className="bg-[var(--as-bg)]">Industry Enthusiast / Fan</option>
-                  </select>
-                  <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-[#4d4732] pointer-events-none">expand_more</span>
-                </div>
-              </div>
-
-              {/* Terms Checkbox */}
-              <div className="flex items-center gap-3 group cursor-pointer relative mt-2">
-                <div className="relative flex items-center">
-                  <input 
-                    className="peer appearance-none w-5 h-5 border border-[#4d4732] rounded bg-transparent checked:bg-[#ffd700] checked:border-[#ffd700] transition-all cursor-pointer" 
-                    id="terms" 
-                    type="checkbox" 
+                <div className="flex items-start gap-3 py-2">
+                  <input
+                    className="mt-1 rounded-sm border-[#d0c6ab] text-[#705d00] focus:ring-[#705d00] h-4 w-4"
+                    id="terms"
+                    type="checkbox"
                     checked={acceptedTerms}
                     onChange={(e) => setAcceptedTerms(e.target.checked)}
                   />
-                  <span className="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#705e00] opacity-0 peer-checked:opacity-100 text-[16px] pointer-events-none" style={{ fontVariationSettings: "'wght' 700" }}>check</span>
+                  <label className="reg-body text-[12px] leading-[16px] text-[#4d4732]" htmlFor="terms">
+                    I agree to the <Link className="text-[#705d00] hover:underline" href="/terms">Terms of Service</Link> and acknowledge the <Link className="text-[#705d00] hover:underline" href="/privacy">Privacy Policy</Link> regarding my portfolio data.
+                  </label>
                 </div>
-                <label className="font-outfit text-[16px] leading-[1.6] text-[#d0c6ab] cursor-pointer select-none" htmlFor="terms">
-                  I agree to the <Link href="/terms" className="text-[#ffd700] hover:underline" onClick={(e) => e.stopPropagation()}>Terms of Service</Link> & <Link href="/privacy" className="text-[#ffd700] hover:underline" onClick={(e) => e.stopPropagation()}>Privacy</Link>
-                </label>
-              </div>
 
-              {error && (
-                <div className="text-red-500 text-sm font-outfit mt-2">{error}</div>
-              )}
+                {error && (
+                  <div className="reg-body text-[14px] text-[#ba1a1a]">{error}</div>
+                )}
 
-              {/* CTA Button */}
-              <div className="pt-4">
-                <button 
-                  disabled={loading}
-                  className="w-full bg-[#ffd700] text-[#221b00] py-5 rounded-lg font-syne text-[18px] font-bold tracking-tight shadow-[0_0_20px_rgba(255,215,0,0.2)] hover:shadow-[0_0_30px_rgba(255,215,0,0.4)] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed" 
+                <button
+                  className="w-full py-4 bg-[#ffd700] text-[#705e00] reg-body text-[14px] font-semibold tracking-[0.05em] rounded-[0.125rem] hover:bg-[#ffe16d] transition-colors active:scale-[0.98] duration-150 mt-4 disabled:opacity-70 disabled:cursor-not-allowed"
                   type="submit"
+                  disabled={loading}
                 >
-                  {loading ? "Creating Account..." : "Create Account"}
-                  {!loading && <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>}
+                  {loading ? "Creating Profile…" : "Create Professional Profile"}
                 </button>
-              </div>
-            </form>
-
-            {/* Sign In Link */}
-            <div className="mt-8 text-center">
-              <p className="text-[#d0c6ab] font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em]">
-                Already part of the crew? <Link className="text-[#fff6df] hover:underline transition-all" href="/login">Sign In</Link>
-              </p>
+                <div className="text-center pt-4">
+                  <p className="reg-body text-[12px] text-[#4d4732]">
+                    Already a member? <Link className="text-[#705d00] font-bold hover:underline" href="/login">Sign In</Link>
+                  </p>
+                </div>
+              </form>
             </div>
           </div>
         </main>
 
-        {/* Footer */}
-        <footer className="w-full py-12 bg-[#0e0e0f]/50 backdrop-blur-md border-t border-[#4d4732]/10 z-10 relative">
-          <div className="flex flex-col md:flex-row justify-between items-center px-[20px] md:px-[64px] max-w-[1440px] mx-auto gap-6">
-            <div className="font-outfit text-[16px] leading-[1.6] text-[#d0c6ab]">
-              © 2024 StageLight Entertainment Platform. All rights reserved.
+        {/* Visual Anchor Section */}
+        <section className="max-w-[1440px] mx-auto px-5 md:px-16 py-24 border-t border-[#d0c6ab]/10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-[400px]">
+            <div className="relative rounded-[0.25rem] overflow-hidden gallery-card-shadow col-span-1 md:col-span-2">
+              <img
+                className="w-full h-full object-cover"
+                alt="A sophisticated, high-end theater interior with rows of velvet seating and a brightly lit stage in the distance."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5CbyluRXsnUDCGZ4vCr3qJYF1cqAcWEplxI89OewAOB_2htxnrwETj-VVKvmkjrj_g-fDauAWjUsWKXWA-xl2CMZovjrOH3PHemkVCwlOkFITIAJ0gpAnOObMQESui8RfY6wGYlPMbyCv5PAFqVq5gnlWSbHE-8nlhfgYXLczb77KLn6nKQZrI-nvtYuS_hwNHa41x1mSSg1ue_HTISSUaIa_vI0fPEAqDXBeiRYAy-Ke6Q3iGjNF_HHr2pRPCyLwhSetoc_DzJAu"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-12">
+                <h3 className="text-white reg-display text-[24px] leading-[32px] font-bold">Your stage is waiting.</h3>
+              </div>
             </div>
-            <div className="flex gap-8">
-              <Link className="text-[#d0c6ab] hover:text-[#fff6df] transition-colors font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em]" href="#">Privacy Policy</Link>
-              <Link className="text-[#d0c6ab] hover:text-[#fff6df] transition-colors font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em]" href="#">Terms of Service</Link>
-              <Link className="text-[#d0c6ab] hover:text-[#fff6df] transition-colors font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em]" href="#">Cookie Policy</Link>
-              <Link className="text-[#d0c6ab] hover:text-[#fff6df] transition-colors font-outfit font-semibold text-[14px] leading-[1.2] tracking-[0.05em]" href="#">Contact Support</Link>
+            <div className="relative rounded-[0.25rem] overflow-hidden gallery-card-shadow">
+              <img
+                className="w-full h-full object-cover"
+                alt="A close-up, editorial-style photograph of a professional film camera on a gimbal against a minimalist studio backdrop."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpVaDYdurJWab39C4uaPThG8Pe1ffMAvNUREg1W0OVQE7a1PJt83nBOZceNmvNo0t2NdBFHdHi1jFBA3LPG5bvpfjokEP1U6vR1ezE2gcRd6xz6c_qIOBU_lgIG7xE50ySAWoN5y5XbDuOwXjiyV8d0mBIQeolyP8ljKr5ZclGRbGU-shUw6z7zjjJNIYVv710rPJVxOwMnKI1pcqq5Oz0TwG01ptJvDPmsSRNeq3Le7q_f6RSzAp4k6gfc_AGP-LPoC0VQ4bNWCoP"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="w-full py-12 bg-white border-t border-[#d0c6ab]/10">
+          <div className="flex flex-col md:flex-row justify-between items-center px-5 md:px-16 max-w-[1440px] mx-auto gap-8">
+            <div className="flex flex-col items-center md:items-start gap-4">
+              <div className="reg-display text-[40px] leading-[48px] text-[#191c1d] tracking-tighter font-bold">StageLight</div>
+              <p className="reg-body text-[12px] text-[#4d4732]">© 2024 StageLight Entertainment Platform. All rights reserved.</p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
+              <Link className="reg-body text-[16px] text-[#4d4732] hover:text-[#705d00] transition-colors" href="/privacy">Privacy Policy</Link>
+              <Link className="reg-body text-[16px] text-[#4d4732] hover:text-[#705d00] transition-colors" href="/terms">Terms of Service</Link>
+              <Link className="reg-body text-[16px] text-[#4d4732] hover:text-[#705d00] transition-colors" href="/privacy">Cookie Policy</Link>
+              <Link className="reg-body text-[16px] text-[#4d4732] hover:text-[#705d00] transition-colors" href="/messages">Contact Support</Link>
             </div>
           </div>
         </footer>
@@ -281,4 +274,3 @@ export default function RegisterPage() {
     </>
   );
 }
-

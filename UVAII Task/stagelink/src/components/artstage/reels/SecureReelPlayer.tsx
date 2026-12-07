@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useEffect, useState, useCallback } from "react";
 import { Play, Pause, Volume2, VolumeX, AlertTriangle, Lock } from "lucide-react";
@@ -187,7 +187,7 @@ export function SecureReelPlayer({
           <button onClick={togglePlay} className="w-8 h-8 flex items-center justify-center text-white hover:scale-110 transition-transform">
             {playing ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 fill-white" />}
           </button>
-          <div className="flex-1 h-1 bg-white/20 rounded-full overflow-hidden cursor-pointer" onClick={(e) => {
+          <div className="flex-1 h-1 bg-[rgb(var(--as-fg-rgb)/0.2)] rounded-full overflow-hidden cursor-pointer" onClick={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
             handleSeek(((e.clientX - rect.left) / rect.width) * duration);
           }}>

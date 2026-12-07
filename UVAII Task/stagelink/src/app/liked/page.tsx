@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -41,7 +41,7 @@ export default function LikedPage() {
           <Heart className="w-5 h-5" style={{ color: "#C8312A" }} />
           <h1 className="font-semibold text-base" style={{ color: "var(--as-text)", fontFamily: "var(--as-font-display)" }}>Liked Content</h1>
           {!loading && (
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "var(--as-accent)", color: "#fff" }}>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "var(--as-accent)", color: "var(--as-text)" }}>
               {posts.length}
             </span>
           )}

@@ -14,6 +14,7 @@ from .views import (
     AvailabilityViewSet, UploadView, RosterView, EventViewSet, SkillEntryViewSet,
     EndorsementViewSet, AuditionSlotViewSet, CallbackRoundViewSet,
     CreditViewSet, UnionAffiliationViewSet, HirerSearchView,
+    OpportunityCastingView, OpportunityCastingQueueView, BringToStageView, RemoveFromStageView, SubmitCastingReviewView, CastingChatView,
 )
 
 router = DefaultRouter()
@@ -72,4 +73,12 @@ urlpatterns = [
     path('duets/', DuetCreateView.as_view(), name='duet-create'),
     path('roster/', RosterView.as_view(), name='roster'),
     path('hirers/', HirerSearchView.as_view(), name='hirer-search'),
+
+    # Opportunity Live Casting endpoints
+    path('opportunities/<str:opp_id>/casting/', OpportunityCastingView.as_view(), name='opportunity-casting'),
+    path('opportunities/<str:opp_id>/casting/queue/', OpportunityCastingQueueView.as_view(), name='opportunity-casting-queue'),
+    path('opportunities/<str:opp_id>/casting/bring-to-stage/', BringToStageView.as_view(), name='opportunity-casting-bring-to-stage'),
+    path('opportunities/<str:opp_id>/casting/remove-from-stage/', RemoveFromStageView.as_view(), name='opportunity-casting-remove-from-stage'),
+    path('opportunities/<str:opp_id>/casting/submit-review/', SubmitCastingReviewView.as_view(), name='opportunity-casting-submit-review'),
+    path('opportunities/<str:opp_id>/casting/chat/', CastingChatView.as_view(), name='opportunity-casting-chat'),
 ]

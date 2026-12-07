@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef, useCallback } from "react";
 import {
@@ -120,7 +120,7 @@ export function MultiClipEditor({ reelType, onClipsChange }: MultiClipEditorProp
         </div>
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgb(var(--as-fg-rgb)/0.1)] hover:bg-[rgb(var(--as-fg-rgb)/0.2)] text-white text-xs font-semibold transition-colors"
         >
           <Plus className="w-3.5 h-3.5" /> Add Clips
         </button>
@@ -143,7 +143,7 @@ export function MultiClipEditor({ reelType, onClipsChange }: MultiClipEditorProp
             {remaining >= 0 && <span className="ml-1 text-white/30">({fmt(remaining)} left)</span>}
           </span>
         </div>
-        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+        <div className="h-1.5 rounded-full bg-[rgb(var(--as-fg-rgb)/0.1)] overflow-hidden">
           <div
             className="h-full rounded-full transition-all"
             style={{
@@ -163,7 +163,7 @@ export function MultiClipEditor({ reelType, onClipsChange }: MultiClipEditorProp
       {/* Clip list */}
       {clips.length === 0 ? (
         <div
-          className="border-2 border-dashed border-white/10 rounded-2xl py-10 flex flex-col items-center gap-2 cursor-pointer hover:border-white/20 transition-colors"
+          className="border-2 border-dashed border-[rgb(var(--as-fg-rgb)/0.1)] rounded-2xl py-10 flex flex-col items-center gap-2 cursor-pointer hover:border-[rgb(var(--as-fg-rgb)/0.2)] transition-colors"
           onClick={() => fileInputRef.current?.click()}
         >
           <Film className="w-8 h-8 text-white/20" />
@@ -181,13 +181,13 @@ export function MultiClipEditor({ reelType, onClipsChange }: MultiClipEditorProp
               onDrop={() => onDrop(i)}
               onDragEnd={() => { setDragIdx(null); setOverIdx(null); }}
               className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all cursor-grab active:cursor-grabbing ${
-                overIdx === i ? "border-[#a9000f] bg-[#a9000f]/10" : "border-white/10 bg-white/5"
+                overIdx === i ? "border-[#a9000f] bg-[#a9000f]/10" : "border-[rgb(var(--as-fg-rgb)/0.1)] bg-[rgb(var(--as-fg-rgb)/0.05)]"
               } ${dragIdx === i ? "opacity-40" : ""}`}
             >
               <GripVertical className="w-4 h-4 text-white/30 shrink-0" />
 
               {/* Thumbnail placeholder */}
-              <div className="w-12 h-9 rounded-lg bg-white/10 overflow-hidden shrink-0">
+              <div className="w-12 h-9 rounded-lg bg-[rgb(var(--as-fg-rgb)/0.1)] overflow-hidden shrink-0">
                 <video src={clip.url} muted playsInline className="w-full h-full object-cover" />
               </div>
 
@@ -197,13 +197,13 @@ export function MultiClipEditor({ reelType, onClipsChange }: MultiClipEditorProp
               </div>
 
               <div className="flex items-center gap-1">
-                <button onClick={() => move(i, i - 1)} disabled={i === 0} className="p-1 rounded-lg hover:bg-white/10 text-white/40 hover:text-white disabled:opacity-20 transition-colors">
+                <button onClick={() => move(i, i - 1)} disabled={i === 0} className="p-1 rounded-lg hover:bg-[rgb(var(--as-fg-rgb)/0.1)] text-white/40 hover:text-white disabled:opacity-20 transition-colors">
                   <ChevronUp className="w-3.5 h-3.5" />
                 </button>
-                <button onClick={() => move(i, i + 1)} disabled={i === clips.length - 1} className="p-1 rounded-lg hover:bg-white/10 text-white/40 hover:text-white disabled:opacity-20 transition-colors">
+                <button onClick={() => move(i, i + 1)} disabled={i === clips.length - 1} className="p-1 rounded-lg hover:bg-[rgb(var(--as-fg-rgb)/0.1)] text-white/40 hover:text-white disabled:opacity-20 transition-colors">
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
-                <button onClick={() => removeClip(clip.id)} className="p-1 rounded-lg hover:bg-white/10 text-white/40 hover:text-red-400 transition-colors">
+                <button onClick={() => removeClip(clip.id)} className="p-1 rounded-lg hover:bg-[rgb(var(--as-fg-rgb)/0.1)] text-white/40 hover:text-red-400 transition-colors">
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>

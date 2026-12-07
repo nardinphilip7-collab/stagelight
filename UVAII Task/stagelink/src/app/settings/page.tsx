@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -14,16 +14,16 @@ import Link from "next/link";
 import { logout } from "@/lib/auth";
 
 const glass: React.CSSProperties = {
-  background: "rgba(22,22,24,0.7)",
+  background: "var(--as-glass)",
   backdropFilter: "blur(20px)",
   WebkitBackdropFilter: "blur(20px)",
-  border: "1px solid rgba(255,255,255,0.1)",
+  border: "1px solid rgb(var(--as-fg-rgb)/0.1)",
 };
 const iconTile: React.CSSProperties = {
-  backgroundColor: "rgba(255,215,0,0.1)",
-  border: "1px solid rgba(255,215,0,0.2)",
+  backgroundColor: "rgba(112,93,0,0.1)",
+  border: "1px solid rgba(112,93,0,0.2)",
 };
-const SYNE = "var(--font-syne, sans-serif)";
+const SYNE = "var(--font-display, sans-serif)";
 
 export default function SettingsPage() {
   const currentUser = getUser();
@@ -116,7 +116,7 @@ export default function SettingsPage() {
               <User style={{ width: "28px", height: "28px", color: "var(--as-accent)" }} />
             </div>
             <div>
-              <h1 style={{ fontFamily: SYNE, fontSize: "36px", fontWeight: "700", color: "#ffd700", letterSpacing: "-0.02em", margin: 0 }}>
+              <h1 style={{ fontFamily: SYNE, fontSize: "36px", fontWeight: "700", color: "var(--as-accent)", letterSpacing: "-0.02em", margin: 0 }}>
                 Settings
               </h1>
               <p style={{ color: "var(--as-text-muted)", fontSize: "14px", marginTop: "4px" }}>
@@ -137,7 +137,7 @@ export default function SettingsPage() {
                   <User style={{ width: "20px", height: "20px", color: "var(--as-accent)" }} />
                 </div>
                 <div>
-                  <h2 style={{ fontFamily: SYNE, fontSize: "18px", fontWeight: "700", color: "#fff", margin: 0 }}>Account Information</h2>
+                  <h2 style={{ fontFamily: SYNE, fontSize: "18px", fontWeight: "700", color: "var(--as-text)", margin: 0 }}>Account Information</h2>
                   <p style={{ fontSize: "13px", color: "var(--as-text-muted)", marginTop: "2px" }}>Manage your personal details and account settings</p>
                 </div>
               </div>
@@ -149,7 +149,7 @@ export default function SettingsPage() {
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <div>
                       <p style={{ fontSize: "13px", color: "var(--as-text-muted)", marginBottom: "2px" }}>Email Address</p>
-                      <p style={{ fontSize: "15px", fontWeight: "500", color: "var(--as-text)", margin: 0 }}>{currentUser?.email ?? "—"}</p>
+                      <p style={{ fontSize: "15px", fontWeight: "500", color: "var(--as-text)", margin: 0 }}>{currentUser?.email ?? "â€”"}</p>
                     </div>
                   </div>
                 </div>
@@ -163,11 +163,11 @@ export default function SettingsPage() {
                       borderRadius: "9999px",
                       fontSize: "12px",
                       fontWeight: "600",
-                      backgroundColor: "rgba(255,215,0,0.12)",
-                      border: "1px solid rgba(255,215,0,0.25)",
-                      color: "#ffd700"
+                      backgroundColor: "rgba(112,93,0,0.12)",
+                      border: "1px solid rgba(112,93,0,0.25)",
+                      color: "var(--as-accent)"
                     }}>
-                      {currentUser?.role ?? "—"}
+                      {currentUser?.role ?? "â€”"}
                     </span>
                   </div>
                 </div>
@@ -178,7 +178,7 @@ export default function SettingsPage() {
                     <p style={{ fontSize: "15px", fontWeight: "500", color: "var(--as-text)", margin: 0 }}>
                       {meData?.date_joined
                         ? new Date(meData.date_joined).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-                        : '—'}
+                        : 'â€”'}
                     </p>
                   </div>
                 </div>
@@ -225,7 +225,7 @@ export default function SettingsPage() {
                   <Shield style={{ width: "20px", height: "20px", color: "var(--as-accent)" }} />
                 </div>
                 <div>
-                  <h2 style={{ fontFamily: SYNE, fontSize: "18px", fontWeight: "700", color: "#fff", margin: 0 }}>Security</h2>
+                  <h2 style={{ fontFamily: SYNE, fontSize: "18px", fontWeight: "700", color: "var(--as-text)", margin: 0 }}>Security</h2>
                   <p style={{ fontSize: "13px", color: "var(--as-text-muted)", marginTop: "2px" }}>Protect your account with strong security settings</p>
                 </div>
               </div>
@@ -249,7 +249,7 @@ export default function SettingsPage() {
                         paddingRight: "44px",
                         borderRadius: "12px",
                         border: "1px solid var(--as-border)",
-                        backgroundColor: "#1c1b1c",
+                        backgroundColor: "var(--as-surface)",
                         fontSize: "14px",
                         color: "var(--as-text)",
                         outline: "none",
@@ -293,7 +293,7 @@ export default function SettingsPage() {
                         paddingRight: "44px",
                         borderRadius: "12px",
                         border: "1px solid var(--as-border)",
-                        backgroundColor: "#1c1b1c",
+                        backgroundColor: "var(--as-surface)",
                         fontSize: "14px",
                         color: "var(--as-text)",
                         outline: "none",
@@ -338,7 +338,7 @@ export default function SettingsPage() {
                         paddingRight: "44px",
                         borderRadius: "12px",
                         border: "1px solid var(--as-border)",
-                        backgroundColor: "#1c1b1c",
+                        backgroundColor: "var(--as-surface)",
                         fontSize: "14px",
                         color: "var(--as-text)",
                         outline: "none",
@@ -377,9 +377,9 @@ export default function SettingsPage() {
                     alignItems: "center",
                     gap: "10px",
                   }}>
-                    {pwMessage.ok && <CheckCircle2 style={{ width: "16px", height: "16px", color: "#00dbe8" }} />}
+                    {pwMessage.ok && <CheckCircle2 style={{ width: "16px", height: "16px", color: "var(--as-verified)" }} />}
                     {!pwMessage.ok && <AlertCircle style={{ width: "16px", height: "16px", color: "#ffb4ab" }} />}
-                    <p style={{ fontSize: "13px", color: pwMessage.ok ? "#00dbe8" : "#ffb4ab", margin: 0 }}>
+                    <p style={{ fontSize: "13px", color: pwMessage.ok ? "var(--as-verified)" : "#ffb4ab", margin: 0 }}>
                       {pwMessage.text}
                     </p>
                   </div>
@@ -392,8 +392,8 @@ export default function SettingsPage() {
                     width: "100%",
                     padding: "12px",
                     borderRadius: "9999px",
-                    backgroundColor: "#ffd700",
-                    color: "#221b00",
+                    backgroundColor: "var(--as-accent)",
+                    color: "#705e00",
                     border: "none",
                     cursor: "pointer",
                     fontWeight: "700",
@@ -405,7 +405,7 @@ export default function SettingsPage() {
                     gap: "8px",
                     opacity: pwSaving ? 0.7 : 1,
                   }}
-                  onMouseEnter={e => !pwSaving && (e.currentTarget.style.boxShadow = "0 0 20px rgba(255,215,0,0.35)")}
+                  onMouseEnter={e => !pwSaving && (e.currentTarget.style.boxShadow = "0 0 20px rgba(112,93,0,0.35)")}
                   onMouseLeave={e => (e.currentTarget.style.boxShadow = "none")}
                 >
                   {pwSaving ? <Loader2 style={{ width: "16px", height: "16px", animation: "spin 1s linear infinite" }} /> : <KeyRound style={{ width: "16px", height: "16px" }} />}
@@ -423,7 +423,7 @@ export default function SettingsPage() {
                   <Bell style={{ width: "20px", height: "20px", color: "var(--as-accent)" }} />
                 </div>
                 <div>
-                  <h2 style={{ fontFamily: SYNE, fontSize: "18px", fontWeight: "700", color: "#fff", margin: 0 }}>Notification Preferences</h2>
+                  <h2 style={{ fontFamily: SYNE, fontSize: "18px", fontWeight: "700", color: "var(--as-text)", margin: 0 }}>Notification Preferences</h2>
                   <p style={{ fontSize: "13px", color: "var(--as-text-muted)", marginTop: "2px" }}>Control how and when you receive notifications</p>
                 </div>
               </div>
@@ -464,7 +464,7 @@ export default function SettingsPage() {
                         width: "20px",
                         height: "20px",
                         borderRadius: "50%",
-                        backgroundColor: "#1c1b1c",
+                        backgroundColor: "var(--as-surface)",
                         position: "absolute",
                         top: "2px",
                         left: notifPrefs[item.key] ? "22px" : "2px",
@@ -487,7 +487,7 @@ export default function SettingsPage() {
                   <Activity style={{ width: "20px", height: "20px", color: "var(--as-accent)" }} />
                 </div>
                 <div>
-                  <h2 style={{ fontFamily: SYNE, fontSize: "18px", fontWeight: "700", color: "#fff", margin: 0 }}>Activity</h2>
+                  <h2 style={{ fontFamily: SYNE, fontSize: "18px", fontWeight: "700", color: "var(--as-text)", margin: 0 }}>Activity</h2>
                   <p style={{ fontSize: "13px", color: "var(--as-text-muted)", marginTop: "2px" }}>Browse your saved and liked content</p>
                 </div>
               </div>
@@ -498,13 +498,13 @@ export default function SettingsPage() {
                 <div style={{
                   display: "flex", alignItems: "center", justifyContent: "space-between",
                   padding: "16px", borderRadius: "12px", border: "1px solid var(--as-border)",
-                  backgroundColor: "#131314", transition: "all 0.2s",
+                  backgroundColor: "var(--as-bg)", transition: "all 0.2s",
                 }}
                   onMouseEnter={e => e.currentTarget.style.borderColor = "var(--as-accent)"}
                   onMouseLeave={e => e.currentTarget.style.borderColor = "var(--as-border)"}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                    <div style={{ width: "36px", height: "36px", borderRadius: "10px", backgroundColor: "#1c1b1c", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
+                    <div style={{ width: "36px", height: "36px", borderRadius: "10px", backgroundColor: "var(--as-surface)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
                       <Bookmark style={{ width: "18px", height: "18px", color: "var(--as-accent)" }} />
                     </div>
                     <div>
@@ -520,13 +520,13 @@ export default function SettingsPage() {
                 <div style={{
                   display: "flex", alignItems: "center", justifyContent: "space-between",
                   padding: "16px", borderRadius: "12px", border: "1px solid var(--as-border)",
-                  backgroundColor: "#131314", transition: "all 0.2s",
+                  backgroundColor: "var(--as-bg)", transition: "all 0.2s",
                 }}
                   onMouseEnter={e => e.currentTarget.style.borderColor = "var(--as-accent)"}
                   onMouseLeave={e => e.currentTarget.style.borderColor = "var(--as-border)"}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                    <div style={{ width: "36px", height: "36px", borderRadius: "10px", backgroundColor: "#1c1b1c", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
+                    <div style={{ width: "36px", height: "36px", borderRadius: "10px", backgroundColor: "var(--as-surface)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
                       <Heart style={{ width: "18px", height: "18px", color: "#C8312A" }} />
                     </div>
                     <div>
@@ -544,15 +544,15 @@ export default function SettingsPage() {
           <div style={{ ...glass, borderRadius: "20px", overflow: "hidden", opacity: 0.6 }}>
             <div style={{ padding: "24px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "8px" }}>
-                <div style={{ width: "40px", height: "40px", borderRadius: "12px", backgroundColor: "#131314", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ width: "40px", height: "40px", borderRadius: "12px", backgroundColor: "var(--as-bg)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <CreditCard style={{ width: "20px", height: "20px", color: "var(--as-text-muted)" }} />
                 </div>
                 <div>
-                  <h2 style={{ fontFamily: SYNE, fontSize: "18px", fontWeight: "700", color: "#fff", margin: 0 }}>Billing & Payments</h2>
+                  <h2 style={{ fontFamily: SYNE, fontSize: "18px", fontWeight: "700", color: "var(--as-text)", margin: 0 }}>Billing & Payments</h2>
                   <p style={{ fontSize: "13px", color: "var(--as-text-muted)", marginTop: "2px" }}>Manage your payment methods and subscription</p>
                 </div>
               </div>
-              <div style={{ marginTop: "16px", padding: "20px", backgroundColor: "#131314", borderRadius: "12px", textAlign: "center" }}>
+              <div style={{ marginTop: "16px", padding: "20px", backgroundColor: "var(--as-bg)", borderRadius: "12px", textAlign: "center" }}>
                 <p style={{ fontSize: "13px", color: "var(--as-text-muted)", margin: 0 }}>Payment features will be available soon</p>
               </div>
             </div>

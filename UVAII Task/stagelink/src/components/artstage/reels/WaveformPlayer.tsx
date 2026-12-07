@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useRef, useEffect, useCallback } from "react";
 
 interface WaveformPlayerProps {
-  peaks: number[];          // Normalised 0–1 amplitude array
+  peaks: number[];          // Normalised 0â€“1 amplitude array
   currentTime: number;      // seconds
   duration: number;         // seconds
   onSeek?: (time: number) => void;
@@ -51,7 +51,7 @@ export function WaveformPlayer({
       if (isPlayed) {
         ctx.fillStyle = accentColor;
       } else {
-        ctx.fillStyle = "rgba(255,255,255,0.25)";
+        ctx.fillStyle = "rgb(var(--as-fg-rgb)/0.25)";
       }
       ctx.fill();
     });
@@ -82,7 +82,7 @@ export function WaveformPlayer({
   if (peaks.length === 0) {
     return (
       <div
-        className="w-full rounded-lg bg-white/10 flex items-center justify-center"
+        className="w-full rounded-lg bg-[rgb(var(--as-fg-rgb)/0.1)] flex items-center justify-center"
         style={{ height }}
       >
         <span className="text-xs text-white/40">No waveform</span>

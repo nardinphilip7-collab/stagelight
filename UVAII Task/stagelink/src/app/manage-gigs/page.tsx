@@ -21,11 +21,9 @@ interface Opportunity {
 }
 
 const GLASS: React.CSSProperties = {
-  background: "rgba(22,22,24,0.75)",
-  backdropFilter: "blur(20px)",
-  WebkitBackdropFilter: "blur(20px)",
-  border: "1px solid rgba(255,225,109,0.1)",
-  borderLeft: "4px solid rgba(255,215,0,0.4)",
+  background: "var(--as-surface)",
+  border: "1.5px solid var(--as-border)",
+  borderLeft: "4px solid var(--as-accent)",
 };
 
 export default function ManageGigsPage() {
@@ -50,12 +48,12 @@ export default function ManageGigsPage() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <h1
-              className="text-3xl md:text-4xl font-bold text-primary"
-              style={{ fontFamily: "var(--font-syne, sans-serif)" }}
+              className="text-3xl md:text-4xl font-bold text-[#191c1d]"
+              style={{ fontFamily: "var(--font-display, sans-serif)" }}
             >
               Manage Your Gigs
             </h1>
-            <p className="text-muted-foreground mt-2">Track applicants and manage your hiring pipeline.</p>
+            <p className="text-[var(--as-text-secondary)] mt-2">Track applicants and manage your hiring pipeline.</p>
           </div>
           <Link href="/manage-gigs/new">
             <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold">
@@ -83,21 +81,21 @@ export default function ManageGigsPage() {
                 key={gig.id}
                 className="rounded-2xl p-6 flex flex-col justify-between transition-all duration-200"
                 style={GLASS}
-                onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 24px rgba(255,215,0,0.14)")}
+                onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 24px rgba(112,93,0,0.14)")}
                 onMouseLeave={e => (e.currentTarget.style.boxShadow = "none")}
               >
                 <div>
                   <div className="flex justify-between items-start mb-4">
                     <div
                       className="w-12 h-12 rounded-xl flex items-center justify-center"
-                      style={{ background: "rgba(255,215,0,0.08)", border: "1px solid rgba(255,215,0,0.15)" }}
+                      style={{ background: "rgba(112,93,0,0.08)", border: "1px solid rgba(112,93,0,0.15)" }}
                     >
                       <DynamicIcon name={gig.company_logo} className="w-6 h-6 text-primary/80" />
                     </div>
                     {gig.urgent && <Badge variant="destructive" className="rounded-md">Urgent</Badge>}
                   </div>
                   <h3 className="font-bold text-xl mb-2 line-clamp-2">{gig.title}</h3>
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
+                  <div className="flex items-center gap-4 text-sm text-[var(--as-text-secondary)] mb-6">
                     <span className="flex items-center gap-1">
                       <Clock className="w-4 h-4" />
                       {gig.deadline}
@@ -113,8 +111,8 @@ export default function ManageGigsPage() {
                   <Button
                     variant="outline"
                     className="w-full justify-between transition-all bg-transparent"
-                    style={{ border: "1px solid rgba(255,215,0,0.25)", color: "#ffd700" }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(255,215,0,0.08)"; }}
+                    style={{ border: "1px solid rgba(112,93,0,0.25)", color: "var(--as-accent)" }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(112,93,0,0.08)"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
                   >
                     View Pipeline

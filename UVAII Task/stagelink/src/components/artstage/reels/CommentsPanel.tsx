@@ -28,9 +28,10 @@ interface CommentsPanelProps {
   onClose: () => void;
   commentCount: number;
   reelId: string;
+  onCommentAdded?: () => void;
 }
 
-export function CommentsPanel({ isOpen, onClose, commentCount, reelId }: CommentsPanelProps) {
+export function CommentsPanel({ isOpen, onClose, commentCount, reelId, onCommentAdded }: CommentsPanelProps) {
   const [newComment, setNewComment] = useState("");
   const [comments, setComments] = useState<Comment[]>([]);
   const [loading, setLoading] = useState(false);
@@ -59,6 +60,7 @@ export function CommentsPanel({ isOpen, onClose, commentCount, reelId }: Comment
       const created = await apiClient.post<Comment>(`/reels/${reelId}/comments/`, { text });
       setComments(prev => [created, ...prev]);
       setNewComment("");
+      onCommentAdded?.();
     } catch {
       // silently fail
     } finally {
@@ -74,17 +76,17 @@ export function CommentsPanel({ isOpen, onClose, commentCount, reelId }: Comment
         style={{ animation: "fadeIn 0.2s ease-out forwards" }}
       />
       <div
-        className="fixed bottom-0 left-0 right-0 h-[65vh] bg-[rgba(22,22,24,0.95)] backdrop-blur-xl border-t border-white/10 z-50 rounded-t-3xl flex flex-col shadow-[0_-10px_40px_rgba(0,0,0,0.5)] overflow-hidden"
+        className="fixed bottom-0 left-0 right-0 h-[65vh] bg-[var(--as-glass-strong)] backdrop-blur-xl border-t border-[rgb(var(--as-fg-rgb)/0.1)] z-50 rounded-t-3xl flex flex-col shadow-[0_-10px_40px_rgba(0,0,0,0.5)] overflow-hidden"
         style={{ animation: "slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards" }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-white/5 relative">
-          <div className="absolute left-1/2 -top-3 -translate-x-1/2 w-12 h-1 bg-white/20 rounded-full" />
+        <div className="flex items-center justify-between p-5 border-b border-[rgb(var(--as-fg-rgb)/0.05)] relative">
+          <div className="absolute left-1/2 -top-3 -translate-x-1/2 w-12 h-1 bg-[rgb(var(--as-fg-rgb)/0.2)] rounded-full" />
           <div className="w-8" />
-          <h3 className="font-syne text-[18px] font-bold text-white">{commentCount} comments</h3>
+          <h3 className="font-display text-[18px] font-bold text-[var(--as-text)]">{commentCount} comments</h3>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-[#d0c6ab] transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-full bg-[rgb(var(--as-fg-rgb)/0.05)] hover:bg-[rgb(var(--as-fg-rgb)/0.1)] text-[var(--as-text-secondary)] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -93,28 +95,28 @@ export function CommentsPanel({ isOpen, onClose, commentCount, reelId }: Comment
         {/* Comments List */}
         <div className="flex-1 overflow-y-auto p-5 space-y-5 custom-scrollbar">
           {loading ? (
-            <p className="text-center text-[14px] font-outfit text-[#999077] pt-8">Loading comments...</p>
+            <p className="text-center text-[14px] font-outfit text-[var(--as-text-muted)] pt-8">Loading comments...</p>
           ) : comments.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full opacity-50">
-              <p className="text-center text-[15px] font-outfit text-[#d0c6ab]">No comments yet.</p>
-              <p className="text-center text-[13px] font-outfit text-[#999077] mt-1">Start the conversation!</p>
+              <p className="text-center text-[15px] font-outfit text-[var(--as-text-secondary)]">No comments yet.</p>
+              <p className="text-center text-[13px] font-outfit text-[var(--as-text-muted)] mt-1">Start the conversation!</p>
             </div>
           ) : (
             comments.map(comment => (
               <div key={comment.id} className="flex gap-4 group/comment">
-                <div className="w-10 h-10 rounded-full bg-[var(--as-surface)] border border-white/10 shrink-0 overflow-hidden flex items-center justify-center font-bold text-[#ffd700] text-sm">
+                <div className="w-10 h-10 rounded-full bg-[var(--as-surface)] border border-[rgb(var(--as-fg-rgb)/0.1)] shrink-0 overflow-hidden flex items-center justify-center font-bold text-[var(--as-accent)] text-sm">
                   {comment.author_avatar
                     ? <img src={comment.author_avatar} alt="" className="w-full h-full object-cover" />
                     : comment.author_name.charAt(0).toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <p className="text-[13px] font-bold font-outfit text-[#d0c6ab] truncate">{comment.author_name}</p>
-                    <span className="text-[11px] font-medium font-outfit text-[#999077]">{relativeTime(comment.created_at)}</span>
+                    <p className="text-[13px] font-bold font-outfit text-[var(--as-text-secondary)] truncate">{comment.author_name}</p>
+                    <span className="text-[11px] font-medium font-outfit text-[var(--as-text-muted)]">{relativeTime(comment.created_at)}</span>
                   </div>
-                  <p className="text-[14px] font-outfit text-white leading-relaxed">{comment.text}</p>
+                  <p className="text-[14px] font-outfit text-[var(--as-text)] leading-relaxed">{comment.text}</p>
                 </div>
-                <div className="flex flex-col items-center gap-1 text-[#999077] shrink-0 pt-1">
+                <div className="flex flex-col items-center gap-1 text-[var(--as-text-muted)] shrink-0 pt-1">
                   <button
                     onClick={() => setLikedComments(prev => {
                       const next = new Set(prev);
@@ -133,9 +135,9 @@ export function CommentsPanel({ isOpen, onClose, commentCount, reelId }: Comment
         </div>
 
         {/* Input Area */}
-        <div className="p-4 border-t border-white/5 bg-[rgba(20,20,22,0.8)] backdrop-blur-md">
+        <div className="p-4 border-t border-[rgb(var(--as-fg-rgb)/0.05)] bg-[var(--as-glass-strong)] backdrop-blur-md">
           <form onSubmit={handleAddComment} className="flex gap-3 items-center max-w-4xl mx-auto">
-            <div className="w-10 h-10 rounded-full bg-[var(--as-surface)] border border-white/10 shrink-0 overflow-hidden flex items-center justify-center font-bold text-[#ffd700] text-sm">
+            <div className="w-10 h-10 rounded-full bg-[var(--as-surface)] border border-[rgb(var(--as-fg-rgb)/0.1)] shrink-0 overflow-hidden flex items-center justify-center font-bold text-[var(--as-accent)] text-sm">
               {userInitial}
             </div>
             <div className="flex-1 relative">
@@ -144,12 +146,12 @@ export function CommentsPanel({ isOpen, onClose, commentCount, reelId }: Comment
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 placeholder="Add a comment..."
-                className="w-full bg-[rgba(255,255,255,0.05)] border border-white/10 hover:border-white/20 focus:border-[#ffd700]/50 rounded-full py-3 pl-5 pr-12 text-[14px] font-outfit text-white placeholder-[#999077] focus:outline-none transition-all shadow-inner"
+                className="w-full bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.1)] hover:border-[rgb(var(--as-fg-rgb)/0.2)] focus:border-[var(--as-accent)]/50 rounded-full py-3 pl-5 pr-12 text-[14px] font-outfit text-[var(--as-text)] placeholder-[var(--as-text-muted)] focus:outline-none transition-all shadow-inner"
               />
               <button
                 type="submit"
                 disabled={!newComment.trim() || submitting}
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full text-[#ffd700] disabled:text-[#999077] disabled:bg-transparent hover:bg-[#ffd700]/10 transition-all"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full text-[var(--as-accent)] disabled:text-[var(--as-text-muted)] disabled:bg-transparent hover:bg-[var(--as-accent)]/10 transition-all"
               >
                 <Send className="w-4 h-4 translate-x-[1px] translate-y-[1px]" />
               </button>
@@ -174,11 +176,11 @@ export function CommentsPanel({ isOpen, onClose, commentCount, reelId }: Comment
           background: transparent;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: rgba(255,255,255,0.1);
+          background: rgb(var(--as-fg-rgb)/0.1);
           border-radius: 10px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: rgba(255,255,255,0.2);
+          background: rgb(var(--as-fg-rgb)/0.2);
         }
       `}</style>
     </>
