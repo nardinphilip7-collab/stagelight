@@ -29,11 +29,11 @@ function relativeTime(dateStr: string): string {
 }
 
 const TYPE_CONFIG: Record<string, { label: string; icon: React.ElementType; color: string; bg: string }> = {
-  stage_change:         { label: "Pipeline Update",     icon: Briefcase,     color: "text-[#ffd700]", bg: "bg-[rgba(255,215,0,0.1)]" },
-  connection_request:   { label: "Connection Request",  icon: UserCheck,     color: "text-[#60a5fa]", bg: "bg-[rgba(96,165,250,0.1)]" },
-  connection_accepted:  { label: "Connection Accepted", icon: UserCheck,     color: "text-[#4ade80]", bg: "bg-[rgba(74,222,128,0.1)]" },
-  message:              { label: "New Message",         icon: MessageCircle, color: "text-[#c084fc]", bg: "bg-[rgba(192,132,252,0.1)]" },
-  system:               { label: "System",              icon: Info,          color: "text-[#d0c6ab]", bg: "bg-[rgba(208,198,171,0.1)]" },
+  stage_change:         { label: "Pipeline Update",     icon: Briefcase,     color: "text-amber-700 dark:text-amber-400", bg: "bg-amber-50 dark:bg-amber-500/10 border border-amber-200/50 dark:border-transparent" },
+  connection_request:   { label: "Connection Request",  icon: UserCheck,     color: "text-blue-700 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-500/10 border border-blue-200/50 dark:border-transparent" },
+  connection_accepted:  { label: "Connection Accepted", icon: UserCheck,     color: "text-emerald-700 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/50 dark:border-transparent" },
+  message:              { label: "New Message",         icon: MessageCircle, color: "text-purple-700 dark:text-purple-400", bg: "bg-purple-50 dark:bg-purple-500/10 border border-purple-200/50 dark:border-transparent" },
+  system:               { label: "System",              icon: Info,          color: "text-zinc-700 dark:text-zinc-300", bg: "bg-zinc-100 dark:bg-zinc-800/50 border border-zinc-200/50 dark:border-transparent" },
 };
 
 export default function NotificationsPage() {
@@ -71,13 +71,13 @@ export default function NotificationsPage() {
     <div className="min-h-screen bg-[var(--as-bg)] font-outfit text-[var(--as-text)]">
       <style>{`
         .glass-panel {
-            background: rgba(22, 22, 24, 0.7);
+            background: var(--as-glass);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(77, 71, 50, 0.3);
         }
         .spotlight-hover:hover {
-            box-shadow: 0 0 15px rgba(233, 196, 0, 0.2);
-            border-color: #e9c400;
+            box-shadow: 0 0 15px rgba(184, 151, 90, 0.2);
+            border-color: #705d00;
         }
       `}</style>
       <div className="max-w-3xl mx-auto px-6 py-12">
@@ -85,14 +85,14 @@ export default function NotificationsPage() {
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-[rgba(255,215,0,0.1)] flex items-center justify-center border border-[rgba(255,215,0,0.2)]">
-              <Bell className="w-7 h-7 text-[#ffd700]" />
+            <div className="w-14 h-14 rounded-2xl bg-[rgba(112,93,0,0.1)] flex items-center justify-center border border-[rgba(112,93,0,0.2)]">
+              <Bell className="w-7 h-7 text-[var(--as-accent)]" />
             </div>
             <div>
-              <h1 className="font-syne text-3xl font-bold text-[#fff6df] tracking-tight m-0">
+              <h1 className="font-display text-3xl font-bold text-[var(--as-text)] tracking-tight m-0">
                 Notifications
               </h1>
-              <p className="text-[#d0c6ab] text-sm mt-1 font-medium">
+              <p className="text-[var(--as-text-secondary)] text-sm mt-1 font-medium">
                 {unreadCount > 0 ? `${unreadCount} unread notification${unreadCount > 1 ? "s" : ""}` : "You're all caught up!"}
               </p>
             </div>
@@ -100,9 +100,9 @@ export default function NotificationsPage() {
           {unreadCount > 0 && (
             <button
               onClick={markAllRead}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#d0c6ab]/30 bg-[var(--as-surface)] hover:bg-[#353436] hover:border-[#ffd700]/50 text-[var(--as-text)] text-sm font-semibold transition-all cursor-pointer spotlight-hover"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--as-text-secondary)]/30 bg-[var(--as-surface)] hover:bg-[var(--as-surface-2)] hover:border-[var(--as-accent)]/50 text-[var(--as-text)] text-sm font-semibold transition-all cursor-pointer spotlight-hover"
             >
-              <CheckCheck className="w-4 h-4 text-[#ffd700]" />
+              <CheckCheck className="w-4 h-4 text-[var(--as-accent)]" />
               Mark all as read
             </button>
           )}
@@ -112,13 +112,13 @@ export default function NotificationsPage() {
         <div className="glass-panel rounded-[24px] overflow-hidden shadow-2xl">
           {loading ? (
             <div className="text-center py-20">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ffd700] to-[#544600] mx-auto mb-4 animate-pulse opacity-50" />
-              <p className="text-[#d0c6ab] text-sm font-medium">Loading your notifications...</p>
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--as-accent)] to-[#544600] mx-auto mb-4 animate-pulse opacity-50" />
+              <p className="text-[var(--as-text-secondary)] text-sm font-medium">Loading your notifications...</p>
             </div>
           ) : notifications.length === 0 ? (
             <div className="text-center py-24 px-8">
-              <Bell className="w-12 h-12 text-[#d0c6ab] mx-auto mb-4 opacity-20" />
-              <p className="text-[#d0c6ab] text-base font-medium">No notifications yet.</p>
+              <Bell className="w-12 h-12 text-[var(--as-text-secondary)] mx-auto mb-4 opacity-20" />
+              <p className="text-[var(--as-text-secondary)] text-base font-medium">No notifications yet.</p>
             </div>
           ) : (
             <ul className="m-0 p-0 list-none flex flex-col">
@@ -131,11 +131,11 @@ export default function NotificationsPage() {
                   <li
                     key={notif.id}
                     onClick={() => isUnread && markRead(notif.id)}
-                    className={`flex items-start gap-4 p-6 transition-all border-b border-[#353436]/50 last:border-b-0
-                      ${isUnread ? 'bg-[rgba(255,215,0,0.03)] cursor-pointer hover:bg-[rgba(255,215,0,0.06)] border-l-2 border-l-[#ffd700]' : 'bg-transparent border-l-2 border-l-transparent'}
+                    className={`flex items-start gap-4 p-6 transition-all border-b border-[var(--as-surface-2)]/50 last:border-b-0
+                      ${isUnread ? 'bg-[rgba(112,93,0,0.03)] cursor-pointer hover:bg-[rgba(112,93,0,0.06)] border-l-2 border-l-[var(--as-accent)]' : 'bg-transparent border-l-2 border-l-transparent'}
                     `}
                   >
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${cfg.bg} border border-white/5`}>
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${cfg.bg} border border-[rgb(var(--as-fg-rgb)/0.05)]`}>
                       <Icon className={`w-6 h-6 ${cfg.color}`} />
                     </div>
                     
@@ -144,14 +144,14 @@ export default function NotificationsPage() {
                         <span className={`text-xs font-bold uppercase tracking-wider ${cfg.color}`}>
                           {cfg.label}
                         </span>
-                        <span className="text-xs text-[#d0c6ab] font-medium opacity-70">
+                        <span className="text-xs text-[var(--as-text-secondary)] font-semibold opacity-90">
                           • {relativeTime(notif.created_at)}
                         </span>
                         {isUnread && (
-                          <span className="w-2 h-2 rounded-full bg-[#ffd700] ml-auto shadow-[0_0_8px_rgba(255,215,0,0.5)] animate-pulse" />
+                          <span className="w-2 h-2 rounded-full bg-[var(--as-accent)] ml-auto shadow-[0_0_8px_rgba(112,93,0,0.5)] animate-pulse" />
                         )}
                       </div>
-                      <p className={`text-[15px] m-0 leading-relaxed ${isUnread ? 'text-[#fff6df] font-semibold' : 'text-[#d0c6ab] font-medium'}`}>
+                      <p className={`text-[15px] m-0 leading-relaxed ${isUnread ? 'text-[var(--as-text)] font-semibold' : 'text-[var(--as-text)]/85 font-medium'}`}>
                         {notif.body.split('||')[0]}
                       </p>
                       {notif.type === 'connection_request' && (
@@ -169,7 +169,7 @@ export default function NotificationsPage() {
                               router.push('/network'); 
                             }
                           }} 
-                          className="mt-3 px-4 py-1.5 bg-[#ffd700]/10 text-[#ffd700] border border-[#ffd700]/20 rounded-lg text-sm font-semibold hover:bg-[#ffd700]/20 transition-colors"
+                          className="mt-3 px-4 py-1.5 bg-[var(--as-accent)]/10 text-[var(--as-accent)] border border-[var(--as-accent)]/20 rounded-lg text-sm font-semibold hover:bg-[var(--as-accent)]/20 transition-colors"
                         >
                           View Profile
                         </button>
@@ -181,7 +181,7 @@ export default function NotificationsPage() {
                             const senderId = notif.body.split('||')[1];
                             router.push(senderId ? `/messages?with=${senderId}` : '/messages');
                           }}
-                          className="mt-3 px-4 py-1.5 bg-[#ffd700]/10 text-[#ffd700] border border-[#ffd700]/20 rounded-lg text-sm font-semibold hover:bg-[#ffd700]/20 transition-colors"
+                          className="mt-3 px-4 py-1.5 bg-[var(--as-accent)]/10 text-[var(--as-accent)] border border-[var(--as-accent)]/20 rounded-lg text-sm font-semibold hover:bg-[var(--as-accent)]/20 transition-colors"
                         >
                           Open chat
                         </button>

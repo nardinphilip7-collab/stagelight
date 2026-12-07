@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -15,7 +15,7 @@ import { CaptionEditor, Caption } from "@/components/artstage/reels/CaptionEdito
 import { MultiClipEditor, Clip } from "@/components/artstage/reels/MultiClipEditor";
 import Link from "next/link";
 
-/* ─── types ─── */
+/* â”€â”€â”€ types â”€â”€â”€ */
 interface DisciplineField {
   key: string;
   label: string;
@@ -25,13 +25,13 @@ interface DisciplineField {
 }
 
 const REEL_TYPES = [
-  { value: "reel", label: "Short Reel", icon: Film, limit: "≤ 90s", desc: "Bite-sized performance clip" },
-  { value: "monologue", label: "Monologue", icon: Clapperboard, limit: "≤ 10m", desc: "Dramatic or comedic scene work" },
-  { value: "song", label: "Song / Musical", icon: Music, limit: "≤ 10m", desc: "Vocal or instrumental performance" },
-  { value: "dance", label: "Dance", icon: Dumbbell, limit: "≤ 10m", desc: "Choreography or freestyle" },
-  { value: "comedy", label: "Comedy", icon: Clapperboard, limit: "≤ 10m", desc: "Stand-up, sketch or improv" },
-  { value: "cover", label: "Cover", icon: Music, limit: "≤ 10m", desc: "Song or scene cover" },
-  { value: "voice_demo", label: "Voice Demo", icon: Mic, limit: "≤ 30m", desc: "Commercial, character or narration" },
+  { value: "reel", label: "Short Reel", icon: Film, limit: "â‰¤ 90s", desc: "Bite-sized performance clip" },
+  { value: "monologue", label: "Monologue", icon: Clapperboard, limit: "â‰¤ 10m", desc: "Dramatic or comedic scene work" },
+  { value: "song", label: "Song / Musical", icon: Music, limit: "â‰¤ 10m", desc: "Vocal or instrumental performance" },
+  { value: "dance", label: "Dance", icon: Dumbbell, limit: "â‰¤ 10m", desc: "Choreography or freestyle" },
+  { value: "comedy", label: "Comedy", icon: Clapperboard, limit: "â‰¤ 10m", desc: "Stand-up, sketch or improv" },
+  { value: "cover", label: "Cover", icon: Music, limit: "â‰¤ 10m", desc: "Song or scene cover" },
+  { value: "voice_demo", label: "Voice Demo", icon: Mic, limit: "â‰¤ 30m", desc: "Commercial, character or narration" },
 ];
 
 const DISCIPLINE_FIELDS: Record<string, DisciplineField[]> = {
@@ -51,7 +51,7 @@ const DISCIPLINE_FIELDS: Record<string, DisciplineField[]> = {
   ],
   dance: [
     { key: "choreographer", label: "Choreographer", placeholder: "Name or 'Self'" },
-    { key: "music", label: "Music Track", placeholder: "Artist — Song" },
+    { key: "music", label: "Music Track", placeholder: "Artist â€” Song" },
     { key: "style", label: "Style", placeholder: "e.g. Contemporary, Hip-Hop, Ballet" },
     { key: "source_material", label: "Production / Context", placeholder: "e.g. SYTYCD Season 12" },
   ],
@@ -64,11 +64,11 @@ const DISCIPLINE_FIELDS: Record<string, DisciplineField[]> = {
     { key: "role_context", label: "Context / Notes", placeholder: "Brief description of this clip" },
   ],
   comedy: [
-    { key: "role_context", label: "Format", placeholder: "Stand-up, Sketch, Improv…" },
+    { key: "role_context", label: "Format", placeholder: "Stand-up, Sketch, Improvâ€¦" },
     { key: "source_material", label: "Venue / Show", placeholder: "e.g. The Comedy Store" },
   ],
   cover: [
-    { key: "song_title", label: "Original Song", placeholder: "Artist — Song title" },
+    { key: "song_title", label: "Original Song", placeholder: "Artist â€” Song title" },
     { key: "language", label: "Language", placeholder: "English" },
   ],
 };
@@ -82,10 +82,10 @@ const VISIBILITY_OPTIONS = [
   { value: "private", label: "Private", icon: Lock, desc: "Only visible to you" },
 ];
 
-/* ─── helper ─── */
+/* â”€â”€â”€ helper â”€â”€â”€ */
 function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[var(--as-surface)]/5 p-5 flex flex-col gap-4">
+    <div className="rounded-2xl border border-[rgb(var(--as-fg-rgb)/0.1)] bg-[var(--as-surface)]/5 p-5 flex flex-col gap-4">
       <h3 className="text-sm font-bold text-white/80 uppercase tracking-widest">{title}</h3>
       {children}
     </div>
@@ -112,9 +112,9 @@ function Field({ label, children, hint }: { label: string; children: React.React
 }
 
 const inputCls =
-  "w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-[var(--as-surface)]/5 text-white text-sm outline-none focus:border-[#a9000f] focus:bg-[var(--as-surface)]/8 transition-all placeholder:text-white/25";
+  "w-full px-3.5 py-2.5 rounded-xl border border-[rgb(var(--as-fg-rgb)/0.15)] bg-[var(--as-surface)]/5 text-white text-sm outline-none focus:border-[#a9000f] focus:bg-[var(--as-surface)]/8 transition-all placeholder:text-white/25";
 
-/* ─── page ─── */
+/* â”€â”€â”€ page â”€â”€â”€ */
 export default function ReelUploadPage() {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -163,7 +163,7 @@ export default function ReelUploadPage() {
   const selectedType = REEL_TYPES.find((t) => t.value === reelType)!;
   const disciplineFields = DISCIPLINE_FIELDS[reelType] || [];
 
-  /* ── file handling ── */
+  /* â”€â”€ file handling â”€â”€ */
   const handleFileChange = useCallback((file: File) => {
     if (!file.type.startsWith("video/")) { setError("Please select a video file."); return; }
     setError(null);
@@ -184,7 +184,7 @@ export default function ReelUploadPage() {
     if (file) handleFileChange(file);
   };
 
-  /* ── recorder callback ── */
+  /* â”€â”€ recorder callback â”€â”€ */
   const handleRecordingComplete = useCallback((blob: Blob, dur: number) => {
     const url = URL.createObjectURL(blob);
     const file = new File([blob], `recorded_${Date.now()}.webm`, { type: "video/webm" });
@@ -193,7 +193,7 @@ export default function ReelUploadPage() {
     setDuration(Math.floor(dur));
   }, []);
 
-  /* ── auto-transcription stub ── */
+  /* â”€â”€ auto-transcription stub â”€â”€ */
   const triggerAutoTranscribe = async () => {
     setAutoTranscribing(true);
     await new Promise((r) => setTimeout(r, 2000)); // Simulated delay
@@ -213,11 +213,11 @@ export default function ReelUploadPage() {
     setAutoTranscribing(false);
   };
 
-  /* ── submit ── */
+  /* â”€â”€ submit â”€â”€ */
   const handleSubmit = async () => {
     if (!title.trim()) { setError("Please enter a title."); return; }
     if (!videoUrl.trim() && !videoFile && clips.length === 0) {
-      setError("Please provide a video — record, upload, or add clips."); return;
+      setError("Please provide a video â€” record, upload, or add clips."); return;
     }
     setSubmitting(true);
     setError(null);
@@ -232,7 +232,7 @@ export default function ReelUploadPage() {
         const upRes = await apiClient.postForm<{ url: string }>("/upload/", formData);
         finalUrl = upRes.url;
       }
-      if (!finalUrl) { setError("No video source — record, upload, or paste a URL."); setSubmitting(false); return; }
+      if (!finalUrl) { setError("No video source â€” record, upload, or paste a URL."); setSubmitting(false); return; }
 
       await apiClient.post("/reels/", {
         title: title.trim(),
@@ -274,7 +274,7 @@ export default function ReelUploadPage() {
             <CheckCircle2 className="w-10 h-10 text-emerald-400" />
           </div>
           <h2 className="text-2xl font-bold text-white">Reel Published!</h2>
-          <p className="text-white/50 text-sm">Redirecting to your reels…</p>
+          <p className="text-white/50 text-sm">Redirecting to your reelsâ€¦</p>
         </div>
       </div>
     );
@@ -283,23 +283,23 @@ export default function ReelUploadPage() {
   return (
     <div className="flex flex-col md:flex-row bg-[var(--as-bg)] font-[var(--font-outfit)] min-h-[calc(100vh-73px)] relative">
       
-      {/* ── LEFT PANEL (Camera/Preview) ── */}
-      <section className="sticky top-[73px] w-full md:w-1/2 h-[50vh] md:h-[calc(100vh-73px)] bg-black flex flex-col border-b md:border-b-0 md:border-r border-white/10 shrink-0 z-20">
+      {/* â”€â”€ LEFT PANEL (Camera/Preview) â”€â”€ */}
+      <section className="sticky top-[73px] w-full md:w-1/2 h-[50vh] md:h-[calc(100vh-73px)] bg-black flex flex-col border-b md:border-b-0 md:border-r border-[rgb(var(--as-fg-rgb)/0.1)] shrink-0 z-20">
         <div className="absolute top-4 left-4 z-40">
-          <Link href="/reels" className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md text-white/80 hover:text-white transition-colors text-xs font-semibold border border-white/10">
+          <Link href="/reels" className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md text-white/80 hover:text-white transition-colors text-xs font-semibold border border-[rgb(var(--as-fg-rgb)/0.1)]">
             <ArrowLeft className="w-3.5 h-3.5" /> Back
           </Link>
         </div>
 
         {/* Source Mode Tabs on top */}
-        <div className="absolute top-4 right-4 z-40 bg-black/50 backdrop-blur-md p-1 rounded-xl border border-white/10 flex gap-1">
+        <div className="absolute top-4 right-4 z-40 bg-black/50 backdrop-blur-md p-1 rounded-xl border border-[rgb(var(--as-fg-rgb)/0.1)] flex gap-1">
           {(["upload", "record", "multi"] as const).map((mode) => (
             <button
               key={mode}
               onClick={() => setSourceMode(mode)}
               className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all ${
                 sourceMode === mode
-                  ? "bg-[#ffd700] text-[#131314] shadow-md"
+                  ? "bg-[var(--as-accent)] text-[var(--as-bg)] shadow-md"
                   : "text-white/60 hover:text-white"
               }`}
             >
@@ -320,13 +320,13 @@ export default function ReelUploadPage() {
                   onClick={() => fileInputRef.current?.click()}
                   onDrop={handleDrop}
                   onDragOver={(e) => e.preventDefault()}
-                  className="w-full max-w-[220px] sm:max-w-[260px] aspect-[9/16] border-2 border-dashed border-white/15 hover:border-[#ffd700]/60 rounded-3xl p-6 flex flex-col items-center justify-center gap-4 cursor-pointer transition-colors group bg-white/5 shrink-0"
+                  className="w-full max-w-[220px] sm:max-w-[260px] aspect-[9/16] border-2 border-dashed border-[rgb(var(--as-fg-rgb)/0.15)] hover:border-[var(--as-accent)]/60 rounded-3xl p-6 flex flex-col items-center justify-center gap-4 cursor-pointer transition-colors group bg-[rgb(var(--as-fg-rgb)/0.05)] shrink-0"
                 >
-                  <div className="w-16 h-16 rounded-full bg-white/5 group-hover:bg-[#ffd700]/20 flex items-center justify-center transition-colors">
-                    <Upload className="w-8 h-8 text-white/40 group-hover:text-[#ffd700] transition-colors" />
+                  <div className="w-16 h-16 rounded-full bg-[rgb(var(--as-fg-rgb)/0.05)] group-hover:bg-[var(--as-accent)]/20 flex items-center justify-center transition-colors">
+                    <Upload className="w-8 h-8 text-white/40 group-hover:text-[var(--as-accent)] transition-colors" />
                   </div>
                   <p className="text-white/60 text-sm text-center">
-                    Drag &amp; drop or <span className="text-[#ffd700] font-semibold">browse</span>
+                    Drag &amp; drop or <span className="text-[var(--as-accent)] font-semibold">browse</span>
                   </p>
                 </div>
               )}
@@ -384,8 +384,8 @@ export default function ReelUploadPage() {
                       onClick={() => { setReelType(t.value); setDisciplineMeta({}); }}
                       className={`flex items-center gap-2 px-4 py-2.5 rounded-full shrink-0 border transition-all ${
                         active
-                          ? "border-[#ffd700] bg-[#ffd700]/10 text-[#ffd700]"
-                          : "border-white/10 bg-black/40 backdrop-blur-md text-white/60 hover:bg-white/10 hover:text-white"
+                          ? "border-[var(--as-accent)] bg-[var(--as-accent)]/10 text-[var(--as-accent)]"
+                          : "border-[rgb(var(--as-fg-rgb)/0.1)] bg-black/40 backdrop-blur-md text-white/60 hover:bg-[rgb(var(--as-fg-rgb)/0.1)] hover:text-white"
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -397,12 +397,12 @@ export default function ReelUploadPage() {
         </div>
       </section>
 
-      {/* ── RIGHT PANEL (Form) ── */}
+      {/* â”€â”€ RIGHT PANEL (Form) â”€â”€ */}
       <section className="relative w-full md:w-1/2 bg-[var(--as-bg)] flex flex-col justify-between min-h-[50vh]">
          <div className="p-6 md:p-10 max-w-2xl mx-auto flex flex-col gap-8 flex-1">
             
             <div className="mb-2">
-               <h1 className="text-2xl font-bold font-[var(--font-syne)] text-[var(--as-text)]">Reel Details</h1>
+               <h1 className="text-2xl font-bold font-[var(--font-display)] text-[var(--as-text)]">Reel Details</h1>
                <p className="text-sm text-white/40 mt-1">Provide information about your performance to help industry professionals find you.</p>
             </div>
 
@@ -414,7 +414,7 @@ export default function ReelUploadPage() {
               </div>
             )}
 
-            {/* ── CORE METADATA ── */}
+            {/* â”€â”€ CORE METADATA â”€â”€ */}
             <SectionCard title="Details">
               <Field label="Title *">
                 <input className={inputCls} placeholder={`My ${selectedType.label}`} value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -428,7 +428,7 @@ export default function ReelUploadPage() {
                 <textarea
                   className={inputCls + " resize-none"}
                   rows={3}
-                  placeholder="Briefly describe this clip — production, role, or context…"
+                  placeholder="Briefly describe this clip â€” production, role, or contextâ€¦"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
@@ -436,7 +436,7 @@ export default function ReelUploadPage() {
             </SectionCard>
 
 
-            {/* ── PRIVACY ── */}
+            {/* â”€â”€ PRIVACY â”€â”€ */}
             <SectionCard title="Privacy &amp; Distribution">
               <div className="grid grid-cols-1 gap-2">
                 {VISIBILITY_OPTIONS.map((opt) => {
@@ -448,17 +448,17 @@ export default function ReelUploadPage() {
                       onClick={() => setVisibility(opt.value)}
                       className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all ${
                         active
-                          ? "border-[#ffd700] bg-[#ffd700]/10"
-                          : "border-white/10 bg-[var(--as-surface)]/5 hover:border-white/20"
+                          ? "border-[var(--as-accent)] bg-[var(--as-accent)]/10"
+                          : "border-[rgb(var(--as-fg-rgb)/0.1)] bg-[var(--as-surface)]/5 hover:border-[rgb(var(--as-fg-rgb)/0.2)]"
                       }`}
                     >
-                      <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[#ffd700]" : "text-white/40"}`} />
+                      <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[var(--as-accent)]" : "text-white/40"}`} />
                       <div className="flex-1 min-w-0">
                         <p className={`text-sm font-semibold ${active ? "text-white" : "text-white/70"}`}>{opt.label}</p>
                         <p className="text-white/35 text-xs">{opt.desc}</p>
                       </div>
-                      <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${active ? "border-[#ffd700]" : "border-white/20"}`}>
-                        {active && <div className="w-2 h-2 rounded-full bg-[#ffd700]" />}
+                      <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${active ? "border-[var(--as-accent)]" : "border-[rgb(var(--as-fg-rgb)/0.2)]"}`}>
+                        {active && <div className="w-2 h-2 rounded-full bg-[var(--as-accent)]" />}
                       </div>
                     </button>
                   );
@@ -477,35 +477,35 @@ export default function ReelUploadPage() {
               )}
 
               {/* Download permission toggle */}
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--as-surface)]/5 border border-white/10">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--as-surface)]/5 border border-[rgb(var(--as-fg-rgb)/0.1)]">
                 <div>
                   <p className="text-sm font-semibold text-white/80">Allow Downloads</p>
                   <p className="text-xs text-white/40">Viewers can download this clip</p>
                 </div>
                 <button
                   onClick={() => setDownloadAllowed((v) => !v)}
-                  className={`relative w-11 h-6 rounded-full transition-colors ${downloadAllowed ? "bg-[#ffd700]" : "bg-[var(--as-surface)]/15"}`}
+                  className={`relative w-11 h-6 rounded-full transition-colors ${downloadAllowed ? "bg-[var(--as-accent)]" : "bg-[var(--as-surface)]/15"}`}
                 >
                   <div className={`absolute top-1 w-4 h-4 rounded-full bg-[var(--as-bg)] shadow transition-all ${downloadAllowed ? "left-6" : "left-1"}`} />
                 </button>
               </div>
 
               {/* Watermark toggle */}
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--as-surface)]/5 border border-white/10">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--as-surface)]/5 border border-[rgb(var(--as-fg-rgb)/0.1)]">
                 <div>
                   <p className="text-sm font-semibold text-white/80">Watermark</p>
                   <p className="text-xs text-white/40">Overlay StageLink branding on playback</p>
                 </div>
                 <button
                   onClick={() => setWatermarkEnabled((v) => !v)}
-                  className={`relative w-11 h-6 rounded-full transition-colors ${watermarkEnabled ? "bg-[#ffd700]" : "bg-[var(--as-surface)]/15"}`}
+                  className={`relative w-11 h-6 rounded-full transition-colors ${watermarkEnabled ? "bg-[var(--as-accent)]" : "bg-[var(--as-surface)]/15"}`}
                 >
                   <div className={`absolute top-1 w-4 h-4 rounded-full bg-[var(--as-bg)] shadow transition-all ${watermarkEnabled ? "left-6" : "left-1"}`} />
                 </button>
               </div>
             </SectionCard>
 
-            {/* ── ADVANCED ── */}
+            {/* â”€â”€ ADVANCED â”€â”€ */}
             <button
               onClick={() => setShowAdvanced((v) => !v)}
               className="flex items-center gap-2 text-white/40 hover:text-white/60 text-xs transition-colors w-fit"
@@ -531,14 +531,14 @@ export default function ReelUploadPage() {
          </div>
 
          {/* Sticky Footer */}
-         <div className="sticky bottom-0 left-0 right-0 p-4 bg-[var(--as-bg)]/90 backdrop-blur-xl border-t border-white/5 flex items-center justify-between z-10 mt-8">
+         <div className="sticky bottom-0 left-0 right-0 p-4 bg-[var(--as-bg)]/90 backdrop-blur-xl border-t border-[rgb(var(--as-fg-rgb)/0.05)] flex items-center justify-between z-10 mt-8">
             <p className="text-[11px] text-white/40 ml-2 hidden sm:block">Please ensure you have rights to upload this content.</p>
             <button
               onClick={handleSubmit}
               disabled={submitting}
-              className="px-8 py-3 rounded-full bg-gradient-to-r from-[#ffd700] to-[#e9c400] text-[#131314] font-bold text-sm flex items-center gap-2 disabled:opacity-50 hover:shadow-[0_0_15px_rgba(255,215,0,0.3)] transition-all ml-auto"
+              className="px-8 py-3 rounded-full bg-gradient-to-r from-[var(--as-accent)] to-[#e9c400] text-[var(--as-bg)] font-bold text-sm flex items-center gap-2 disabled:opacity-50 hover:shadow-[0_0_15px_rgba(112,93,0,0.3)] transition-all ml-auto"
             >
-               {submitting ? <Loader2 className="w-4 h-4 animate-spin text-[#131314]" /> : <Upload className="w-4 h-4 text-[#131314]" />}
+               {submitting ? <Loader2 className="w-4 h-4 animate-spin text-[var(--as-bg)]" /> : <Upload className="w-4 h-4 text-[var(--as-bg)]" />}
                Publish Reel
             </button>
          </div>

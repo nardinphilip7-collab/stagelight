@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import Image from 'next/image';
 import { useState } from 'react';
 import type { Reel } from '@/lib/artstage/types';
@@ -57,7 +57,7 @@ export function ReelCard({ reel, onClick }: ReelCardProps) {
               sizes="(max-width: 768px) 50vw, 33vw"
             />
             <div className="as-reel-overlay absolute inset-0 flex items-center justify-center">
-              <div className="bg-white/20 rounded-full p-3">
+              <div className="bg-[rgb(var(--as-fg-rgb)/0.2)] rounded-full p-3">
                 <Play size={20} className="text-white fill-white" aria-hidden="true" />
               </div>
             </div>

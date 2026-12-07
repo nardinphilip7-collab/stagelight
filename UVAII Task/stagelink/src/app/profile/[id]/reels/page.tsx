@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -69,7 +69,7 @@ export default function TalentReelsPage({ params }: { params: Promise<{ id: stri
           {!loading && (
             <span
               className="ml-1 text-xs font-semibold px-2 py-0.5 rounded-full"
-              style={{ background: "var(--as-accent)", color: "#fff" }}
+              style={{ background: "var(--as-accent)", color: "var(--as-text)" }}
             >
               {reels.length}
             </span>
@@ -90,8 +90,8 @@ export default function TalentReelsPage({ params }: { params: Promise<{ id: stri
             ))}
           </div>
         ) : reels.length === 0 ? (
-          <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl bg-black/40 border border-[#ffd700]/10 shadow-[0_0_30px_rgba(255,215,0,0.03)] backdrop-blur-md">
-            <Film className="w-10 h-10 mb-4 text-[#ffd700]/40" />
+          <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl bg-white border border-[#e1e3e4] shadow-[0_0_30px_rgba(112,93,0,0.03)] backdrop-blur-md">
+            <Film className="w-10 h-10 mb-4 text-[var(--as-accent)]/40" />
             <p className="text-sm font-medium text-[var(--as-text)]">No reels yet</p>
           </div>
         ) : (

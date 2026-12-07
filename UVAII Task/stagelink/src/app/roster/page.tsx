@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -77,7 +77,7 @@ export default function RosterPage() {
             </div>
           </div>
           <Link href="/search">
-            <button style={{ display: "flex", alignItems: "center", gap: "8px", padding: "10px 20px", borderRadius: "9999px", backgroundColor: "var(--as-accent)", color: "white", border: "none", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>
+            <button style={{ display: "flex", alignItems: "center", gap: "8px", padding: "10px 20px", borderRadius: "9999px", backgroundColor: "var(--as-accent)", color: "var(--as-text)", border: "none", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>
               <UserPlus style={{ width: "14px", height: "14px" }} />
               Find Artists
             </button>
@@ -108,7 +108,7 @@ export default function RosterPage() {
               type="text"
               value={localQuery}
               onChange={e => setLocalQuery(e.target.value)}
-              placeholder="Search within your roster…"
+              placeholder="Search within your rosterâ€¦"
               style={{ width: "100%", paddingLeft: "42px", paddingRight: "16px", paddingTop: "10px", paddingBottom: "10px", borderRadius: "10px", border: "1px solid var(--as-border)", backgroundColor: "var(--as-surface)", color: "var(--as-text)", fontSize: "14px", outline: "none", boxSizing: "border-box" }}
             />
           </div>
@@ -118,7 +118,7 @@ export default function RosterPage() {
         {loading ? (
           <div style={{ textAlign: "center", padding: "80px 0" }}>
             <Loader2 style={{ width: "36px", height: "36px", color: "var(--as-accent)", margin: "0 auto 12px", animation: "spin 1s linear infinite" }} />
-            <p style={{ color: "var(--as-text-muted)", fontSize: "14px" }}>Loading your roster…</p>
+            <p style={{ color: "var(--as-text-muted)", fontSize: "14px" }}>Loading your rosterâ€¦</p>
             <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
           </div>
         ) : error === "Set your agency name in settings first." ? (
@@ -129,7 +129,7 @@ export default function RosterPage() {
               Your roster is matched by agency name. Go to Settings and add your first and last name as your agency name.
             </p>
             <Link href="/settings">
-              <button style={{ padding: "10px 28px", borderRadius: "9999px", backgroundColor: "var(--as-accent)", color: "white", border: "none", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>
+              <button style={{ padding: "10px 28px", borderRadius: "9999px", backgroundColor: "var(--as-accent)", color: "var(--as-text)", border: "none", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>
                 Go to Settings
               </button>
             </Link>
@@ -153,7 +153,7 @@ export default function RosterPage() {
               Ask artists you represent to set <strong>"{currentUser?.email}"</strong> (your agency name) in their profile settings.
             </p>
             <Link href="/search">
-              <button style={{ padding: "10px 28px", borderRadius: "9999px", backgroundColor: "var(--as-accent)", color: "white", border: "none", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>
+              <button style={{ padding: "10px 28px", borderRadius: "9999px", backgroundColor: "var(--as-accent)", color: "var(--as-text)", border: "none", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>
                 Browse Artists
               </button>
             </Link>
@@ -171,7 +171,7 @@ export default function RosterPage() {
                     {talent.avatar ? (
                       <img src={talent.avatar} alt={talent.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     ) : (
-                      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "700", fontSize: "20px" }}>
+                      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--as-text)", fontWeight: "700", fontSize: "20px" }}>
                         {talent.name?.charAt(0) ?? "?"}
                       </div>
                     )}
@@ -216,7 +216,7 @@ export default function RosterPage() {
                     </button>
                   </Link>
                   <Link href={`/bookings`} style={{ flex: 1 }}>
-                    <button style={{ width: "100%", padding: "7px", borderRadius: "8px", backgroundColor: "var(--as-accent)", border: "none", fontSize: "12px", fontWeight: "600", color: "white", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px" }}>
+                    <button style={{ width: "100%", padding: "7px", borderRadius: "8px", backgroundColor: "var(--as-accent)", border: "none", fontSize: "12px", fontWeight: "600", color: "var(--as-text)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px" }}>
                       <CalendarCheck style={{ width: "12px", height: "12px" }} />Book
                     </button>
                   </Link>

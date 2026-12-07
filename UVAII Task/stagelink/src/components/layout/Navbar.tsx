@@ -88,15 +88,18 @@ export function Navbar() {
 
   const userInitial = user?.email ? user.email[0].toUpperCase() : '?';
 
-  // Dark theme tokens (matching StageLight reference)
+  // Theme-aware tokens: bone-white (dark) / near-black (light) is the primary pop,
+  // brass is a sparing accent. All resolve from CSS vars so the navbar flips with the theme.
   const T = {
-    gold:    "#ffd700",
-    goldDim: "#e9c400",
-    text:    "#e5e2e3",
-    muted:   "#999077",
-    surface: "#1c1b1c",
-    border:  "rgba(255,255,255,0.08)",
-    hover:   "rgba(255,255,255,0.06)",
+    gold:    "var(--as-text)",            // primary pop (logo, active link, avatar)
+    goldDim: "var(--as-accent-hover)",
+    accent:  "var(--as-accent)",          // brass — used sparingly (badge, focus)
+    ink:     "var(--as-primary-ink)",     // contrast text on the pop
+    text:    "var(--as-text)",
+    muted:   "var(--as-text-muted)",
+    surface: "var(--as-surface)",
+    border:  "var(--as-border)",
+    hover:   "rgb(var(--as-fg-rgb) / 0.06)",
   };
 
   return (
@@ -104,11 +107,11 @@ export function Navbar() {
       <nav
         className="fixed top-0 w-full z-50 h-16"
         style={{
-          background: "rgba(13,13,14,0.88)",
+          background: "var(--as-nav)",
           backdropFilter: "blur(24px)",
           WebkitBackdropFilter: "blur(24px)",
           borderBottom: `1px solid ${T.border}`,
-          boxShadow: "0 1px 0 rgba(255,255,255,0.04)",
+          boxShadow: "0 1px 0 rgb(var(--as-fg-rgb) / 0.04)",
         }}
       >
         <div className="max-w-7xl mx-auto px-4 h-full flex items-center justify-between lg:justify-start gap-8">
@@ -118,7 +121,7 @@ export function Navbar() {
             <Link href="/explore" className="shrink-0 group flex items-center">
               <span
                 className="font-bold tracking-tighter text-2xl"
-                style={{ color: T.gold, fontFamily: "var(--font-syne, sans-serif)" }}
+                style={{ color: "#191c1d", fontFamily: "var(--font-display, sans-serif)" }}
               >
                 StageLight
               </span>
@@ -139,12 +142,12 @@ export function Navbar() {
                 placeholder="Search talent and gigs..."
                 className="w-full text-sm rounded-full h-9 pl-9 pr-4 outline-none transition-all"
                 style={{
-                  background: "rgba(14,14,15,0.8)",
-                  border: `1px solid rgba(255,255,255,0.12)`,
+                  background: "rgb(var(--as-fg-rgb) / 0.05)",
+                  border: `1px solid rgb(var(--as-fg-rgb) / 0.12)`,
                   color: T.text,
                 }}
-                onFocus={e => (e.currentTarget.style.borderColor = T.gold)}
-                onBlur={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)")}
+                onFocus={e => (e.currentTarget.style.borderColor = "var(--as-accent)")}
+                onBlur={e => (e.currentTarget.style.borderColor = "rgb(var(--as-fg-rgb) / 0.12)")}
               />
             </div>
           </div>
@@ -169,8 +172,7 @@ export function Navbar() {
                   <div className="relative">
                     <Icon className="w-5 h-5" />
                     {link.badge > 0 && (
-                      <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 text-[9px] font-bold rounded-full flex items-center justify-center leading-none"
-                        style={{ background: T.gold, color: "#221b00" }}>
+                      <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 text-[9px] font-bold rounded-full flex items-center justify-center leading-none bg-red-600 text-white">
                         {link.badge > 9 ? "9+" : link.badge}
                       </span>
                     )}
@@ -193,7 +195,7 @@ export function Navbar() {
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = T.muted; }}
               >
                 <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
-                  style={{ background: T.gold, color: "#221b00" }}>
+                  style={{ background: "var(--as-primary)", color: "var(--as-primary-ink)" }}>
                   {userInitial}
                 </div>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
@@ -268,11 +270,11 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 pt-14 md:hidden">
           <div className="fixed inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
-          <div className="relative rounded-b-2xl shadow-2xl mx-3 mt-1 overflow-hidden" style={{ backgroundColor: "#1C1C1E" }}>
-            <div className="p-3 border-b" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+          <div className="relative rounded-b-2xl shadow-2xl mx-3 mt-1 overflow-hidden" style={{ backgroundColor: "var(--as-surface)" }}>
+            <div className="p-3 border-b" style={{ borderColor: T.border }}>
               {/* Mobile Search */}
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(255,255,255,0.4)" }} />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: T.muted }} />
                 <input
                   type="text"
                   value={searchQuery}
@@ -285,7 +287,7 @@ export function Navbar() {
                   }}
                   placeholder="Search opportunities..."
                   className="w-full text-sm rounded-full h-9 pl-9 pr-4 outline-none"
-                  style={{ backgroundColor: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", color: "white" }}
+                  style={{ backgroundColor: "rgb(var(--as-fg-rgb) / 0.07)", border: "1px solid rgb(var(--as-fg-rgb) / 0.12)", color: "var(--as-text)" }}
                 />
               </div>
             </div>
@@ -300,12 +302,12 @@ export function Navbar() {
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 px-4 py-2.5 transition-colors"
-                    style={{ color: isActive ? T.gold : "rgba(255,255,255,0.75)" }}
+                    style={{ color: isActive ? T.gold : T.muted }}
                   >
                     <div className="relative">
                       <Icon className="w-5 h-5" />
                       {link.badge > 0 && (
-                        <span className="absolute -top-1 -right-2 min-w-[16px] h-4 px-1 text-[9px] font-bold rounded-full flex items-center justify-center" style={{ background: T.gold, color: "#221b00" }}>
+                        <span className="absolute -top-1 -right-2 min-w-[16px] h-4 px-1 text-[9px] font-bold rounded-full flex items-center justify-center bg-red-600 text-white">
                           {link.badge > 9 ? "9+" : link.badge}
                         </span>
                       )}
@@ -315,11 +317,11 @@ export function Navbar() {
                 );
               })}
 
-              <div className="h-px my-2" style={{ backgroundColor: "rgba(255,255,255,0.08)" }} />
+              <div className="h-px my-2" style={{ backgroundColor: T.border }} />
 
               <Link href={profileHref} onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-3 px-4 py-2.5 transition-colors"
-                style={{ color: "rgba(255,255,255,0.75)" }}>
+                style={{ color: T.muted }}>
                 <UserCircle className="w-5 h-5" />
                 <span className="text-sm font-medium">My Profile</span>
               </Link>
@@ -327,7 +329,7 @@ export function Navbar() {
               {roleLinks.map(link => (
                 <Link key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center gap-3 px-4 py-2.5 transition-colors"
-                  style={{ color: "rgba(255,255,255,0.75)" }}>
+                  style={{ color: T.muted }}>
                   <link.icon className="w-5 h-5" />
                   <span className="text-sm font-medium">{link.name}</span>
                 </Link>
@@ -335,7 +337,7 @@ export function Navbar() {
 
               <Link href="/settings" onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-3 px-4 py-2.5 transition-colors"
-                style={{ color: "rgba(255,255,255,0.75)" }}>
+                style={{ color: T.muted }}>
                 <Settings className="w-5 h-5" />
                 <span className="text-sm font-medium">Settings</span>
               </Link>

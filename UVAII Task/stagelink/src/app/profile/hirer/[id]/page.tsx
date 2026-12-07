@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { apiClient } from "@/lib/api";
 import { getUser } from "@/lib/auth";
+import { Globe, BadgeCheck, UserCheck, Check, Clock, UserPlus, Film, MessageSquare } from "lucide-react";
 
 interface HirerData {
   id: number;
@@ -25,20 +26,20 @@ interface Opportunity {
 }
 
 const T = {
-  bg:            "#131314",
-  surface:       "#201f20",
-  surfaceLowest: "#0e0e0f",
-  surfaceHigh:   "#2a2a2b",
-  surfaceHighest:"#353436",
-  gold:          "#ffd700",
-  goldFixed:     "#ffe16d",
+  bg:            "var(--as-bg)",
+  surface:       "var(--as-surface-2)",
+  surfaceLowest: "var(--as-surface-deep)",
+  surfaceHigh:   "var(--as-surface-2)",
+  surfaceHighest:"var(--as-surface-2)",
+  gold:          "var(--as-accent)",
+  goldFixed:     "var(--as-accent-hover)",
   onGold:        "#3a3000",
   red:           "#e10111",
-  outline:       "#999077",
-  text:          "#e5e2e3",
-  muted:         "#d0c6ab",
-  mutedDim:      "#999077",
-  syne:          "var(--font-syne, 'Syne', sans-serif)",
+  outline:       "var(--as-text-muted)",
+  text:          "var(--as-text)",
+  muted:         "var(--as-text-secondary)",
+  mutedDim:      "var(--as-text-muted)",
+  syne:          "var(--font-display, 'Syne', sans-serif)",
   outfit:        "var(--font-outfit, 'Outfit', sans-serif)",
 };
 
@@ -139,7 +140,7 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
       <div style={{ backgroundColor: T.bg, minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px", width: "400px", padding: "32px" }}>
           {[1, 2, 3].map(i => (
-            <div key={i} style={{ height: "80px", borderRadius: "12px", background: "linear-gradient(90deg,#1c1b1c 25%,#2a2a2b 50%,#1c1b1c 75%)", backgroundSize: "200% 100%", animation: "h-shimmer 1.5s infinite" }} />
+            <div key={i} style={{ height: "80px", borderRadius: "12px", background: "linear-gradient(90deg,var(--as-surface) 25%,var(--as-surface-2) 50%,var(--as-surface) 75%)", backgroundSize: "200% 100%", animation: "h-shimmer 1.5s infinite" }} />
           ))}
         </div>
       </div>
@@ -152,25 +153,25 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
     <div style={{ backgroundColor: T.bg, minHeight: "100vh", color: T.text, fontFamily: T.outfit }}>
       <main className="hp-main">
         {/* Hero */}
-        <section style={{ position: "relative", height: "clamp(340px, 50vh, 414px)", width: "100%", overflow: "hidden", backgroundColor: "#0e0e0f" }}>
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#ffd700]/10 blur-[120px] rounded-full pointer-events-none"></div>
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_30%,_rgba(255,215,0,0.05)_0%,_transparent_50%)]"></div>
+        <section style={{ position: "relative", height: "clamp(340px, 50vh, 414px)", width: "100%", overflow: "hidden", backgroundColor: "var(--as-surface-deep)" }}>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--as-accent)]/10 blur-[120px] rounded-full pointer-events-none"></div>
+          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_30%,_rgba(112,93,0,0.05)_0%,_transparent_50%)]"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent" style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "220px", background: `linear-gradient(to top, ${T.bg} 0%, transparent 100%)`, zIndex: 10 }} />
 
           <div style={{ position: "absolute", bottom: 0, left: 0, width: "100%", padding: "0 clamp(20px, 5vw, 64px) 48px", zIndex: 20, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "32px", flexWrap: "wrap" }}>
             <div style={{ display: "flex", alignItems: "flex-end", gap: "24px", flexWrap: "wrap" }}>
               <div className="hp-glass hp-rim" style={{ width: "100px", height: "100px", borderRadius: "16px", padding: "12px", flexShrink: 0 }}>
                 <div style={{ width: "100%", height: "100%", backgroundColor: T.surfaceLowest, borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <span className="material-symbols-outlined" style={{ color: T.goldFixed, fontSize: "42px", fontVariationSettings: "'FILL' 1" }}>public</span>
+                  <Globe style={{ color: T.goldFixed, width: "42px", height: "42px" }} />
                 </div>
               </div>
               <div>
-                <h1 style={{ fontFamily: T.syne, fontSize: "clamp(28px, 3vw, 48px)", fontWeight: "800", color: T.goldFixed, margin: "0 0 10px", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+                <h1 style={{ fontFamily: T.syne, fontSize: "clamp(28px, 3vw, 48px)", fontWeight: "800", color: "var(--as-text)", margin: "0 0 10px", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                   {hirer.name}
                 </h1>
                 <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
                   <span style={{ display: "flex", alignItems: "center", gap: "4px", color: T.muted, fontSize: "14px" }}>
-                    <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>verified</span>
+                    <BadgeCheck style={{ width: "16px", height: "16px" }} />
                     {hirer.role === "AGENCY" ? "Agency" : "Verified Organization"}
                   </span>
                 </div>
@@ -180,10 +181,19 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
             {!isOwner && currentUser && (
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
                 {connectionStatus === "ACCEPTED" ? (
-                  <span style={{ display: "flex", alignItems: "center", gap: "6px", padding: "12px 28px", borderRadius: "9999px", border: `1px solid ${T.gold}`, color: T.goldFixed, background: "rgba(255,215,0,0.08)", fontFamily: T.outfit, fontSize: "14px", fontWeight: 700 }}>
-                    <span className="material-symbols-outlined" style={{ fontSize: "18px" }}>how_to_reg</span>
-                    Connected
-                  </span>
+                  <>
+                    <span style={{ display: "flex", alignItems: "center", gap: "6px", padding: "12px 28px", borderRadius: "9999px", border: `1px solid ${T.gold}`, color: T.goldFixed, background: "rgba(112,93,0,0.08)", fontFamily: T.outfit, fontSize: "14px", fontWeight: 700 }}>
+                      <UserCheck style={{ width: "18px", height: "18px" }} />
+                      Connected
+                    </span>
+                    <button
+                      onClick={() => router.push(`/messages/${hirer.id}`)}
+                      style={{ display: "flex", alignItems: "center", gap: "6px", padding: "12px 28px", borderRadius: "9999px", background: T.gold, color: T.onGold, border: "none", fontFamily: T.outfit, fontSize: "14px", fontWeight: 700, cursor: "pointer" }}
+                    >
+                      <MessageSquare style={{ width: "18px", height: "18px" }} />
+                      Message
+                    </button>
+                  </>
                 ) : connectionStatus === "PENDING" && isIncomingConnection ? (
                   <>
                     <button
@@ -191,7 +201,7 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
                       disabled={connecting}
                       style={{ display: "flex", alignItems: "center", gap: "6px", padding: "12px 28px", borderRadius: "9999px", background: T.gold, color: T.onGold, border: "none", fontFamily: T.outfit, fontSize: "14px", fontWeight: 700, cursor: connecting ? "not-allowed" : "pointer", opacity: connecting ? 0.7 : 1 }}
                     >
-                      <span className="material-symbols-outlined" style={{ fontSize: "18px" }}>check</span>
+                      <Check style={{ width: "18px", height: "18px" }} />
                       Accept
                     </button>
                     <button
@@ -204,7 +214,7 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
                   </>
                 ) : connectionStatus === "PENDING" ? (
                   <span style={{ display: "flex", alignItems: "center", gap: "6px", padding: "12px 28px", borderRadius: "9999px", border: `1px solid ${T.outline}`, color: T.muted, background: "transparent", fontFamily: T.outfit, fontSize: "14px", fontWeight: 600 }}>
-                    <span className="material-symbols-outlined" style={{ fontSize: "18px" }}>schedule</span>
+                    <Clock style={{ width: "18px", height: "18px" }} />
                     Request Pending
                   </span>
                 ) : (
@@ -213,7 +223,7 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
                     disabled={connecting}
                     style={{ display: "flex", alignItems: "center", gap: "6px", padding: "12px 28px", borderRadius: "9999px", background: T.gold, color: T.onGold, border: "none", fontFamily: T.outfit, fontSize: "14px", fontWeight: 700, cursor: connecting ? "not-allowed" : "pointer", opacity: connecting ? 0.7 : 1 }}
                   >
-                    <span className="material-symbols-outlined" style={{ fontSize: "18px" }}>person_add</span>
+                    <UserPlus style={{ width: "18px", height: "18px" }} />
                     Connect
                   </button>
                 )}
@@ -222,12 +232,12 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
           </div>
         </section>
 
-        {/* ── Main Grid ── */}
+        {/* â”€â”€ Main Grid â”€â”€ */}
         <div className="hp-grid" style={{ maxWidth: "1440px", margin: "0 auto", padding: "clamp(24px, 5vw, 64px)" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="hp-glass hp-rim" style={{ padding: "32px", borderRadius: "16px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
-                <h2 style={{ fontFamily: T.syne, fontSize: "24px", fontWeight: "700", color: T.goldFixed, margin: 0 }}>About</h2>
+                <h2 style={{ fontFamily: T.syne, fontSize: "24px", fontWeight: "700", color: "var(--as-text)", margin: 0 }}>About</h2>
                 {isOwner && (
                   <button
                     onClick={() => {
@@ -238,7 +248,7 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
                         setEditingBio(true);
                       }
                     }}
-                    className="flex items-center gap-2 font-outfit text-[13px] font-bold text-[#ffd700] px-4 py-2 rounded-xl border border-[#ffd700]/30 bg-[#ffd700]/5 hover:bg-[#ffd700]/15 transition-all"
+                    className="flex items-center gap-2 font-outfit text-[13px] font-bold text-[var(--as-accent)] px-4 py-2 rounded-xl border border-[var(--as-accent)]/30 bg-[var(--as-accent)]/5 hover:bg-[var(--as-accent)]/15 transition-all"
                   >
                     {editingBio ? "Save" : "Edit"}
                   </button>
@@ -249,7 +259,7 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
                 <textarea
                   value={customBio}
                   onChange={(e) => setCustomBio(e.target.value)}
-                  className="w-full bg-[rgba(255,255,255,0.05)] border border-white/10 rounded-xl p-4 text-[#d0c6ab] font-outfit text-[15px] focus:outline-none focus:border-[#ffd700]/50 min-h-[120px] mb-6"
+                  className="w-full bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.1)] rounded-xl p-4 text-[var(--as-text-secondary)] font-outfit text-[15px] focus:outline-none focus:border-[var(--as-accent)]/50 min-h-[120px] mb-6"
                   placeholder="Tell us about your legacy..."
                 />
               ) : customBio ? (
@@ -260,8 +270,8 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
                 <button
                   type="button"
                   onClick={() => setEditingBio(true)}
-                  className="hover:bg-[#ffd700]/10 transition-all"
-                  style={{ width: "100%", textAlign: "left", marginBottom: "24px", padding: "16px", borderRadius: "12px", border: "1px dashed rgba(255,215,0,0.3)", background: "rgba(255,215,0,0.04)", color: T.mutedDim, fontSize: "15px", lineHeight: "1.6", cursor: "pointer" }}
+                  className="hover:bg-[var(--as-accent)]/10 transition-all"
+                  style={{ width: "100%", textAlign: "left", marginBottom: "24px", padding: "16px", borderRadius: "12px", border: "1px dashed rgba(112,93,0,0.3)", background: "rgba(112,93,0,0.04)", color: T.mutedDim, fontSize: "15px", lineHeight: "1.6", cursor: "pointer" }}
                 >
                   + Add your legacy — tell talent about your {hirer.role === "AGENCY" ? "agency" : "production house"}, your mission, and what you are known for.
                 </button>
@@ -278,7 +288,7 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
                 ].map(row => (
                   <div key={row.label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 0", borderBottom: "1px solid rgba(77,71,50,0.15)" }}>
                     <span style={{ color: T.mutedDim, fontSize: "14px", fontWeight: "600", letterSpacing: "0.03em" }}>{row.label}</span>
-                    <span style={{ color: "#fff6df", fontSize: "16px", fontWeight: "600" }}>{row.value}</span>
+                    <span style={{ color: "var(--as-text)", fontSize: "16px", fontWeight: "600" }}>{row.value}</span>
                   </div>
                 ))}
               </div>
@@ -289,14 +299,14 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
             <section>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "32px" }}>
                 <div>
-                  <h2 style={{ fontFamily: T.syne, fontSize: "28px", fontWeight: "700", color: T.goldFixed, margin: "0 0 6px" }}>Active Productions</h2>
+                  <h2 style={{ fontFamily: T.syne, fontSize: "28px", fontWeight: "700", color: "var(--as-text)", margin: "0 0 6px" }}>Active Productions</h2>
                   <p style={{ color: T.mutedDim, fontSize: "14px", margin: 0 }}>Currently open or in active development.</p>
                 </div>
               </div>
 
               {jobs.length === 0 ? (
                 <div className="hp-glass" style={{ borderRadius: "16px", padding: "48px", textAlign: "center" }}>
-                  <span className="material-symbols-outlined" style={{ color: T.mutedDim, fontSize: "48px", display: "block", marginBottom: "12px", opacity: 0.5 }}>movie_creation</span>
+                  <Film style={{ color: T.mutedDim, width: "48px", height: "48px", display: "block", marginBottom: "12px", opacity: 0.5 }} />
                   <p style={{ color: T.mutedDim, fontSize: "14px", marginBottom: "20px" }}>No active productions yet.</p>
                 </div>
               ) : (
@@ -321,7 +331,7 @@ export default function PublicHirerProfilePage({ params }: { params: Promise<{ i
                         <div style={{ padding: "24px" }}>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "14px" }}>
                             <div>
-                              <h3 style={{ fontFamily: T.syne, fontSize: "18px", fontWeight: "700", color: "#fff6df", margin: "0 0 4px" }}>{job.title}</h3>
+                              <h3 style={{ fontFamily: T.syne, fontSize: "18px", fontWeight: "700", color: "var(--as-text)", margin: "0 0 4px" }}>{job.title}</h3>
                               <p style={{ fontSize: "13px", color: T.mutedDim, margin: 0 }}>{job.company || "Independent"}</p>
                             </div>
                           </div>

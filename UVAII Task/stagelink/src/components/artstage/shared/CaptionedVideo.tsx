@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useRef, useState } from 'react';
 import { Play, Pause, Volume2, VolumeX, Captions } from 'lucide-react';
 
@@ -67,7 +67,7 @@ export function CaptionedVideo({ src, poster, hasCaptions = false, className = '
       <div className="absolute inset-0 flex flex-col justify-end pointer-events-none">
         {/* Progress bar */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-1 bg-white/20 cursor-pointer pointer-events-auto"
+          className="absolute bottom-0 left-0 right-0 h-1 bg-[rgb(var(--as-fg-rgb)/0.2)] cursor-pointer pointer-events-auto"
           onClick={handleSeek}
           role="slider"
           aria-label="Video progress"
@@ -91,7 +91,7 @@ export function CaptionedVideo({ src, poster, hasCaptions = false, className = '
             {hasCaptions && (
               <button
                 onClick={() => setCaptionsOn(v => !v)}
-                className={`p-1.5 rounded-full text-white focus-visible:ring-2 focus-visible:ring-white ${captionsOn ? 'bg-white/30' : 'bg-black/40 hover:bg-black/60'}`}
+                className={`p-1.5 rounded-full text-white focus-visible:ring-2 focus-visible:ring-white ${captionsOn ? 'bg-[rgb(var(--as-fg-rgb)/0.3)]' : 'bg-black/40 hover:bg-black/60'}`}
                 aria-label={captionsOn ? 'Hide captions' : 'Show captions'}
                 aria-pressed={captionsOn}
               >

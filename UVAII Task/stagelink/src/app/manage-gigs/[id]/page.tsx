@@ -10,17 +10,17 @@ import {
   Loader2, StickyNote, DollarSign, Users, Briefcase,
   Calendar, Star, Send, X, ChevronDown,
   Clock, Eye, FileText, Mic, FileBadge,
-  Maximize2, Tag, Activity, RotateCcw, AlertCircle,
+  Maximize2, Tag, Activity, RotateCcw, AlertCircle, Radio,
 } from "lucide-react";
 
 const STAGES = [
-  { id: "New",         label: "New Applications", color: "#9A9A9A", bg: "rgba(154,154,154,0.12)" },
-  { id: "Shortlisted", label: "Shortlisted",      color: "#60A5FA", bg: "rgba(96,165,250,0.12)" },
-  { id: "Callback",    label: "Callback",          color: "#FB923C", bg: "rgba(251,146,60,0.12)" },
-  { id: "Avail Check", label: "Avail Check",       color: "#A78BFA", bg: "rgba(167,139,250,0.12)" },
-  { id: "Approved",    label: "Selected",          color: "#34D399", bg: "rgba(52,211,153,0.12)" },
-  { id: "Hired",       label: "Contracted",        color: "#10B981", bg: "rgba(16,185,129,0.12)" },
-  { id: "Rejected",    label: "Rejected",          color: "#F87171", bg: "rgba(248,113,113,0.12)" },
+  { id: "New",         label: "New Applications", color: "#2563EB", bg: "rgba(37,99,235,0.12)" },
+  { id: "Shortlisted", label: "Shortlisted",      color: "#1D4ED8", bg: "rgba(29,78,216,0.12)" },
+  { id: "Callback",    label: "Callback",          color: "#C2410C", bg: "rgba(194,65,12,0.12)" },
+  { id: "Avail Check", label: "Avail Check",       color: "#6D28D9", bg: "rgba(109,40,217,0.12)" },
+  { id: "Approved",    label: "Selected",          color: "#047857", bg: "rgba(4,120,87,0.12)" },
+  { id: "Hired",       label: "Contracted",        color: "#0F766E", bg: "rgba(15,118,110,0.12)" },
+  { id: "Rejected",    label: "Rejected",          color: "#B91C1C", bg: "rgba(185,28,28,0.12)" },
 ];
 
 interface Opportunity {
@@ -295,10 +295,10 @@ export default function PipelinePage() {
   };
 
   const Tl = {
-    bg: "#131314", surface: "#201f20", surfaceLow: "#1c1b1c", surfaceHigh: "#2a2a2b",
-    primary: "#fff6df", gold: "#ffe16d", onGold: "#3a3000", red: "#e10111",
-    text: "#e5e2e3", muted: "#d0c6ab", mutedDim: "#999077",
-    border: "rgba(77, 71, 50, 0.2)", syne: "var(--font-syne, 'Syne', sans-serif)",
+    bg: "var(--as-bg)", surface: "var(--as-surface-2)", surfaceLow: "var(--as-surface)", surfaceHigh: "var(--as-surface-2)",
+    primary: "var(--as-text)", gold: "var(--as-accent-hover)", onGold: "#3a3000", red: "#e10111",
+    text: "var(--as-text)", muted: "var(--as-text-secondary)", mutedDim: "var(--as-text-muted)",
+    border: "rgba(77, 71, 50, 0.2)", syne: "var(--font-display, 'Syne', sans-serif)",
   };
 
   if (loading) {
@@ -369,20 +369,20 @@ export default function PipelinePage() {
   };
 
   const T = {
-    bg:          "#131314",
-    surface:     "#201f20",
-    surfaceLow:  "#1c1b1c",
-    surfaceHigh: "#2a2a2b",
-    glass:       "rgba(22, 22, 24, 0.7)",
+    bg:          "var(--as-bg)",
+    surface:     "var(--as-surface-2)",
+    surfaceLow:  "var(--as-surface)",
+    surfaceHigh: "var(--as-surface-2)",
+    glass:       "var(--as-glass)",
     border:      "rgba(77, 71, 50, 0.2)",
-    primary:     "#fff6df",
-    gold:        "#ffe16d",
+    primary:     "var(--as-text)",
+    gold:        "var(--as-accent-hover)",
     onGold:      "#3a3000",
     red:         "#e10111",
-    text:        "#e5e2e3",
-    muted:       "#d0c6ab",
-    mutedDim:    "#999077",
-    syne:        "var(--font-syne, 'Syne', sans-serif)",
+    text:        "var(--as-text)",
+    muted:       "var(--as-text-secondary)",
+    mutedDim:    "var(--as-text-muted)",
+    syne:        "var(--font-display, 'Syne', sans-serif)",
     outfit:      "var(--font-outfit, 'Outfit', sans-serif)",
   };
 
@@ -394,16 +394,37 @@ export default function PipelinePage() {
         position: "sticky",
         top: 0,
         zIndex: 40,
-        backgroundColor: "rgba(19,19,20,0.95)",
+        backgroundColor: T.surfaceLow,
         backdropFilter: "blur(12px)",
         borderBottom: `1px solid ${T.border}`,
         padding: "20px 24px",
       }}>
         <div style={{ maxWidth: "1600px", margin: "0 auto" }}>
-          <Link href="/manage-gigs" style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: T.muted, fontSize: "13px", marginBottom: "12px", textDecoration: "none" }}>
-            <ArrowLeft style={{ width: "16px", height: "16px" }} />
-            Back to Gigs
-          </Link>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
+            <Link href="/manage-gigs" style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: T.muted, fontSize: "13px", textDecoration: "none" }}>
+              <ArrowLeft style={{ width: "16px", height: "16px" }} />
+              Back to Gigs
+            </Link>
+            <Link href={`/manage-gigs/${id}/live-casting`} style={{ textDecoration: "none" }}>
+              <button style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "6px 14px",
+                borderRadius: "8px",
+                backgroundColor: "rgba(255, 215, 0, 0.15)",
+                border: "1px solid var(--as-accent)",
+                color: "var(--as-accent)",
+                fontSize: "12px",
+                fontWeight: "700",
+                cursor: "pointer",
+                transition: "all 0.2s"
+              }}>
+                <Radio style={{ width: "14px", height: "14px" }} />
+                Live Casting Room
+              </button>
+            </Link>
+          </div>
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "16px" }}>
             <div>
@@ -444,7 +465,7 @@ export default function PipelinePage() {
       </div>
 
       {/* Tab Bar */}
-      <div style={{ borderBottom: `1px solid ${T.border}`, backgroundColor: "rgba(19,19,20,0.95)", padding: "0 24px", flexShrink: 0 }}>
+      <div style={{ borderBottom: `1px solid ${T.border}`, backgroundColor: T.surfaceLow, padding: "0 24px", flexShrink: 0 }}>
         <div style={{ display: "flex", gap: "0" }}>
           {(["queue", "kanban", "callbacks"] as const).map(tab => (
             <button key={tab} onClick={() => setActiveTab(tab)} style={{
@@ -463,7 +484,7 @@ export default function PipelinePage() {
       {selectedAppIds.size > 0 && (
         <div style={{ backgroundColor: T.surfaceHigh, color: T.text, padding: "10px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0, borderBottom: `1px solid ${T.border}` }}>
           <span style={{ fontSize: "13px" }}>{selectedAppIds.size} selected</span>
-          <button onClick={() => setShowBulkConfirm(true)} style={{ padding: "6px 16px", borderRadius: "9999px", backgroundColor: T.red, color: "white", border: "none", cursor: "pointer", fontSize: "13px", fontWeight: "600" }}>
+          <button onClick={() => setShowBulkConfirm(true)} style={{ padding: "6px 16px", borderRadius: "9999px", backgroundColor: T.red, color: "var(--as-text)", border: "none", cursor: "pointer", fontSize: "13px", fontWeight: "600" }}>
             Bulk Reject
           </button>
         </div>
@@ -876,7 +897,7 @@ export default function PipelinePage() {
                   {selectedApp.cover_note && (
                     <div style={{ marginBottom: "20px" }}>
                       <h4 style={{ fontSize: "11px", fontWeight: "600", color: T.mutedDim, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "8px" }}>Cover Note</h4>
-                      <div style={{ backgroundColor: "rgba(255,255,255,0.04)", borderRadius: "12px", padding: "14px", borderLeft: `2px solid ${T.gold}` }}>
+                      <div style={{ backgroundColor: "rgb(var(--as-fg-rgb)/0.04)", borderRadius: "12px", padding: "14px", borderLeft: `2px solid ${T.gold}` }}>
                         <p style={{ fontSize: "13px", color: T.muted, margin: 0, lineHeight: "1.5" }}>"{selectedApp.cover_note}"</p>
                       </div>
                     </div>
@@ -926,7 +947,7 @@ export default function PipelinePage() {
                         <h4 style={{ fontSize: "11px", fontWeight: "600", color: "var(--as-text-muted)", textTransform: "uppercase", letterSpacing: "0.5px" }}>Demo Reel</h4>
                         <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                           <select value={videoSpeed[selectedApp.id] ?? 1} onChange={e => setVideoSpeed(p => ({ ...p, [selectedApp.id]: Number(e.target.value) }))} style={{ padding: "3px 8px", borderRadius: "6px", border: "1px solid var(--as-border)", fontSize: "12px", cursor: "pointer" }}>
-                            {[0.75, 1, 1.25, 1.5, 2].map(s => <option key={s} value={s}>{s}×</option>)}
+                            {[0.75, 1, 1.25, 1.5, 2].map(s => <option key={s} value={s}>{s}Ã—</option>)}
                           </select>
                           <button onClick={() => setFullScreenUrl(selectedApp.video_url)} title="Fullscreen" style={{ background: "none", border: "1px solid var(--as-border)", borderRadius: "6px", cursor: "pointer", padding: "3px 6px" }}>
                             <Maximize2 style={{ width: "12px", height: "12px", color: "var(--as-text-muted)" }} />
@@ -936,8 +957,8 @@ export default function PipelinePage() {
                       <div style={{ position: "relative", backgroundColor: "#000", borderRadius: "12px", overflow: "hidden", aspectRatio: "16/9" }}>
                         <video src={selectedApp.video_url} controls style={{ width: "100%", height: "100%", display: "block" }} ref={el => { if (el) el.playbackRate = videoSpeed[selectedApp.id] ?? 1; }} />
                         {/* Watermark badge */}
-                        <div style={{ position: "absolute", top: "8px", right: "8px", backgroundColor: "rgba(0,0,0,0.6)", color: "white", fontSize: "10px", padding: "3px 8px", borderRadius: "9999px", backdropFilter: "blur(4px)", pointerEvents: "none" }}>
-                          Reviewing · {new Date().toLocaleDateString()}
+                        <div style={{ position: "absolute", top: "8px", right: "8px", backgroundColor: "rgba(0,0,0,0.6)", color: "var(--as-text)", fontSize: "10px", padding: "3px 8px", borderRadius: "9999px", backdropFilter: "blur(4px)", pointerEvents: "none" }}>
+                          Reviewing Â· {new Date().toLocaleDateString()}
                         </div>
                       </div>
                     </div>
@@ -1010,7 +1031,9 @@ export default function PipelinePage() {
                     <h4 style={{ fontSize: "11px", fontWeight: "600", color: T.mutedDim, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "8px" }}>Rating</h4>
                     <div style={{ display: "flex", gap: "4px" }}>
                       {[1, 2, 3, 4, 5].map(n => (
-                        <button key={n} onClick={() => handleRate(selectedApp.id, n)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "22px", padding: "2px", color: (selectedApp.star_rating ?? 0) >= n ? "#F59E0B" : T.surfaceHigh }}>★</button>
+                        <button key={n} onClick={() => handleRate(selectedApp.id, n)} style={{ background: "none", border: "none", cursor: "pointer", padding: "2px" }}>
+                          <Star className="w-5 h-5" fill={(selectedApp.star_rating ?? 0) >= n ? "#F59E0B" : "none"} style={{ color: (selectedApp.star_rating ?? 0) >= n ? "#F59E0B" : T.muted }} />
+                        </button>
                       ))}
                       {selectedApp.star_rating && (
                         <button onClick={() => handleRate(selectedApp.id, null)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "12px", color: T.muted, padding: "0 6px", alignSelf: "center" }}>Clear</button>
@@ -1050,7 +1073,7 @@ export default function PipelinePage() {
                       <input value={tagInput[selectedApp.id] || ""} onChange={e => setTagInput(p => ({ ...p, [selectedApp.id]: e.target.value }))}
                         onKeyDown={e => e.key === "Enter" && handleAddTag(selectedApp.id)}
                         placeholder="Add tag…" style={{ flex: 1, padding: "7px 11px", borderRadius: "8px", border: `1px solid ${T.border}`, backgroundColor: T.surface, color: T.text, fontSize: "12px", outline: "none" }} />
-                      <button onClick={() => handleAddTag(selectedApp.id)} style={{ padding: "7px 14px", borderRadius: "8px", backgroundColor: T.gold, color: T.onGold, border: "none", cursor: "pointer", fontSize: "12px", fontWeight: "600" }}>Add</button>
+                      <button onClick={() => handleAddTag(selectedApp.id)} style={{ padding: "7px 14px", borderRadius: "8px", backgroundColor: "var(--as-primary)", color: "var(--as-primary-ink)", border: "1.5px solid var(--as-border)", cursor: "pointer", fontSize: "12px", fontWeight: "600" }}>Add</button>
                     </div>
                   </div>
 
@@ -1087,13 +1110,13 @@ export default function PipelinePage() {
                           }}
                           disabled={movingId === selectedApp.id}
                           style={{
-                            padding: "8px 12px",
+                            padding: "10px 14px",
                             borderRadius: "10px",
                             fontSize: "12px",
-                            fontWeight: "500",
-                            backgroundColor: selectedApp.stage === stage.id ? stage.color : T.surface,
-                            color: selectedApp.stage === stage.id ? (T.bg) : T.muted,
-                            border: `1px solid ${selectedApp.stage === stage.id ? stage.color : T.border}`,
+                            fontWeight: "600",
+                            backgroundColor: selectedApp.stage === stage.id ? stage.color : "transparent",
+                            color: selectedApp.stage === stage.id ? "#ffffff" : "var(--as-text)",
+                            border: `1.5px solid ${selectedApp.stage === stage.id ? stage.color : "var(--as-border)"}`,
                             cursor: selectedApp.stage === stage.id || movingId === selectedApp.id ? "default" : "pointer",
                             transition: "all 0.2s",
                             opacity: movingId === selectedApp.id ? 0.6 : 1,
@@ -1106,7 +1129,7 @@ export default function PipelinePage() {
                     </div>
                   </div>
 
-                  {/* Make Offer Section — only visible when Approved */}
+                  {/* Make Offer Section â€” only visible when Approved */}
                   {selectedApp.stage === 'Approved' && <div style={{ marginBottom: "24px" }}>
                     <h4 style={{ fontSize: "12px", fontWeight: "600", color: T.mutedDim, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
                       <DollarSign style={{ width: "14px", height: "14px" }} />
@@ -1191,7 +1214,7 @@ export default function PipelinePage() {
                       const s = styles[conflict.level];
                       return (
                         <div style={{ marginBottom: "12px", padding: "8px 12px", borderRadius: "8px", backgroundColor: s.bg, border: `1px solid ${s.border}`, fontSize: "12px", color: s.color }}>
-                          {conflict.level === "ok" ? "✓" : conflict.level === "warn" ? "⚠" : "✕"} {conflict.message}
+                          {conflict.level === "ok" ? "✓" : conflict.level === "warn" ? "⚠️" : "✕"} {conflict.message}
                         </div>
                       );
                     })()}
@@ -1241,9 +1264,9 @@ export default function PipelinePage() {
                         width: "100%",
                         padding: "10px",
                         borderRadius: "10px",
-                        backgroundColor: T.gold,
-                        color: T.onGold,
-                        border: "none",
+                        backgroundColor: "var(--as-primary)",
+                        color: "var(--as-primary-ink)",
+                        border: "1.5px solid var(--as-border)",
                         fontWeight: "600",
                         cursor: offerForms[selectedApp.id]?.submitting || !offerForms[selectedApp.id]?.amount ? "not-allowed" : "pointer",
                         opacity: offerForms[selectedApp.id]?.submitting || !offerForms[selectedApp.id]?.amount ? 0.6 : 1,
@@ -1292,9 +1315,9 @@ export default function PipelinePage() {
                           borderRadius: "8px",
                           fontSize: "12px",
                           fontWeight: "600",
-                          backgroundColor: T.gold,
-                          color: T.onGold,
-                          border: "none",
+                          backgroundColor: "var(--as-primary)",
+                          color: "var(--as-primary-ink)",
+                          border: "1.5px solid var(--as-border)",
                           cursor: savingNote === selectedApp.id ? "not-allowed" : "pointer",
                         }}
                       >
@@ -1329,7 +1352,7 @@ export default function PipelinePage() {
                     <button
                       onClick={() => handleSaveSharedNote(selectedApp.id)}
                       disabled={savingSharedNote === selectedApp.id}
-                      style={{ marginTop: "8px", padding: "6px 16px", borderRadius: "8px", fontSize: "12px", fontWeight: "600", backgroundColor: T.gold, color: T.onGold, border: "none", cursor: savingSharedNote === selectedApp.id ? "not-allowed" : "pointer" }}
+                      style={{ marginTop: "8px", padding: "6px 16px", borderRadius: "8px", fontSize: "12px", fontWeight: "600", backgroundColor: "var(--as-primary)", color: "var(--as-primary-ink)", border: "1.5px solid var(--as-border)", cursor: savingSharedNote === selectedApp.id ? "not-allowed" : "pointer" }}
                     >
                       {savingSharedNote === selectedApp.id ? "Saving..." : "Save"}
                     </button>
@@ -1355,7 +1378,7 @@ export default function PipelinePage() {
                             <div>
                               <span style={{ color: T.text, fontWeight: "500" }}>{entry.action.replace(/_/g, " ")}</span>
                               {entry.old_value && entry.new_value && (
-                                <span style={{ color: T.muted }}> · {entry.old_value} → {entry.new_value}</span>
+                               <span style={{ color: T.muted }}> · {entry.old_value} → {entry.new_value}</span>
                               )}
                               {entry.note && <p style={{ color: T.muted, margin: "2px 0 0" }}>{entry.note}</p>}
                               <p style={{ color: T.mutedDim, fontSize: "11px", margin: "2px 0 0" }}>{new Date(entry.timestamp).toLocaleString()}</p>
@@ -1446,7 +1469,7 @@ export default function PipelinePage() {
               <button onClick={() => setShowBulkConfirm(false)} style={{ padding: "9px 20px", borderRadius: "9999px", border: `1.5px solid ${T.border}`, backgroundColor: "transparent", fontSize: "13px", fontWeight: "600", cursor: "pointer", color: T.text }}>
                 Cancel
               </button>
-              <button onClick={handleBulkReject} disabled={bulkRejecting} style={{ padding: "9px 20px", borderRadius: "9999px", backgroundColor: T.red, color: "white", border: "none", fontSize: "13px", fontWeight: "600", cursor: bulkRejecting ? "not-allowed" : "pointer", opacity: bulkRejecting ? 0.7 : 1 }}>
+              <button onClick={handleBulkReject} disabled={bulkRejecting} style={{ padding: "9px 20px", borderRadius: "9999px", backgroundColor: T.red, color: "var(--as-text)", border: "none", fontSize: "13px", fontWeight: "600", cursor: bulkRejecting ? "not-allowed" : "pointer", opacity: bulkRejecting ? 0.7 : 1 }}>
                 {bulkRejecting ? "Rejecting…" : "Confirm Reject"}
               </button>
             </div>
@@ -1459,7 +1482,7 @@ export default function PipelinePage() {
         <>
           <div style={{ position: "fixed", inset: 0, backgroundColor: "rgba(0,0,0,0.92)", zIndex: 100 }} onClick={() => setFullScreenUrl(null)} />
           <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: "90vw", maxWidth: "1100px", zIndex: 101 }}>
-            <button onClick={() => setFullScreenUrl(null)} style={{ position: "absolute", top: "-44px", right: "0", background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px", color: "white", fontSize: "13px" }}>
+            <button onClick={() => setFullScreenUrl(null)} style={{ position: "absolute", top: "-44px", right: "0", background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px", color: "var(--as-text)", fontSize: "13px" }}>
               <X style={{ width: "18px", height: "18px" }} /> Close
             </button>
             <video src={fullScreenUrl} controls autoPlay style={{ width: "100%", borderRadius: "12px", maxHeight: "80vh", display: "block" }} />

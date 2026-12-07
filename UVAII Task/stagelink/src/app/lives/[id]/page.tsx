@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, use, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -43,7 +43,7 @@ function mapChat(m: BackendChatMessage): ChatMessage {
 
 // Deterministic color per username
 function userColor(name: string) {
-  const colors = ['#ffd700', '#00dbe8', '#ff6b6b', '#a78bfa', '#34d399', '#fb923c', '#f472b6'];
+  const colors = ['var(--as-accent)', 'var(--as-verified)', '#ff6b6b', '#a78bfa', '#34d399', '#fb923c', '#f472b6'];
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
   return colors[Math.abs(hash) % colors.length];
@@ -80,7 +80,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
     chatEndRef.current?.scrollIntoView({ behavior: smooth ? "smooth" : "instant" });
   }, []);
 
-  // ── Load stream ──
+  // â”€â”€ Load stream â”€â”€
   useEffect(() => {
     if (!currentUser) { router.replace("/login"); return; }
     apiClient.get<LiveStream>(`/lives/${id}/`)
@@ -93,7 +93,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  // ── Poll viewer count ──
+  // â”€â”€ Poll viewer count â”€â”€
   useEffect(() => {
     if (!stream?.is_live) return;
     const interval = setInterval(() => {
@@ -105,7 +105,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stream?.is_live, id]);
 
-  // ── Real-time chat polling (every 2s) ──
+  // â”€â”€ Real-time chat polling (every 2s) â”€â”€
   useEffect(() => {
     let active = true;
 
@@ -136,7 +136,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
 
   const isStreamOwner = !!(stream && currentUser && Number(stream.artist_user_id) === Number(currentUser.user_id));
 
-  // ── Broadcaster viewer count sync ──
+  // â”€â”€ Broadcaster viewer count sync â”€â”€
   useEffect(() => {
     if (!isStreamOwner || !stream?.is_live) return;
     const interval = setInterval(() => {
@@ -153,7 +153,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isStreamOwner, stream?.is_live, id, stream?.viewer_count]);
 
-  // ── WebRTC PeerJS ──
+  // â”€â”€ WebRTC PeerJS â”€â”€
   useEffect(() => {
     if (!stream || !stream.is_live) return;
     let peer: any;
@@ -215,7 +215,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stream?.is_live, isStreamOwner]);
 
-  // ── Toggle mic / cam ──
+  // â”€â”€ Toggle mic / cam â”€â”€
   function toggleMic() {
     if (!myStreamRef.current) return;
     myStreamRef.current.getAudioTracks().forEach(t => { t.enabled = !micOn; });
@@ -267,13 +267,13 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
     return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
 
-  // ── Loading ──
+  // â”€â”€ Loading â”€â”€
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0e0e0f] flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--as-surface-deep)] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 rounded-2xl bg-[#ffd700]/10 border border-[#ffd700]/20 flex items-center justify-center mx-auto mb-4">
-            <Loader2 className="w-6 h-6 text-[#ffd700] animate-spin" />
+          <div className="w-12 h-12 rounded-2xl bg-[var(--as-accent)]/10 border border-[var(--as-accent)]/20 flex items-center justify-center mx-auto mb-4">
+            <Loader2 className="w-6 h-6 text-[var(--as-accent)] animate-spin" />
           </div>
           <p className="text-[var(--as-text-muted)] text-sm font-outfit">Joining stream...</p>
         </div>
@@ -281,17 +281,17 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
     );
   }
 
-  // ── Error ──
+  // â”€â”€ Error â”€â”€
   if (error || !stream) {
     return (
-      <div className="min-h-screen bg-[#0e0e0f] flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--as-surface-deep)] flex items-center justify-center">
         <div className="text-center px-8 py-12">
           <Radio className="w-12 h-12 text-[var(--as-text-muted)] opacity-30 mx-auto mb-4" />
-          <h2 className="font-syne text-xl font-bold text-[var(--as-text)] mb-2">Stream Unavailable</h2>
+          <h2 className="font-display text-xl font-bold text-[var(--as-text)] mb-2">Stream Unavailable</h2>
           <p className="text-[var(--as-text-muted)] text-sm mb-6">{error || "This stream could not be loaded."}</p>
           <button
             onClick={() => router.push("/lives")}
-            className="px-6 py-2.5 rounded-full bg-[#ffd700] text-[#3a3000] font-outfit font-semibold text-sm hover:brightness-110 transition-all"
+            className="px-6 py-2.5 rounded-full bg-[#ffd700] text-[#705e00] font-outfit font-semibold text-sm hover:brightness-95 transition-all"
           >
             Browse Streams
           </button>
@@ -316,13 +316,13 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
         .chat-msg { animation: fadeSlideUp 0.25s ease-out; }
         .chat-scroll::-webkit-scrollbar { width: 3px; }
         .chat-scroll::-webkit-scrollbar-track { background: transparent; }
-        .chat-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 10px; }
+        .chat-scroll::-webkit-scrollbar-thumb { background: rgb(var(--as-fg-rgb)/0.08); border-radius: 10px; }
       `}</style>
 
-      <div className="h-screen bg-[#0e0e0f] text-[var(--as-text)] flex flex-col overflow-hidden">
+      <div className="h-screen bg-[var(--as-surface-deep)] text-[var(--as-text)] flex flex-col overflow-hidden">
 
-        {/* ── Top Bar ── */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-white/5 bg-[#0e0e0f]/80 backdrop-blur-xl shrink-0 z-10">
+        {/* â”€â”€ Top Bar â”€â”€ */}
+        <div className="flex items-center justify-between px-5 py-3 border-b border-[rgb(var(--as-fg-rgb)/0.05)] bg-[var(--as-surface-deep)]/80 backdrop-blur-xl shrink-0 z-10">
           <button
             onClick={() => router.push("/lives")}
             className="flex items-center gap-2 text-[var(--as-text-muted)] hover:text-[var(--as-text)] transition-colors text-sm font-outfit font-semibold"
@@ -332,7 +332,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
           </button>
 
           <div className="flex-1 text-center hidden md:block">
-            <p className="font-syne font-bold text-[var(--as-text)] text-sm truncate px-4">{stream.title}</p>
+            <p className="font-display font-bold text-[var(--as-text)] text-sm truncate px-4">{stream.title}</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -342,7 +342,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
                 LIVE
               </div>
             ) : (
-              <div className="px-3 py-1 rounded-full bg-white/8 text-[var(--as-text-muted)] text-[11px] font-semibold">Ended</div>
+              <div className="px-3 py-1 rounded-full bg-[rgb(var(--as-fg-rgb)/0.08)] text-[var(--as-text-muted)] text-[11px] font-semibold">Ended</div>
             )}
             <div className="flex items-center gap-1.5 text-[var(--as-text-muted)] text-xs font-outfit">
               <Users className="w-3.5 h-3.5" />
@@ -359,18 +359,18 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
           </div>
         </div>
 
-        {/* ── Main Content ── */}
+        {/* â”€â”€ Main Content â”€â”€ */}
         <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
 
-          {/* ── Video Area ── */}
+          {/* â”€â”€ Video Area â”€â”€ */}
           <div className="flex-1 flex flex-col items-center justify-center p-4 md:p-6 gap-5 relative min-w-0 min-h-0">
 
             {/* Stream Title (mobile) */}
-            <p className="md:hidden text-sm font-semibold text-[#d0c6ab] font-outfit text-center">{stream.title}</p>
+            <p className="md:hidden text-sm font-semibold text-[var(--as-text-secondary)] font-outfit text-center">{stream.title}</p>
 
             {/* Video Frame */}
             <div
-              className="relative w-full rounded-2xl overflow-hidden border border-white/5 shadow-2xl shadow-black/60"
+              className="relative w-full rounded-2xl overflow-hidden border border-[rgb(var(--as-fg-rgb)/0.05)] shadow-2xl shadow-black/60"
               style={{ aspectRatio: '16/9', maxWidth: '760px' }}
             >
               {/* Cinematic gradient backdrop */}
@@ -378,9 +378,9 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
                 className="absolute inset-0"
                 style={{
                   background: `
-                    radial-gradient(ellipse at 20% 30%, rgba(255,215,0,0.07) 0%, transparent 55%),
+                    radial-gradient(ellipse at 20% 30%, rgba(112,93,0,0.07) 0%, transparent 55%),
                     radial-gradient(ellipse at 80% 70%, rgba(225,1,17,0.06) 0%, transparent 50%),
-                    linear-gradient(160deg, #1c1b1c 0%, #0e0e0f 40%, #131314 70%, #1a1800 100%)
+                    linear-gradient(160deg, var(--as-surface) 0%, var(--as-surface-deep) 40%, var(--as-bg) 70%, #705d00 100%)
                   `,
                 }}
               />
@@ -391,20 +391,20 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
                 style={{ opacity: videoActive ? 0 : 1, pointerEvents: videoActive ? 'none' : 'auto' }}
               >
                 <div
-                  className="w-20 h-20 rounded-2xl border-2 border-[#ffd700]/30 overflow-hidden flex items-center justify-center shadow-xl"
+                  className="w-20 h-20 rounded-2xl border-2 border-[var(--as-accent)]/30 overflow-hidden flex items-center justify-center shadow-xl"
                   style={{
                     background: stream.artist_avatar
                       ? undefined
-                      : 'linear-gradient(135deg, #ffd700 0%, #e9c400 50%, #1a1800 100%)',
+                      : 'linear-gradient(135deg, var(--as-accent) 0%, #e9c400 50%, #705d00 100%)',
                   }}
                 >
                   {stream.artist_avatar
                     ? <img src={stream.artist_avatar} alt={stream.artist_name} className="w-full h-full object-cover" />
-                    : <span className="font-syne font-extrabold text-2xl text-[#131314]">{initials}</span>
+                    : <span className="font-display font-extrabold text-2xl text-[var(--as-bg)]">{initials}</span>
                   }
                 </div>
                 <div className="text-center">
-                  <p className="font-syne font-bold text-lg text-[#fff6df]">{stream.artist_name}</p>
+                  <p className="font-display font-bold text-lg text-[var(--as-text)]">{stream.artist_name}</p>
                   {stream.is_live ? (
                     <div className="flex items-center justify-center gap-2 mt-2 text-[var(--as-text-muted)] text-xs font-outfit">
                       <Radio className="w-3.5 h-3.5 text-[#e10111]" style={{ animation: 'livePulse 1.5s infinite' }} />
@@ -454,7 +454,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
                 className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold font-outfit transition-all ${
                   liked
                     ? 'bg-[#e10111]/20 border border-[#e10111]/40 text-[#e10111]'
-                    : 'bg-white/5 border border-white/10 text-[var(--as-text-muted)] hover:text-[var(--as-text)] hover:border-white/20'
+                    : 'bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.1)] text-[var(--as-text-muted)] hover:text-[var(--as-text)] hover:border-[rgb(var(--as-fg-rgb)/0.2)]'
                 }`}
               >
                 <Heart className="w-4 h-4" fill={liked ? 'currentColor' : 'none'} />
@@ -468,7 +468,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
                     onClick={toggleMic}
                     className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold font-outfit transition-all border ${
                       micOn
-                        ? 'bg-white/5 border-white/10 text-[var(--as-text-muted)] hover:text-[var(--as-text)]'
+                        ? 'bg-[rgb(var(--as-fg-rgb)/0.05)] border-[rgb(var(--as-fg-rgb)/0.1)] text-[var(--as-text-muted)] hover:text-[var(--as-text)]'
                         : 'bg-[#e10111]/20 border-[#e10111]/40 text-[#e10111]'
                     }`}
                     title={micOn ? 'Mute mic' : 'Unmute mic'}
@@ -479,7 +479,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
                     onClick={toggleCam}
                     className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold font-outfit transition-all border ${
                       camOn
-                        ? 'bg-white/5 border-white/10 text-[var(--as-text-muted)] hover:text-[var(--as-text)]'
+                        ? 'bg-[rgb(var(--as-fg-rgb)/0.05)] border-[rgb(var(--as-fg-rgb)/0.1)] text-[var(--as-text-muted)] hover:text-[var(--as-text)]'
                         : 'bg-[#e10111]/20 border-[#e10111]/40 text-[#e10111]'
                     }`}
                     title={camOn ? 'Stop camera' : 'Start camera'}
@@ -491,16 +491,16 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
             </div>
           </div>
 
-          {/* ── Chat Sidebar ── */}
-          <div className="w-full md:w-80 shrink-0 h-[42vh] md:h-auto border-t md:border-t-0 md:border-l border-white/5 flex flex-col bg-[var(--as-bg)]">
+          {/* â”€â”€ Chat Sidebar â”€â”€ */}
+          <div className="w-full md:w-80 shrink-0 h-[42vh] md:h-auto border-t md:border-t-0 md:border-l border-[rgb(var(--as-fg-rgb)/0.05)] flex flex-col bg-[var(--as-bg)]">
 
             {/* Chat header */}
-            <div className="px-5 py-4 border-b border-white/5 flex items-center justify-between shrink-0">
+            <div className="px-5 py-4 border-b border-[rgb(var(--as-fg-rgb)/0.05)] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <MessageCircle className="w-4 h-4 text-[#ffd700]" />
+                <MessageCircle className="w-4 h-4 text-[var(--as-accent)]" />
                 <span className="text-sm font-semibold font-outfit text-[var(--as-text)]">Live Chat</span>
               </div>
-              <span className="text-[10px] font-outfit text-[var(--as-text-muted)] bg-white/5 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-outfit text-[var(--as-text-muted)] bg-[rgb(var(--as-fg-rgb)/0.05)] px-2 py-0.5 rounded-full">
                 {chatLog.length} messages
               </span>
             </div>
@@ -512,7 +512,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
             >
               {chatLog.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full gap-3 text-center">
-                  <div className="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-2xl bg-[rgb(var(--as-fg-rgb)/0.05)] flex items-center justify-center">
                     <MessageCircle className="w-5 h-5 text-[var(--as-text-muted)]/50" />
                   </div>
                   <p className="text-xs text-[var(--as-text-muted)] font-outfit">Be the first to say something!</p>
@@ -525,7 +525,7 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
                     <div key={msg.id} className={`chat-msg flex gap-2.5 ${isMe ? 'flex-row-reverse' : ''}`}>
                       {/* Avatar */}
                       <div
-                        className="w-7 h-7 rounded-xl flex items-center justify-center text-[10px] font-bold shrink-0 text-[#0e0e0f]"
+                        className="w-7 h-7 rounded-xl flex items-center justify-center text-[10px] font-bold shrink-0 text-[var(--as-surface-deep)]"
                         style={{ background: `linear-gradient(135deg, ${color}, ${color}aa)` }}
                       >
                         {msg.user.slice(0, 2).toUpperCase()}
@@ -541,8 +541,8 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
                         <div
                           className={`px-3 py-2 rounded-2xl text-xs font-outfit leading-relaxed break-words ${
                             isMe
-                              ? 'bg-[#ffd700]/15 border border-[#ffd700]/20 text-[#fff6df] rounded-tr-sm'
-                              : 'bg-white/5 border border-white/5 text-[#d0c6ab] rounded-tl-sm'
+                              ? 'bg-[var(--as-accent)]/15 border border-[var(--as-accent)]/20 text-[var(--as-text)] rounded-tr-sm'
+                              : 'bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.05)] text-[var(--as-text-secondary)] rounded-tl-sm'
                           }`}
                         >
                           {msg.text}
@@ -558,9 +558,9 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
             {/* Chat Input */}
             <form
               onSubmit={sendChat}
-              className="px-4 py-4 border-t border-white/5 flex gap-2 items-center shrink-0 bg-[#0e0e0f]"
+              className="px-4 py-4 border-t border-[rgb(var(--as-fg-rgb)/0.05)] flex gap-2 items-center shrink-0 bg-[var(--as-surface-deep)]"
             >
-              <div className="flex-1 flex items-center gap-2 bg-white/5 border border-white/8 rounded-2xl px-3 py-2 focus-within:border-[#ffd700]/30 focus-within:bg-white/8 transition-all">
+              <div className="flex-1 flex items-center gap-2 bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.08)] rounded-2xl px-3 py-2 focus-within:border-[var(--as-accent)]/30 focus-within:bg-[rgb(var(--as-fg-rgb)/0.08)] transition-all">
                 <input
                   ref={inputRef}
                   value={chatMsg}
@@ -576,8 +576,8 @@ export default function LiveWatchPage({ params }: { params: Promise<{ id: string
                 disabled={!chatMsg.trim() || sending || !stream.is_live}
                 className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all active:scale-90 ${
                   chatMsg.trim() && stream.is_live
-                    ? 'bg-[#ffd700] text-[#3a3000] hover:brightness-110 shadow-lg shadow-[#ffd700]/20'
-                    : 'bg-white/5 text-[var(--as-text-muted)] cursor-not-allowed'
+                    ? 'bg-[#ffd700] text-[#705e00] hover:brightness-95 shadow-lg shadow-[#ffd700]/20'
+                    : 'bg-[rgb(var(--as-fg-rgb)/0.05)] text-[var(--as-text-muted)] cursor-not-allowed'
                 }`}
               >
                 {sending

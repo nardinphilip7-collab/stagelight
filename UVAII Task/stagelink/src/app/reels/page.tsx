@@ -6,9 +6,9 @@ import { apiClient } from "@/lib/api";
 import { getUser } from "@/lib/auth";
 import Link from "next/link";
 import {
-  Heart, MessageCircle, Send, Bookmark, Share2,
-  Play, Volume2, VolumeX,
-  Music, CheckCircle2, Plus,
+  Heart, MessageCircle, Bookmark, Share2,
+  Play, Volume2, VolumeX, Home, Film, Radio, MessageSquare,
+  CheckCircle2, Star, MapPin, ChevronUp, ChevronDown,
 } from "lucide-react";
 import { CommentsPanel } from "@/components/artstage/reels/CommentsPanel";
 
@@ -44,35 +44,24 @@ interface Reel {
   music: string;
 }
 
-const DEMO_REELS: Reel[] = [
-  {
-    id: "1", talent_id: "t1", talent_name: "Emma Thompson", talent_avatar: "", talent_verified: true,
-    video_url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-    thumbnail_url: "", description: "Monologue from 'The Glass Menagerie' - Watch till the end for the emotional climax!",
-    likes: 1234, comments: 89, shares: 45, has_liked: false, created_at: new Date().toISOString(), music: "Original Sound - Emma Thompson",
-  },
-  {
-    id: "2", talent_id: "t2", talent_name: "Marcus Chen", talent_avatar: "", talent_verified: false,
-    video_url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFunflies.mp4",
-    thumbnail_url: "", description: "Dance choreography to 'Believer' - Contemporary fusion style",
-    likes: 892, comments: 45, shares: 23, has_liked: false, created_at: new Date().toISOString(), music: "Believer - Imagine Dragons",
-  },
-  {
-    id: "3", talent_id: "t3", talent_name: "Sofia Rodriguez", talent_avatar: "", talent_verified: true,
-    video_url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-    thumbnail_url: "", description: "Voice over reel - Commercial and character voices",
-    likes: 2456, comments: 123, shares: 67, has_liked: false, created_at: new Date().toISOString(), music: "Voice Demo Reel 2024",
-  },
-];
+const CATEGORIES = ["Actors", "Dancers", "Musicians", "Writers", "Directors"];
 
-const TRENDING_TAGS = ["#Monologue", "#SongCover", "#DanceReel", "#VoiceDemo", "#Showreel", "#Comedy", "#IndieFilm", "#StageLink"];
-
-const GLASS: React.CSSProperties = {
-  background: "rgba(22,22,24,0.7)",
-  backdropFilter: "blur(20px)",
-  WebkitBackdropFilter: "blur(20px)",
-  border: "1px solid rgba(153,144,119,0.2)",
-};
+const REEL_STYLES = (
+  <style dangerouslySetInnerHTML={{__html: `
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+    .reels-display { font-family: 'Syne', sans-serif; }
+    .reels-body { font-family: 'Hanken Grotesk', sans-serif; }
+    .reels-spotlight { position: relative; display: inline-block; }
+    .reels-spotlight::after {
+      content: ''; position: absolute; bottom: 6px; left: 0; width: 100%; height: 10px;
+      background-color: #ffd700; z-index: -1; opacity: 0.8;
+    }
+    .video-container { aspect-ratio: 9/16; box-shadow: 0px 24px 48px rgba(0,0,0,0.06); }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #edeeef; border-radius: 10px; }
+  `}} />
+);
 
 // Play a video only if it actually has a usable source; ignore the expected
 // AbortError / NotSupportedError (empty or unsupported src) so they don't spam the console.
@@ -92,20 +81,19 @@ export default function ReelsPage() {
   const [loading, setLoading] = useState(true);
 
   const [activeReelIndex, setActiveReelIndex] = useState(0);
-  const [isPlayingStates, setIsPlayingStates] = useState<{ [key: string]: boolean }>({});
+  const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [likedReels, setLikedReels] = useState<Set<string>>(new Set());
   const [savedReels, setSavedReels] = useState<Set<string>>(new Set());
   const [toast, setToast] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState("Actors");
 
-  const videoRefs = useRef<{ [key: string]: HTMLVideoElement | null }>({});
-  const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const lastTapRef = useRef<number>(0);
 
   const [fetchError, setFetchError] = useState(false);
-  const [feedType, setFeedType] = useState<"foryou" | "following">("foryou");
   const [showComments, setShowComments] = useState(false);
-  const [doubleTapLike, setDoubleTapLike] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [doubleTapLike, setDoubleTapLike] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (!getUser()) { router.replace("/login"); return; }
@@ -117,8 +105,7 @@ export default function ReelsPage() {
         ]);
         if (reelsRes.status === "fulfilled" && Array.isArray(reelsRes.value) && reelsRes.value.length > 0) {
           setReels(reelsRes.value);
-          const initialLiked = new Set(reelsRes.value.filter(r => r.has_liked).map(r => String(r.id)));
-          setLikedReels(initialLiked);
+          setLikedReels(new Set(reelsRes.value.filter(r => r.has_liked).map(r => String(r.id))));
         } else if (reelsRes.status === "rejected") {
           setFetchError(true);
         }
@@ -134,61 +121,37 @@ export default function ReelsPage() {
     };
     fetchData();
 
-    // Poll for updates every 5 seconds
+    // Poll for like/comment counts every 1 second
     const interval = setInterval(async () => {
       try {
         const reelsRes = await apiClient.get<Reel[]>("/reels/");
         if (Array.isArray(reelsRes)) {
-          setReels(prevReels => prevReels.map(r => {
+          setReels(prev => prev.map(r => {
             const updated = reelsRes.find(ur => ur.id === r.id);
             return updated ? { ...r, likes: updated.likes, comments: updated.comments } : r;
           }));
         }
       } catch { /* ignore */ }
-    }, 5000);
+    }, 1000);
 
     return () => clearInterval(interval);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Autoplay the active reel whenever it changes
   useEffect(() => {
-    const observerOptions = { root: containerRef.current, rootMargin: "0px", threshold: 0.7 };
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        const reelId = entry.target.getAttribute("data-reel-id");
-        const index = Number(entry.target.getAttribute("data-index"));
-        if (!reelId) return;
-        if (entry.isIntersecting) {
-          setActiveReelIndex(index);
-          const video = videoRefs.current[reelId];
-          if (video) {
-            safePlay(video);
-            setIsPlayingStates(prev => ({ ...prev, [reelId]: true }));
-          }
-        } else {
-          const video = videoRefs.current[reelId];
-          if (video) {
-            video.pause();
-            setIsPlayingStates(prev => ({ ...prev, [reelId]: false }));
-          }
-        }
-      });
-    };
-    const observer = new IntersectionObserver(handleIntersection, observerOptions);
-    document.querySelectorAll(".reel-container").forEach(el => observer.observe(el));
-    return () => observer.disconnect();
-  }, [reels]);
+    const v = videoRef.current;
+    if (v) { safePlay(v); setIsPlaying(true); }
+  }, [activeReelIndex, reels]);
 
-  const togglePlayPause = (reelId: string) => {
-    const video = videoRefs.current[reelId];
-    if (!video) return;
-    if (isPlayingStates[reelId]) {
-      video.pause();
-      setIsPlayingStates(prev => ({ ...prev, [reelId]: false }));
-    } else {
-      safePlay(video);
-      setIsPlayingStates(prev => ({ ...prev, [reelId]: true }));
-    }
+  const goPrev = () => setActiveReelIndex(i => Math.max(0, i - 1));
+  const goNext = () => setActiveReelIndex(i => Math.min(reels.length - 1, i + 1));
+
+  const togglePlayPause = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (isPlaying) { v.pause(); setIsPlaying(false); }
+    else { safePlay(v); setIsPlaying(true); }
   };
 
   const handleLike = async (reelId: string) => {
@@ -197,10 +160,10 @@ export default function ReelsPage() {
       const newSet = new Set(prev);
       if (newSet.has(reelId)) {
         newSet.delete(reelId);
-        setReels(prevReels => prevReels.map(r => r.id === reelId ? { ...r, likes: Math.max(0, r.likes - 1), has_liked: false } : r));
+        setReels(prev2 => prev2.map(r => r.id === reelId ? { ...r, likes: Math.max(0, r.likes - 1), has_liked: false } : r));
       } else {
         newSet.add(reelId);
-        setReels(prevReels => prevReels.map(r => r.id === reelId ? { ...r, likes: r.likes + 1, has_liked: true } : r));
+        setReels(prev2 => prev2.map(r => r.id === reelId ? { ...r, likes: r.likes + 1, has_liked: true } : r));
       }
       return newSet;
     });
@@ -226,11 +189,8 @@ export default function ReelsPage() {
     e.stopPropagation();
     try {
       const url = `${window.location.origin}/reels?id=${reelId}`;
-      if (navigator.share) {
-        await navigator.share({ title: "StageLink Reel", url });
-      } else {
-        await navigator.clipboard.writeText(url);
-      }
+      if (navigator.share) await navigator.share({ title: "StageLink Reel", url });
+      else await navigator.clipboard.writeText(url);
       setToast("Shared successfully!");
       setTimeout(() => setToast(null), 2000);
     } catch { /* share cancelled */ }
@@ -245,96 +205,112 @@ export default function ReelsPage() {
 
   if (loading) {
     return (
-      <div className="artstage flex items-center justify-center h-[calc(100vh-56px)] bg-[var(--as-bg)]">
-        <div className="text-center">
-          <div className="w-12 h-12 rounded-xl bg-[#ffd700] mx-auto mb-4 animate-pulse" />
-          <p className="text-[var(--as-text-muted)] font-medium">Loading Reels...</p>
+      <>
+        {REEL_STYLES}
+        <div className="reels-body flex items-center justify-center min-h-[calc(100vh-56px)] bg-[#f8f9fa]">
+          <div className="text-center">
+            <div className="w-12 h-12 rounded-xl bg-[#ffd700] mx-auto mb-4 animate-pulse" />
+            <p className="text-[#5f5e5e] font-medium">Loading Reels...</p>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
   if (fetchError || reels.length === 0) {
     return (
-      <div className="artstage flex items-center justify-center h-[calc(100vh-56px)]" style={{ background: "var(--as-bg)" }}>
-        <div className="text-center px-8 max-w-sm">
-          <div className="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center"
-            style={{ background: "rgba(255,215,0,0.08)", border: "1px solid rgba(255,215,0,0.15)" }}>
-            <Play className="w-8 h-8" style={{ color: "var(--as-text-muted)", opacity: 0.4 }} />
+      <>
+        {REEL_STYLES}
+        <div className="reels-body flex items-center justify-center min-h-[calc(100vh-56px)] bg-[#f8f9fa]">
+          <div className="text-center px-8 max-w-sm">
+            <div className="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-[#ffd700]/10 border border-[#ffd700]/30">
+              <Play className="w-8 h-8 text-[#705d00]" />
+            </div>
+            <h3 className="reels-display font-bold text-lg mb-2 text-[#191c1d]">
+              {fetchError ? "Could not load reels" : "No reels yet"}
+            </h3>
+            <p className="text-sm mb-5 text-[#5f5e5e]">
+              {fetchError ? "Check your connection and try again." : "Be the first to share a reel with the community."}
+            </p>
+            {fetchError ? (
+              <button onClick={() => { setFetchError(false); setLoading(true); router.refresh(); }}
+                className="px-5 py-2 rounded text-sm font-semibold text-[#705e00] bg-[#ffd700]">Retry</button>
+            ) : (
+              <Link href="/reels/upload" className="px-5 py-2 rounded text-sm font-semibold text-[#705e00] bg-[#ffd700] inline-block">Upload Reel</Link>
+            )}
           </div>
-          <h3 className="font-semibold text-lg mb-2" style={{ color: "var(--as-text)" }}>
-            {fetchError ? "Could not load reels" : "No reels yet"}
-          </h3>
-          <p className="text-sm mb-5" style={{ color: "var(--as-text-muted)" }}>
-            {fetchError ? "Check your connection and try again." : "Be the first to share a reel with the community."}
-          </p>
-          {fetchError ? (
-            <button onClick={() => { setFetchError(false); setLoading(true); router.refresh(); }}
-              className="px-5 py-2 rounded-full text-sm font-semibold text-[#221b00] bg-[#ffd700]">
-              Retry
-            </button>
-          ) : (
-            <Link href="/reels/upload" className="px-5 py-2 rounded-full text-sm font-semibold text-[#221b00] bg-[#ffd700] inline-block">
-              Upload Reel
-            </Link>
-          )}
         </div>
-      </div>
+      </>
     );
   }
 
+  const reel = reels[activeReelIndex];
+  const sidebarLinks = [
+    { name: "Home", href: "/explore", icon: Home, active: false },
+    { name: "Reels", href: "/reels", icon: Film, active: true },
+    { name: "Lives", href: "/lives", icon: Radio, active: false },
+    { name: "Messages", href: "/messages", icon: MessageSquare, active: false },
+  ];
+
   return (
-    <div className="artstage bg-[var(--as-bg)] h-[calc(100vh-56px)] overflow-hidden flex">
+    <>
+      {REEL_STYLES}
+      <div className="reels-body bg-[#f8f9fa] text-[#191c1d] min-h-[calc(100vh-56px)]">
+        <main className="max-w-[1440px] mx-auto px-5 md:px-16 py-8 flex flex-col lg:flex-row gap-6">
 
-      {/* ── Main feed section ── */}
-      <section className="relative flex-1 flex items-center justify-center overflow-hidden">
+          {/* ── Left sidebar ── */}
+          <aside className="hidden lg:flex flex-col gap-2 p-6 border-r border-[#edeeef] w-64 shrink-0 bg-white h-fit sticky top-24 rounded-xl shadow-[0px_2px_4px_rgba(0,0,0,0.02),0px_1px_2px_rgba(0,0,0,0.03)]">
+            <div className="flex flex-col gap-2 mb-8">
+              <div className="w-12 h-12 bg-[#ffd700] rounded-lg flex items-center justify-center mb-2 shadow-sm">
+                <Film className="w-6 h-6 text-[#705e00]" />
+              </div>
+              <h2 className="reels-display text-[24px] leading-[32px] font-bold text-[#705d00]">Studio Workspace</h2>
+              <p className="text-[12px] text-[#5f5e5e]">Production Mode</p>
+            </div>
+            <nav className="flex flex-col gap-2">
+              {sidebarLinks.map(l => (
+                <Link key={l.name} href={l.href}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                    l.active ? "text-[#705d00] font-bold bg-[#e2dfde]" : "text-[#5f5e5e] hover:bg-[#f3f4f5]"
+                  }`}>
+                  <l.icon className="w-5 h-5" />
+                  <span className="text-[14px] font-semibold">{l.name}</span>
+                </Link>
+              ))}
+            </nav>
+            <Link href="/reels/upload"
+              className="mt-8 bg-[#ffd700] text-[#705e00] py-3 px-6 rounded text-[14px] font-bold uppercase tracking-wider text-center hover:brightness-95 transition-all active:scale-95">
+              New Project
+            </Link>
+          </aside>
 
-        {/* Upload button — bottom-center on mobile, top-right on desktop */}
-        <Link href="/reels/upload"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 md:absolute md:bottom-auto md:top-5 md:left-auto md:right-4 md:translate-x-0 z-30 flex items-center gap-1.5 px-4 py-2.5 md:px-3 md:py-2 rounded-full text-sm md:text-xs font-bold shadow-lg transition-all hover:shadow-[0_0_15px_rgba(255,215,0,0.4)]"
-          style={{ background: "#ffd700", color: "#221b00" }}>
-          <Plus className="w-4 h-4 md:w-3.5 md:h-3.5" /> Create
-        </Link>
+          {/* ── Center video feed ── */}
+          <section className="flex-grow flex flex-col items-center min-w-0">
+            <div className="w-full mb-8 text-center md:text-left">
+              <h1 className="reels-display text-[32px] leading-[40px] md:text-[64px] md:leading-[72px] font-extrabold text-[#191c1d] mb-2">
+                <span className="reels-spotlight">Trending</span> Talent
+              </h1>
+              <p className="text-[#5f5e5e] text-[18px] leading-[28px]">Discover the next breakout performance from our global stage.</p>
+            </div>
 
-        {/* Feed type tabs */}
-        <div className="absolute top-6 left-1/2 -translate-x-1/2 z-20 flex gap-4 text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] font-bold text-[17px]">
-          <button onClick={() => setFeedType("following")}
-            className={`transition-all ${feedType === "following" ? "text-white" : "opacity-60 hover:opacity-100"}`}>
-            Following
-          </button>
-          <span className="opacity-40">|</span>
-          <button onClick={() => setFeedType("foryou")}
-            className={`transition-all ${feedType === "foryou" ? "text-white" : "opacity-60 hover:opacity-100"}`}>
-            For You
-          </button>
-        </div>
-
-        {/* Scrollable snap container */}
-        <div ref={containerRef}
-          className="h-full w-full overflow-y-scroll snap-y snap-mandatory scrollbar-hide"
-          style={{ scrollBehavior: "smooth", msOverflowStyle: "none", scrollbarWidth: "none" }}>
-          {reels.map((reel, idx) => (
-            <div key={reel.id} data-reel-id={reel.id} data-index={idx}
-              className="reel-container h-full w-full snap-start snap-always flex items-center justify-center relative bg-[var(--as-bg)] py-6 px-4">
-
-              {/* Phone-style video wrapper */}
+            <div className="relative w-full max-w-[450px] group">
               <div
-                className="relative h-full w-full max-w-[420px] bg-black mx-auto rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(255,215,0,0.05)] border border-[#ffd700]/10"
+                className="video-container relative rounded-xl overflow-hidden bg-[#e1e3e4]"
                 onClick={(e) => {
                   const now = Date.now();
                   if (now - lastTapRef.current < 300) {
                     handleLike(reel.id);
                     const rect = e.currentTarget.getBoundingClientRect();
-                    setDoubleTapLike({ id: reel.id, x: e.clientX - rect.left, y: e.clientY - rect.top });
+                    setDoubleTapLike({ x: e.clientX - rect.left, y: e.clientY - rect.top });
                     setTimeout(() => setDoubleTapLike(null), 1000);
                   } else {
-                    togglePlayPause(reel.id);
+                    togglePlayPause();
                   }
                   lastTapRef.current = now;
                 }}
               >
                 {/* Double-tap heart */}
-                {doubleTapLike?.id === reel.id && (
+                {doubleTapLike && (
                   <div className="absolute pointer-events-none z-50 flex items-center justify-center animate-[ping_1s_ease-out_forwards]"
                     style={{ left: doubleTapLike.x - 40, top: doubleTapLike.y - 40 }}>
                     <Heart className="w-20 h-20 fill-[#ffd700] text-[#ffd700]" />
@@ -343,12 +319,8 @@ export default function ReelsPage() {
 
                 {/* Video */}
                 <video
-                  ref={el => { videoRefs.current[reel.id] = el; }}
-                  src={
-                    Math.abs(idx - activeReelIndex) <= 1 && reel.video_url
-                      ? reel.video_url
-                      : undefined
-                  }
+                  ref={videoRef}
+                  src={reel.video_url || undefined}
                   poster={reel.thumbnail_url || undefined}
                   loop muted={isMuted} playsInline
                   className="w-full h-full object-cover cursor-pointer"
@@ -356,7 +328,7 @@ export default function ReelsPage() {
                 />
 
                 {/* Play overlay */}
-                {!isPlayingStates[reel.id] && (
+                {!isPlaying && (
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="w-20 h-20 bg-black/40 rounded-full flex items-center justify-center backdrop-blur-sm">
                       <Play className="w-10 h-10 text-white fill-white ml-2" />
@@ -365,179 +337,158 @@ export default function ReelsPage() {
                 )}
 
                 {/* Sound toggle */}
-                <div className="absolute top-6 right-6 z-10">
+                <div className="absolute top-4 right-4 z-10">
                   <button onClick={(e) => { e.stopPropagation(); setIsMuted(!isMuted); }}
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-white transition-colors"
-                    style={{ background: "rgba(22,22,24,0.7)", backdropFilter: "blur(20px)", border: "1px solid rgba(153,144,119,0.2)" }}>
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-white bg-white/10 backdrop-blur-md border border-white/20">
                     {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
                   </button>
                 </div>
 
-                {/* Right-side actions */}
-                <div className="absolute bottom-24 right-4 z-10 flex flex-col items-center gap-6">
-
-                  {/* Profile avatar */}
-                  <div className="relative group cursor-pointer mb-2"
-                    onClick={(e) => { e.stopPropagation(); router.push(`/profile/${reel.talent_id}`); }}>
-                    <div className="w-12 h-12 rounded-full border-2 border-[#ffd700] overflow-hidden bg-gradient-to-br from-[#ffd700] to-[#e9c400] flex items-center justify-center">
-                      {reel.talent_avatar
-                        ? <img src={reel.talent_avatar} alt="" className="w-full h-full object-cover" />
-                        : <span className="text-[#221b00] font-bold text-lg">{(reel.talent_name ?? "?").charAt(0)}</span>}
+                {/* Engagement floating bar */}
+                <div className="absolute right-4 bottom-32 z-10 flex flex-col gap-6 items-center">
+                  <button onClick={(e) => { e.stopPropagation(); handleLike(reel.id); }} className="flex flex-col items-center gap-1 group/action">
+                    <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-lg flex items-center justify-center border border-white/20 group-hover/action:scale-110 transition-transform">
+                      <Heart className={`w-6 h-6 ${likedReels.has(reel.id) ? "fill-[#ffd700] text-[#ffd700]" : "text-white"}`} />
                     </div>
-                  </div>
-
-                  {/* Like */}
-                  <button onClick={(e) => { e.stopPropagation(); handleLike(reel.id); }} className="flex flex-col items-center gap-1 group">
-                    <div className="w-12 h-12 rounded-full flex items-center justify-center transition-all"
-                      style={GLASS}
-                      onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 15px rgba(255,246,223,0.3)")}
-                      onMouseLeave={e => (e.currentTarget.style.boxShadow = "none")}>
-                      <Heart className={`w-6 h-6 transition-transform group-hover:scale-110 ${likedReels.has(reel.id) ? "fill-[#ffd700] text-[#ffd700]" : "text-white"}`} />
-                    </div>
-                    <span className="text-white text-xs font-semibold drop-shadow-md">{formatNumber(reel.likes)}</span>
+                    <span className="text-white text-xs font-medium drop-shadow-md">{formatNumber(reel.likes)}</span>
                   </button>
-
-                  {/* Comment */}
-                  <button onClick={(e) => { e.stopPropagation(); setShowComments(true); }} className="flex flex-col items-center gap-1 group">
-                    <div className="w-12 h-12 rounded-full flex items-center justify-center transition-all"
-                      style={GLASS}
-                      onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 15px rgba(255,246,223,0.3)")}
-                      onMouseLeave={e => (e.currentTarget.style.boxShadow = "none")}>
-                      <MessageCircle className="w-6 h-6 text-white transition-transform group-hover:scale-110" />
+                  <button onClick={(e) => { e.stopPropagation(); setShowComments(true); }} className="flex flex-col items-center gap-1 group/action">
+                    <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-lg flex items-center justify-center border border-white/20 group-hover/action:scale-110 transition-transform">
+                      <MessageCircle className="w-6 h-6 text-white" />
                     </div>
-                    <span className="text-white text-xs font-semibold drop-shadow-md">{formatNumber(reel.comments)}</span>
+                    <span className="text-white text-xs font-medium drop-shadow-md">{formatNumber(reel.comments)}</span>
                   </button>
-
-                  {/* Save */}
-                  <button onClick={(e) => { e.stopPropagation(); handleSave(reel.id); }} className="flex flex-col items-center gap-1 group">
-                    <div className="w-12 h-12 rounded-full flex items-center justify-center transition-all"
-                      style={GLASS}
-                      onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 15px rgba(255,246,223,0.3)")}
-                      onMouseLeave={e => (e.currentTarget.style.boxShadow = "none")}>
-                      <Bookmark className={`w-6 h-6 transition-transform group-hover:scale-110 ${savedReels.has(reel.id) ? "fill-[var(--as-accent)] text-[var(--as-accent)]" : "text-white"}`} />
+                  <button onClick={(e) => { e.stopPropagation(); handleSave(reel.id); }} className="flex flex-col items-center gap-1 group/action">
+                    <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-lg flex items-center justify-center border border-white/20 group-hover/action:scale-110 transition-transform">
+                      <Bookmark className={`w-6 h-6 ${savedReels.has(reel.id) ? "fill-[#ffd700] text-[#ffd700]" : "text-white"}`} />
                     </div>
-                    <span className="text-white text-xs font-semibold drop-shadow-md">Save</span>
+                    <span className="text-white text-xs font-medium drop-shadow-md">{formatNumber(reel.shares)}</span>
                   </button>
-
-                  {/* Share */}
-                  <button onClick={(e) => handleShare(reel.id, e)} className="flex flex-col items-center gap-1 group">
-                    <div className="w-12 h-12 rounded-full flex items-center justify-center transition-all"
-                      style={GLASS}
-                      onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 15px rgba(255,246,223,0.3)")}
-                      onMouseLeave={e => (e.currentTarget.style.boxShadow = "none")}>
-                      <Share2 className="w-6 h-6 text-white transition-transform group-hover:scale-110" />
-                    </div>
-                    <span className="text-white text-xs font-semibold drop-shadow-md">{formatNumber(reel.shares)}</span>
-                  </button>
-
-                  {/* Spinning music disc */}
-                  <div className={`mt-4 w-12 h-12 rounded-full flex items-center justify-center border-[8px] shadow-lg ${isPlayingStates[reel.id] ? "animate-[spin_4s_linear_infinite]" : ""}`}
-                    style={{ background: "#0e0e0f", borderColor: "rgba(255,215,0,0.15)" }}>
-                    <Music className="w-3 h-3 text-white" />
-                  </div>
                 </div>
 
                 {/* Bottom info overlay */}
-                <div className="absolute bottom-0 left-0 right-16 p-6 pt-16 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none">
-                  <div className="pointer-events-auto">
-                    <Link href={`/profile/${reel.talent_id}`} onClick={(e) => e.stopPropagation()}
-                      className="flex items-center gap-2 mb-2 group w-fit">
-                      <span className="text-white font-bold text-lg drop-shadow-lg group-hover:underline">
-                        @{reel.talent_name.replace(/\s+/g, "").toLowerCase()}
-                      </span>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white pointer-events-none">
+                  <div className="mb-4 pointer-events-auto">
+                    <Link href={`/profile/${reel.talent_id}`} onClick={(e) => e.stopPropagation()} className="flex items-center gap-2 mb-1 w-fit group/name">
+                      <h3 className="reels-display text-[24px] leading-[32px] font-bold group-hover/name:underline text-white">{reel.talent_name}</h3>
                       {reel.talent_verified && <CheckCircle2 className="w-4 h-4 text-[#ffd700]" />}
                     </Link>
-
-                    <p className="text-white/90 text-sm mb-4 line-clamp-3 drop-shadow-md">{reel.description}</p>
-
-                    <div className="flex items-center gap-4">
-                      <div className="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 max-w-[200px]">
-                        <Music className="w-4 h-4 text-white shrink-0" />
-                        <div className="overflow-hidden">
-                          <span className="text-white text-xs whitespace-nowrap animate-[marquee_5s_linear_infinite] inline-block">
-                            {reel.music} • {reel.music}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
+                    <p className="text-white/80 text-sm flex items-center gap-1.5">
+                      <MapPin className="w-4 h-4" /> @{reel.talent_name.replace(/\s+/g, "").toLowerCase()}
+                    </p>
+                  </div>
+                  <p className="text-white/90 text-sm mb-6 line-clamp-2">{reel.description}</p>
+                  <div className="flex items-center gap-4 pointer-events-auto">
+                    <Link href={`/profile/${reel.talent_id}`} onClick={(e) => e.stopPropagation()}
+                      className="flex-grow bg-[#ffd700] text-[#705e00] py-4 rounded font-bold text-sm uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all shadow-lg flex items-center justify-center gap-2">
+                      <Star className="w-5 h-5" /> Cast Me
+                    </Link>
+                    <button onClick={(e) => handleShare(reel.id, e)}
+                      className="w-14 h-14 rounded bg-white/20 backdrop-blur-md flex items-center justify-center hover:bg-white/30 transition-all active:scale-90">
+                      <Share2 className="w-5 h-5" />
+                    </button>
                   </div>
                 </div>
               </div>
+
+              {/* Navigation arrows */}
+              <button onClick={goPrev} disabled={activeReelIndex === 0}
+                className="absolute -left-20 top-1/2 -translate-y-1/2 hidden xl:flex w-12 h-12 items-center justify-center rounded-full bg-white shadow-xl text-[#705d00] hover:bg-[#edeeef] transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                <ChevronUp className="w-6 h-6" />
+              </button>
+              <button onClick={goNext} disabled={activeReelIndex === reels.length - 1}
+                className="absolute -right-20 top-1/2 -translate-y-1/2 hidden xl:flex w-12 h-12 items-center justify-center rounded-full bg-white shadow-xl text-[#705d00] hover:bg-[#edeeef] transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                <ChevronDown className="w-6 h-6" />
+              </button>
             </div>
-          ))}
-        </div>
 
-        <CommentsPanel
-          isOpen={showComments}
-          onClose={() => setShowComments(false)}
-          commentCount={reels[activeReelIndex]?.comments || 0}
-          reelId={String(reels[activeReelIndex]?.id || "")}
-        />
-      </section>
+            {/* Mobile prev/next (arrows are desktop-only) */}
+            <div className="flex xl:hidden items-center gap-4 mt-6">
+              <button onClick={goPrev} disabled={activeReelIndex === 0}
+                className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow-md text-[#705d00] disabled:opacity-30">
+                <ChevronUp className="w-6 h-6" />
+              </button>
+              <span className="text-sm text-[#5f5e5e]">{activeReelIndex + 1} / {reels.length}</span>
+              <button onClick={goNext} disabled={activeReelIndex === reels.length - 1}
+                className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow-md text-[#705d00] disabled:opacity-30">
+                <ChevronDown className="w-6 h-6" />
+              </button>
+            </div>
 
-      {/* ── Discover panel ── */}
-      <aside className="hidden lg:flex w-96 flex-col p-8 overflow-y-auto border-l border-white/5 bg-[var(--as-bg)]">
+            <CommentsPanel
+              isOpen={showComments}
+              onClose={() => setShowComments(false)}
+              commentCount={reel.comments || 0}
+              reelId={String(reel.id || "")}
+              onCommentAdded={() => {
+                setReels(prev => prev.map(r => r.id === reel.id ? { ...r, comments: (r.comments || 0) + 1 } : r));
+              }}
+            />
+          </section>
 
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl font-bold font-[var(--font-syne)] text-[var(--as-text)]">Discover</h2>
-        </div>
+          {/* ── Right discover panel ── */}
+          <aside className="w-full lg:w-80 flex flex-col gap-6 shrink-0">
+            <div className="bg-white p-8 rounded-xl shadow-[0px_2px_4px_rgba(0,0,0,0.02),0px_1px_2px_rgba(0,0,0,0.03)] h-fit">
+              <h3 className="reels-display text-[24px] leading-[32px] font-bold text-[#191c1d] mb-6 border-b border-[#edeeef] pb-4">Discover Talent</h3>
+              <div className="flex flex-col gap-6">
 
-        {/* Rising Talent */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <p className="text-[11px] font-semibold text-[var(--as-text)] uppercase tracking-widest">Rising Talent</p>
-            <Link href="/search?tab=artists" className="text-xs text-[#ffd700] hover:underline">See All</Link>
-          </div>
-          <div className="space-y-2">
-            {trendingTalents.slice(0, 5).map(talent => (
-              <Link key={talent.id} href={`/profile/${talent.id}`}
-                className="flex gap-4 items-center p-3 rounded-xl transition-all cursor-pointer group hover:bg-[rgba(255,255,255,0.06)]">
-                <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 flex items-center justify-center"
-                  style={{ background: "rgba(255,215,0,0.1)", border: "1px solid rgba(255,215,0,0.15)" }}>
-                  {talent.avatar
-                    ? <img src={talent.avatar} className="w-full h-full object-cover" alt={talent.name} />
-                    : <span className="text-lg font-bold text-[#ffd700]">{talent.name[0]}</span>}
+                {/* Categories */}
+                <div className="space-y-3">
+                  <p className="text-[12px] font-medium text-[#5f5e5e] uppercase tracking-widest">Categories</p>
+                  <div className="flex flex-wrap gap-2">
+                    {CATEGORIES.map(cat => (
+                      <button key={cat} onClick={() => setActiveCategory(cat)}
+                        className={`px-4 py-2 rounded text-[14px] font-semibold transition-all ${
+                          activeCategory === cat ? "bg-[#ffd700] text-[#705e00]" : "bg-[#edeeef] text-[#5f5e5e] hover:bg-[#e2dfde]"
+                        }`}>
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-white group-hover:text-[#ffd700] transition-colors truncate">{talent.name}</p>
-                  <p className="text-xs text-[var(--as-text-muted)] truncate">{talent.category}</p>
+
+                {/* Rising Stars */}
+                <div className="space-y-4">
+                  <p className="text-[12px] font-medium text-[#5f5e5e] uppercase tracking-widest">Rising Stars</p>
+                  <div className="space-y-4 custom-scrollbar max-h-64 overflow-y-auto pr-2">
+                    {trendingTalents.slice(0, 8).map(talent => (
+                      <Link key={talent.id} href={`/profile/${talent.id}`} className="flex items-center gap-4 group">
+                        <div className="w-12 h-12 rounded bg-[#e1e3e4] overflow-hidden shrink-0 flex items-center justify-center">
+                          {talent.avatar
+                            ? <img src={talent.avatar} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt={talent.name} />
+                            : <span className="text-lg font-bold text-[#705d00]">{talent.name[0]}</span>}
+                        </div>
+                        <div className="min-w-0">
+                          <h4 className="text-[14px] font-semibold text-[#191c1d] group-hover:text-[#705d00] transition-colors truncate">{talent.name}</h4>
+                          <p className="text-[12px] text-[#5f5e5e] truncate">{talent.category}{talent.location ? ` • ${talent.location}` : ""}</p>
+                        </div>
+                      </Link>
+                    ))}
+                    {trendingTalents.length === 0 && (
+                      <p className="text-xs text-[#5f5e5e] text-center py-6">No talent data available</p>
+                    )}
+                  </div>
                 </div>
-                <Play className="w-4 h-4 text-[#ffd700] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-              </Link>
-            ))}
-            {trendingTalents.length === 0 && (
-              <p className="text-xs text-[var(--as-text-muted)] text-center py-6">No talent data available</p>
-            )}
+
+                {/* Pro Scout card */}
+                <div className="bg-[#705d00] p-6 rounded relative overflow-hidden group">
+                  <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+                  <h4 className="reels-display text-[24px] leading-[32px] font-bold text-white mb-2 relative z-10">Pro Scout?</h4>
+                  <p className="text-white/80 text-[12px] mb-4 relative z-10">Get access to raw footage and contact details.</p>
+                  <Link href="/settings" className="block w-full text-center bg-white text-[#705d00] py-2 rounded font-bold text-[14px] hover:bg-[#f8f9fa] transition-colors relative z-10">Upgrade to Pro</Link>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </main>
+
+        {/* Toast */}
+        {toast && (
+          <div className="fixed bottom-20 left-1/2 -translate-x-1/2 bg-[#191c1d] text-white px-6 py-3 rounded-full shadow-2xl z-[2000] font-medium text-sm">
+            {toast}
           </div>
-        </div>
-
-        {/* Trending Tags */}
-        <div className="mt-auto pt-6 border-t border-[rgba(153,144,119,0.15)]">
-          <p className="text-[11px] font-semibold text-[var(--as-text)] uppercase tracking-widest mb-4">Trending Tags</p>
-          <div className="flex flex-wrap gap-2">
-            {TRENDING_TAGS.map(tag => (
-              <span key={tag}
-                className="px-3 py-1 rounded-full text-xs text-[#d0c6ab] border border-transparent hover:border-[rgba(255,215,0,0.4)] transition-all cursor-pointer"
-                style={{ background: "rgba(42,42,43,0.8)" }}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      </aside>
-
-      {/* Toast */}
-      {toast && (
-        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 bg-[var(--as-text)] text-[var(--as-surface)] px-6 py-3 rounded-full shadow-2xl z-[2000] font-medium text-sm animate-in slide-in-from-bottom-4 fade-in duration-300">
-          {toast}
-        </div>
-      )}
-
-      <style>{`
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-      `}</style>
-    </div>
+        )}
+      </div>
+    </>
   );
 }

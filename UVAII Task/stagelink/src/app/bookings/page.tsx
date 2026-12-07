@@ -29,10 +29,10 @@ interface BookingOffer {
 }
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
-  PENDING: { label: "Pending", color: "text-[var(--as-accent)]", bg: "bg-[rgba(255,215,0,0.12)]", icon: Clock },
+  PENDING: { label: "Pending", color: "text-[var(--as-accent)]", bg: "bg-[rgba(112,93,0,0.12)]", icon: Clock },
   ACCEPTED: { label: "Accepted", color: "text-[#4ade80]", bg: "bg-[rgba(74,222,128,0.08)]", icon: Check },
   DECLINED: { label: "Declined", color: "text-red-700", bg: "bg-[rgba(225,1,17,0.12)]", icon: X },
-  WITHDRAWN: { label: "Withdrawn", color: "text-gray-500", bg: "bg-[rgba(255,255,255,0.04)]", icon: X },
+  WITHDRAWN: { label: "Withdrawn", color: "text-gray-500", bg: "bg-[rgb(var(--as-fg-rgb)/0.04)]", icon: X },
 };
 
 export default function BookingsPage() {
@@ -96,18 +96,18 @@ export default function BookingsPage() {
   const sentOffers = filteredOffers.filter(o => isHirerOrAgency || !o.talent_name);
 
   const EmptyState = ({ type }: { type: "received" | "sent" }) => (
-    <div className="relative overflow-hidden text-center py-20 px-6 rounded-3xl border border-white/5 bg-gradient-to-b from-white/[0.02] to-transparent shadow-2xl backdrop-blur-xl group">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,215,0,0.05),transparent_50%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-      <div className="relative w-16 h-16 mx-auto mb-6 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center shadow-[0_0_30px_rgba(255,215,0,0.05)] group-hover:scale-110 group-hover:border-[#ffd700]/30 transition-all duration-500">
-        <Briefcase className="w-8 h-8 text-white/40 group-hover:text-[#ffd700] transition-colors duration-500" />
+    <div className="relative overflow-hidden text-center py-20 px-6 rounded-3xl border border-[rgb(var(--as-fg-rgb)/0.15)] bg-white dark:bg-[var(--as-surface)] shadow-md group">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(112,93,0,0.05),transparent_50%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      <div className="relative w-16 h-16 mx-auto mb-6 rounded-2xl bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.18)] flex items-center justify-center shadow-md group-hover:scale-110 group-hover:border-[var(--as-accent)]/30 transition-all duration-500">
+        <Briefcase className="w-8 h-8 text-[var(--as-text-muted)] group-hover:text-[var(--as-accent)] transition-colors duration-500" />
       </div>
-      <p className="text-white/60 text-sm font-medium max-w-sm mx-auto">
+      <p className="text-[var(--as-text-secondary)] text-sm font-medium max-w-sm mx-auto">
         {type === "received"
           ? "No booking offers yet. When hirers send you offers, they'll appear here."
           : "No booking offers sent yet. Go to opportunities to make an offer."}
       </p>
       {type === "sent" && (
-        <Link href="/opportunities" className="mt-8 inline-flex items-center justify-center h-10 px-6 rounded-full bg-[#ffd700] hover:bg-[#e9c400] text-[#131314] font-bold text-sm transition-all hover:scale-105 shadow-[0_0_20px_rgba(255,215,0,0.3)]">
+        <Link href="/opportunities" className="mt-8 inline-flex items-center justify-center h-10 px-6 rounded-full bg-[var(--as-accent)] hover:bg-[#e9c400] text-[var(--as-bg)] font-bold text-sm transition-all hover:scale-105 shadow-[0_0_20px_rgba(112,93,0,0.3)]">
           Browse Opportunities
         </Link>
       )}
@@ -130,14 +130,14 @@ export default function BookingsPage() {
       <div className="max-w-5xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-12 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-4 backdrop-blur-sm">
-            <Briefcase className="w-4 h-4 text-[#ffd700]" />
-            <span className="text-xs font-bold tracking-wider text-white/80 uppercase">Management</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.1)] mb-4 backdrop-blur-sm">
+            <Briefcase className="w-4 h-4 text-[var(--as-accent)]" />
+            <span className="text-xs font-bold tracking-wider text-[var(--as-text-secondary)] uppercase">Management</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50 tracking-tight mb-4">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[var(--as-text)] to-[rgb(var(--as-fg-rgb)/0.5)] tracking-tight mb-4">
             Booking Offers
           </h1>
-          <p className="text-lg text-white/50 max-w-2xl leading-relaxed">
+          <p className="text-lg text-[var(--as-text-muted)] max-w-2xl leading-relaxed">
             {isHirerOrAgency
               ? "Track and manage offers you've sent to talent. Keep your productions moving forward."
               : "Review and respond to booking offers from hirers and agencies. Secure your next big role."}
@@ -145,7 +145,7 @@ export default function BookingsPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mt-8">
             <div className="relative w-full max-w-md">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg className="w-5 h-5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 text-[var(--as-text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </div>
@@ -154,7 +154,7 @@ export default function BookingsPage() {
                 placeholder="Search offers by name, email, or role..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-[#ffd700]/50 focus:ring-1 focus:ring-[#ffd700]/50 transition-all text-sm"
+                className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[var(--as-surface-deep)] border border-[rgb(var(--as-fg-rgb)/0.18)] rounded-xl text-[var(--as-text)] placeholder-[var(--as-text-muted)] focus:outline-none focus:border-[var(--as-accent)]/50 focus:ring-1 focus:ring-[var(--as-accent)]/50 transition-all text-sm shadow-sm"
               />
             </div>
           </div>
@@ -184,8 +184,8 @@ export default function BookingsPage() {
                       const status = STATUS_CONFIG[offer.status];
                       const StatusIcon = status.icon;
                       return (
-                        <div key={offer.id} className="relative group rounded-3xl border border-white/10 bg-white/[0.02] overflow-hidden backdrop-blur-xl hover:bg-white/[0.04] hover:border-white/20 transition-all duration-500 shadow-lg hover:shadow-2xl">
-                          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                        <div key={offer.id} className="relative group rounded-3xl border border-[rgb(var(--as-fg-rgb)/0.15)] bg-white dark:bg-[var(--as-surface)] overflow-hidden hover:border-[rgb(var(--as-fg-rgb)/0.3)] transition-all duration-500 shadow-md hover:shadow-xl">
+                          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[rgb(var(--as-fg-rgb)/0.15)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                           <div className="p-6 md:p-8">
                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                               <div className="flex-1 space-y-5">
@@ -193,7 +193,7 @@ export default function BookingsPage() {
                                 <div className="flex items-start justify-between">
                                   <div>
                                     <div className="flex items-center gap-3 flex-wrap mb-2">
-                                      <h3 className="font-bold text-white text-xl md:text-2xl tracking-tight">
+                                      <h3 className="font-bold text-[var(--as-text)] text-xl md:text-2xl tracking-tight">
                                         {offer.opportunity_title || "Direct Booking"}
                                       </h3>
                                       <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${status.bg} ${status.color}`}>
@@ -201,7 +201,7 @@ export default function BookingsPage() {
                                         {status.label}
                                       </span>
                                     </div>
-                                    <div className="flex items-center gap-2 text-sm text-white/50 font-medium">
+                                    <div className="flex items-center gap-2 text-sm text-[var(--as-text-muted)] font-medium">
                                       <User className="w-4 h-4" />
                                       <span>From: {offer.from_user_email}</span>
                                     </div>
@@ -210,35 +210,35 @@ export default function BookingsPage() {
 
                                 {/* Details Grid */}
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/5 group-hover:bg-white/[0.05] transition-colors">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ffd700] to-[#d4af37] flex items-center justify-center shadow-[0_0_15px_rgba(255,215,0,0.2)]">
-                                      <DollarSign className="w-5 h-5 text-[#131314]" />
+                                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.12)] group-hover:bg-[rgb(var(--as-fg-rgb)/0.07)] transition-colors">
+                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--as-accent)] to-[#d4af37] flex items-center justify-center shadow-[0_0_15px_rgba(112,93,0,0.2)]">
+                                      <DollarSign className="w-5 h-5 text-[var(--as-bg)]" />
                                     </div>
                                     <div>
-                                      <p className="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-0.5">Amount</p>
-                                      <p className="text-sm font-bold text-white">{offer.amount} {offer.currency}</p>
+                                      <p className="text-[10px] text-[var(--as-text-muted)] font-bold uppercase tracking-wider mb-0.5">Amount</p>
+                                      <p className="text-sm font-bold text-[var(--as-text)]">{offer.amount} {offer.currency}</p>
                                     </div>
                                   </div>
                                   {offer.start_date && (
-                                    <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/5 group-hover:bg-white/[0.05] transition-colors">
-                                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ffd700]/20 to-[#d4af37]/10 flex items-center justify-center border border-[#ffd700]/20">
-                                        <Calendar className="w-5 h-5 text-[#ffd700]" />
+                                    <div className="flex items-center gap-3 p-3 rounded-2xl bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.12)] group-hover:bg-[rgb(var(--as-fg-rgb)/0.07)] transition-colors">
+                                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--as-accent)]/25 to-[#d4af37]/15 flex items-center justify-center border border-[var(--as-accent)]/30">
+                                        <Calendar className="w-5 h-5 text-[var(--as-accent)]" />
                                       </div>
                                       <div>
-                                        <p className="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-0.5">Dates</p>
-                                        <p className="text-sm font-bold text-white">
+                                        <p className="text-[10px] text-[var(--as-text-muted)] font-bold uppercase tracking-wider mb-0.5">Dates</p>
+                                        <p className="text-sm font-bold text-[var(--as-text)]">
                                           {offer.start_date} → {offer.end_date || "TBD"}
                                         </p>
                                       </div>
                                     </div>
                                   )}
-                                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/5 group-hover:bg-white/[0.05] transition-colors">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ffd700]/20 to-[#d4af37]/10 flex items-center justify-center border border-[#ffd700]/20">
-                                      <Clock className="w-5 h-5 text-[#ffd700]" />
+                                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.12)] group-hover:bg-[rgb(var(--as-fg-rgb)/0.07)] transition-colors">
+                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--as-accent)]/25 to-[#d4af37]/15 flex items-center justify-center border border-[var(--as-accent)]/30">
+                                      <Clock className="w-5 h-5 text-[var(--as-accent)]" />
                                     </div>
                                     <div>
-                                      <p className="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-0.5">Received</p>
-                                      <p className="text-sm font-bold text-white">
+                                      <p className="text-[10px] text-[var(--as-text-muted)] font-bold uppercase tracking-wider mb-0.5">Received</p>
+                                      <p className="text-sm font-bold text-[var(--as-text)]">
                                         {new Date(offer.created_at).toLocaleDateString()}
                                       </p>
                                     </div>
@@ -247,12 +247,12 @@ export default function BookingsPage() {
 
                                 {/* Message */}
                                 {offer.message && (
-                                  <div className="bg-black/40 rounded-2xl p-4 mt-2 border border-white/5">
+                                  <div className="bg-[rgb(var(--as-fg-rgb)/0.04)] rounded-2xl p-4 mt-2 border border-[rgb(var(--as-fg-rgb)/0.05)]">
                                     <div className="flex items-start gap-3">
-                                      <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0">
-                                        <MessageSquare className="w-4 h-4 text-white/40" />
+                                      <div className="w-8 h-8 rounded-full bg-[rgb(var(--as-fg-rgb)/0.05)] flex items-center justify-center shrink-0">
+                                        <MessageSquare className="w-4 h-4 text-[var(--as-text-muted)]" />
                                       </div>
-                                      <p className="text-sm text-white/70 italic leading-relaxed pt-1.5">
+                                      <p className="text-sm text-[var(--as-text-secondary)] italic leading-relaxed pt-1.5">
                                         "{offer.message}"
                                       </p>
                                     </div>
@@ -269,7 +269,7 @@ export default function BookingsPage() {
                                     className="as-btn-primary !py-2 !px-4 text-sm flex items-center gap-1"
                                   >
                                     {actionLoading === offer.id ? (
-                                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                      <div className="w-4 h-4 border-2 border-[rgb(var(--as-fg-rgb)/0.3)] border-t-[var(--as-primary-ink)] rounded-full animate-spin" />
                                     ) : (
                                       <Check className="w-3.5 h-3.5" />
                                     )}
@@ -311,15 +311,15 @@ export default function BookingsPage() {
                     const status = STATUS_CONFIG[offer.status];
                     const StatusIcon = status.icon;
                     return (
-                      <div key={offer.id} className="relative group rounded-3xl border border-white/10 bg-white/[0.02] overflow-hidden backdrop-blur-xl hover:bg-white/[0.04] hover:border-white/20 transition-all duration-500 shadow-lg hover:shadow-2xl">
-                        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div key={offer.id} className="relative group rounded-3xl border border-[rgb(var(--as-fg-rgb)/0.15)] bg-white dark:bg-[var(--as-surface)] overflow-hidden hover:border-[rgb(var(--as-fg-rgb)/0.3)] transition-all duration-500 shadow-md hover:shadow-xl">
+                        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[rgb(var(--as-fg-rgb)/0.15)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                         <div className="p-6 md:p-8">
                           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                             <div className="flex-1 space-y-5">
                               {/* Header */}
                               <div>
                                 <div className="flex items-center gap-3 flex-wrap mb-2">
-                                  <h3 className="font-bold text-white text-xl md:text-2xl tracking-tight">
+                                  <h3 className="font-bold text-[var(--as-text)] text-xl md:text-2xl tracking-tight">
                                     {offer.opportunity_title || "Direct Booking"}
                                   </h3>
                                   <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${status.bg} ${status.color}`}>
@@ -327,7 +327,7 @@ export default function BookingsPage() {
                                     {status.label}
                                   </span>
                                 </div>
-                                <div className="flex items-center gap-2 text-sm text-white/50 font-medium">
+                                <div className="flex items-center gap-2 text-sm text-[var(--as-text-muted)] font-medium">
                                   <User className="w-4 h-4" />
                                   <span>To: {offer.talent_name}</span>
                                 </div>
@@ -335,35 +335,35 @@ export default function BookingsPage() {
 
                               {/* Details Grid */}
                               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                                <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/5 group-hover:bg-white/[0.05] transition-colors">
-                                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ffd700] to-[#d4af37] flex items-center justify-center shadow-[0_0_15px_rgba(255,215,0,0.2)]">
-                                    <DollarSign className="w-5 h-5 text-[#131314]" />
+                                <div className="flex items-center gap-3 p-3 rounded-2xl bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.12)] group-hover:bg-[rgb(var(--as-fg-rgb)/0.07)] transition-colors">
+                                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--as-accent)] to-[#d4af37] flex items-center justify-center shadow-[0_0_15px_rgba(112,93,0,0.2)]">
+                                    <DollarSign className="w-5 h-5 text-[var(--as-bg)]" />
                                   </div>
                                   <div>
-                                    <p className="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-0.5">Amount</p>
-                                    <p className="text-sm font-bold text-white">{offer.amount} {offer.currency}</p>
+                                    <p className="text-[10px] text-[var(--as-text-muted)] font-bold uppercase tracking-wider mb-0.5">Amount</p>
+                                    <p className="text-sm font-bold text-[var(--as-text)]">{offer.amount} {offer.currency}</p>
                                   </div>
                                 </div>
                                 {offer.start_date && (
-                                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/5 group-hover:bg-white/[0.05] transition-colors">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ffd700]/20 to-[#d4af37]/10 flex items-center justify-center border border-[#ffd700]/20">
-                                      <Calendar className="w-5 h-5 text-[#ffd700]" />
+                                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.12)] group-hover:bg-[rgb(var(--as-fg-rgb)/0.07)] transition-colors">
+                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--as-accent)]/25 to-[#d4af37]/15 flex items-center justify-center border border-[var(--as-accent)]/30">
+                                      <Calendar className="w-5 h-5 text-[var(--as-accent)]" />
                                     </div>
                                     <div>
-                                      <p className="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-0.5">Dates</p>
-                                      <p className="text-sm font-bold text-white">
+                                      <p className="text-[10px] text-[var(--as-text-muted)] font-bold uppercase tracking-wider mb-0.5">Dates</p>
+                                      <p className="text-sm font-bold text-[var(--as-text)]">
                                         {offer.start_date} → {offer.end_date || "TBD"}
                                       </p>
                                     </div>
                                   </div>
                                 )}
-                                <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/5 group-hover:bg-white/[0.05] transition-colors">
-                                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ffd700]/20 to-[#d4af37]/10 flex items-center justify-center border border-[#ffd700]/20">
-                                    <Clock className="w-5 h-5 text-[#ffd700]" />
+                                <div className="flex items-center gap-3 p-3 rounded-2xl bg-[rgb(var(--as-fg-rgb)/0.05)] border border-[rgb(var(--as-fg-rgb)/0.12)] group-hover:bg-[rgb(var(--as-fg-rgb)/0.07)] transition-colors">
+                                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--as-accent)]/25 to-[#d4af37]/15 flex items-center justify-center border border-[var(--as-accent)]/30">
+                                    <Clock className="w-5 h-5 text-[var(--as-accent)]" />
                                   </div>
                                   <div>
-                                    <p className="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-0.5">Sent</p>
-                                    <p className="text-sm font-bold text-white">
+                                    <p className="text-[10px] text-[var(--as-text-muted)] font-bold uppercase tracking-wider mb-0.5">Sent</p>
+                                    <p className="text-sm font-bold text-[var(--as-text)]">
                                       {new Date(offer.created_at).toLocaleDateString()}
                                     </p>
                                   </div>
@@ -372,12 +372,12 @@ export default function BookingsPage() {
 
                               {/* Message */}
                               {offer.message && (
-                                <div className="bg-black/40 rounded-2xl p-4 mt-2 border border-white/5">
+                                <div className="bg-[rgb(var(--as-fg-rgb)/0.04)] rounded-2xl p-4 mt-2 border border-[rgb(var(--as-fg-rgb)/0.05)]">
                                   <div className="flex items-start gap-3">
-                                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0">
-                                      <MessageSquare className="w-4 h-4 text-white/40" />
+                                    <div className="w-8 h-8 rounded-full bg-[rgb(var(--as-fg-rgb)/0.05)] flex items-center justify-center shrink-0">
+                                      <MessageSquare className="w-4 h-4 text-[var(--as-text-muted)]" />
                                     </div>
-                                    <p className="text-sm text-white/70 italic leading-relaxed pt-1.5">
+                                    <p className="text-sm text-[var(--as-text-secondary)] italic leading-relaxed pt-1.5">
                                       "{offer.message}"
                                     </p>
                                   </div>

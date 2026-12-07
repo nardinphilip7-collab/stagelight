@@ -9,7 +9,7 @@ from .models import (
     CreditVerification, BookingOffer, Follow, SubscriptionTier, Report, Block,
     ArtistProfile, Credit, UnionAffiliation, SkillEntry, Reel, ReelStats, ReelLike, ReelComment, ArtStagePost,
     PostStats, PostLike, PostSave, LiveStream, LiveChatMessage, Duet, AvailabilityWindow, Event, EventTicket, Endorsement,
-    AuditionSlot, ApplicationAuditLog, CallbackRound,
+    AuditionSlot, ApplicationAuditLog, CallbackRound, CastingSession, CastingQueueEntry, CastingChatMessage,
 )
 
 
@@ -662,3 +662,43 @@ class BookingOfferSerializer(serializers.ModelSerializer):
                   'to_talent', 'talent_name', 'talent_avatar', 'amount', 'currency',
                   'message', 'start_date', 'end_date', 'status', 'created_at', 'updated_at')
         read_only_fields = ('id', 'from_user', 'status', 'created_at', 'updated_at')
+
+
+class CastingChatMessageSerializer(serializers.ModelSerializer):
+    user_name = serializers.SerializerMethodField()
+
+    def get_user_name(self, obj):
+        try:
+            t = obj.user.talents.first()
+            if t and t.name:
+                return t.name
+        except Exception:
+            pass
+        return obj.user.email.split('@')[0]
+
+    class Meta:
+        model = CastingChatMessage
+        fields = ('id', 'session', 'user', 'user_name', 'text', 'created_at')
+        read_only_fields = ('id', 'user', 'user_name', 'created_at')
+
+
+class CastingQueueEntrySerializer(serializers.ModelSerializer):
+    talent_name = serializers.CharField(source='talent.name', read_only=True)
+    talent_avatar = serializers.URLField(source='talent.avatar', read_only=True)
+    talent_category = serializers.CharField(source='talent.category', read_only=True)
+
+    class Meta:
+        model = CastingQueueEntry
+        fields = ('id', 'session', 'talent', 'talent_name', 'talent_avatar', 'talent_category', 'joined_at')
+        read_only_fields = ('id', 'joined_at')
+
+
+class CastingSessionSerializer(serializers.ModelSerializer):
+    opportunity_title = serializers.CharField(source='opportunity.title', read_only=True)
+    current_performer_name = serializers.CharField(source='current_performer.name', read_only=True, default='')
+    current_performer_avatar = serializers.URLField(source='current_performer.avatar', read_only=True, default='')
+
+    class Meta:
+        model = CastingSession
+        fields = ('id', 'opportunity', 'opportunity_title', 'is_active', 'current_performer', 'current_performer_name', 'current_performer_avatar', 'updated_at')
+        read_only_fields = ('id', 'updated_at')

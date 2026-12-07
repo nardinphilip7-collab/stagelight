@@ -48,8 +48,8 @@ export default function CinematicProfile({
   const name = talent.name || "Talent Name";
   const category = talent.category || "Creative Professional";
   const avatar = talent.avatar || null;
-  // Neutral dark gradient fallback — never present a stranger's photo as the user's cover.
-  const coverFallback = "linear-gradient(135deg, #1a1a1b 0%, #131314 45%, #0e0e0f 100%)";
+  // Neutral dark gradient fallback â€” never present a stranger's photo as the user's cover.
+  const coverFallback = "linear-gradient(135deg, #1a1a1b 0%, var(--as-bg) 45%, var(--as-surface-deep) 100%)";
   const coverBg = talent.cover_gradient && /^https?:\/\//.test(talent.cover_gradient) ? talent.cover_gradient : null;
   const bio = talent.bio || "No professional narrative provided yet.";
   
@@ -66,12 +66,12 @@ export default function CinematicProfile({
   return (
     <div className="font-[var(--font-outfit)] bg-[var(--color-surface-dim)] min-h-screen text-[var(--color-on-surface)] pb-20">
       
-      {/* ─── SECTION 1: CINEMATIC HERO ─── */}
+      {/* â”€â”€â”€ SECTION 1: CINEMATIC HERO â”€â”€â”€ */}
       <section className="relative h-[614px] md:h-[716px] flex items-end overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-[#0e0e0f]">
+        <div className="absolute inset-0 z-0 bg-[var(--as-surface-deep)]">
           {/* Same gradient found in login without the picture */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#ffd700]/10 blur-[120px] rounded-full pointer-events-none"></div>
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_30%,_rgba(255,215,0,0.05)_0%,_transparent_50%)]"></div>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--as-accent)]/10 blur-[120px] rounded-full pointer-events-none"></div>
+          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_30%,_rgba(112,93,0,0.05)_0%,_transparent_50%)]"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent" />
         </div>
         
@@ -86,16 +86,16 @@ export default function CinematicProfile({
           </div>
           
           <div className="flex-grow">
-            <h1 className="font-[var(--font-syne)] text-[40px] md:text-[64px] text-white mb-2 tracking-tight font-extrabold leading-tight">
+            <h1 className="font-[var(--font-display)] text-[40px] md:text-[64px] text-[var(--color-on-surface)] mb-2 tracking-tight font-extrabold leading-tight">
               {name}
             </h1>
-            <p className="font-[var(--font-syne)] text-[24px] md:text-[32px] font-bold text-[var(--color-primary-fixed)] mb-6">
+            <p className="font-[var(--font-display)] text-[24px] md:text-[32px] font-bold text-[var(--color-primary-fixed)] mb-6">
               {category} {talent.union_name ? `| ${talent.union_name}` : ""}
             </p>
             
             <div className="flex flex-wrap gap-4">
               {isOwner ? (
-                <Link href={`/profile/edit`} className="px-8 py-3 bg-[var(--color-primary-container)] text-[var(--color-on-primary-fixed)] font-bold rounded-lg hover:shadow-[0_0_20px_rgba(255,215,0,0.15)] transition-all active:scale-95 flex items-center gap-2">
+                <Link href={`/profile/edit`} className="px-8 py-3 bg-[var(--color-primary-container)] text-[var(--color-on-primary-fixed)] font-bold rounded-lg hover:shadow-[0_0_20px_rgba(112,93,0,0.15)] transition-all active:scale-95 flex items-center gap-2">
                   <Edit2 className="w-5 h-5" /> Edit Profile
                 </Link>
               ) : null}
@@ -111,12 +111,12 @@ export default function CinematicProfile({
                       </button>
                     </div>
                   ) : connectionStatus === 'PENDING' && !isIncomingConnection ? (
-                    <button onClick={() => setShowWithdrawConfirm(true)} disabled={connecting} className="px-8 py-3 bg-white/5 text-[var(--color-on-surface-variant)] border border-white/10 font-bold rounded-lg hover:bg-white/10 hover:text-white transition-all active:scale-95 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <button onClick={() => setShowWithdrawConfirm(true)} disabled={connecting} className="px-8 py-3 bg-[rgb(var(--as-fg-rgb)/0.05)] text-[var(--color-on-surface-variant)] border border-[rgb(var(--as-fg-rgb)/0.1)] font-bold rounded-lg hover:bg-[rgb(var(--as-fg-rgb)/0.1)] hover:text-[var(--color-on-surface)] transition-all active:scale-95 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                       <X className="w-5 h-5" /> Withdraw Request
                     </button>
                   ) : connectionStatus === 'ACCEPTED' ? (
                     <div className="flex gap-2">
-                      <Link href={`/messages?with=${talent.owner}&name=${encodeURIComponent(talent.name || '')}`} className="px-8 py-3 bg-[var(--color-primary-container)] text-[var(--color-on-primary-fixed)] font-bold rounded-lg hover:shadow-[0_0_20px_rgba(255,215,0,0.15)] transition-all active:scale-95 flex items-center gap-2">
+                      <Link href={`/messages?with=${talent.owner}&name=${encodeURIComponent(talent.name || '')}`} className="px-8 py-3 bg-[var(--color-primary-container)] text-[var(--color-on-primary-fixed)] font-bold rounded-lg hover:shadow-[0_0_20px_rgba(112,93,0,0.15)] transition-all active:scale-95 flex items-center gap-2">
                         <Mail className="w-5 h-5" /> Message
                       </Link>
                       <span className="px-5 py-3 bg-[#4ade80]/15 text-[#4ade80] border border-[#4ade80]/40 font-bold rounded-lg flex items-center gap-2">
@@ -124,7 +124,7 @@ export default function CinematicProfile({
                       </span>
                     </div>
                   ) : (
-                    <button onClick={() => setShowConnectConfirm(true)} disabled={connecting || connectionStatus !== null || !talent.owner} className="px-8 py-3 bg-[#a80000] text-white font-bold rounded-lg border border-[#a80000] hover:bg-[#8b0000] transition-all active:scale-95 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <button onClick={() => setShowConnectConfirm(true)} disabled={connecting || connectionStatus !== null || !talent.owner} className="px-8 py-3 bg-[#ffd700] text-[#705e00] font-bold rounded-lg border border-[#ffd700] hover:bg-[#e9c400] transition-all active:scale-95 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                       {connectionStatus === 'PENDING' ? null : <UserPlus className="w-5 h-5" />}
                       {connectionStatus === 'PENDING' ? "Requested" : "Request Connection"}
                     </button>
@@ -139,23 +139,23 @@ export default function CinematicProfile({
 
       <div className="px-5 md:px-16 max-w-[1440px] mx-auto py-16 grid grid-cols-1 lg:grid-cols-12 gap-6">
         
-        {/* ─── MAIN COLUMN ─── */}
+        {/* â”€â”€â”€ MAIN COLUMN â”€â”€â”€ */}
         <div className="lg:col-span-8 flex flex-col gap-16">
           {children}
         </div>
 
-        {/* ─── SIDEBAR COLUMN ─── */}
+        {/* â”€â”€â”€ SIDEBAR COLUMN â”€â”€â”€ */}
         <div className="lg:col-span-4 flex flex-col gap-6">
           
           {/* Professional Stats */}
-          <section className="bg-[rgba(22,22,24,0.7)] backdrop-blur-[20px] border border-white/5 p-8 rounded-2xl flex flex-col gap-8">
+          <section className="bg-[var(--as-glass)] backdrop-blur-[20px] border border-[rgb(var(--as-fg-rgb)/0.05)] p-8 rounded-2xl flex flex-col gap-8">
             <div className="grid grid-cols-2 gap-4">
               <div className="p-4 rounded-xl bg-[var(--color-surface-container-low)] border border-[var(--color-outline-variant)]/10 text-center">
-                <p className="font-[var(--font-syne)] text-[64px] font-extrabold text-[var(--color-primary)] mb-1 leading-none">{productions}</p>
+                <p className="font-[var(--font-display)] text-[64px] font-extrabold text-[var(--color-primary)] mb-1 leading-none">{productions}</p>
                 <p className="font-semibold text-sm text-[var(--color-on-surface-variant)] uppercase tracking-widest">Productions</p>
               </div>
               <div className="p-4 rounded-xl bg-[var(--color-surface-container-low)] border border-[var(--color-outline-variant)]/10 text-center">
-                <p className="font-[var(--font-syne)] text-[64px] font-extrabold text-[var(--color-primary)] mb-1 leading-none">{rating}</p>
+                <p className="font-[var(--font-display)] text-[64px] font-extrabold text-[var(--color-primary)] mb-1 leading-none">{rating}</p>
                 <p className="font-semibold text-sm text-[var(--color-on-surface-variant)] uppercase tracking-widest">Talent Rating</p>
               </div>
             </div>
@@ -164,7 +164,7 @@ export default function CinematicProfile({
               <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-primary-container)]/10 border border-[var(--color-primary-container)]/20">
                 <div className="flex items-center gap-3">
                   <Verified className="w-6 h-6 text-[var(--color-primary-container)]" />
-                  <span className="font-bold text-white">Verified Profile</span>
+                  <span className="font-bold text-[var(--color-on-surface)]">Verified Profile</span>
                 </div>
                 <span className="font-semibold text-sm text-[var(--color-primary)]">Active</span>
               </div>
@@ -175,23 +175,23 @@ export default function CinematicProfile({
               <div className="flex flex-col gap-3">
                 <div className="flex justify-between">
                   <span className="text-[var(--color-on-surface-variant)]">Height</span>
-                  <span className="text-white">{height}</span>
+                  <span className="text-[var(--color-on-surface)]">{height}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--color-on-surface-variant)]">Hair</span>
-                  <span className="text-white">{hair}</span>
+                  <span className="text-[var(--color-on-surface)]">{hair}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--color-on-surface-variant)]">Eyes</span>
-                  <span className="text-white">{eyes}</span>
+                  <span className="text-[var(--color-on-surface)]">{eyes}</span>
                 </div>
               </div>
             </div>
           </section>
 
           {/* Endorsements */}
-          <section className="bg-[rgba(22,22,24,0.7)] backdrop-blur-[20px] border border-white/5 p-8 rounded-2xl">
-            <h3 className="font-[var(--font-syne)] text-[32px] font-bold text-white mb-6">Industry Endorsements</h3>
+          <section className="bg-[var(--as-glass)] backdrop-blur-[20px] border border-[rgb(var(--as-fg-rgb)/0.05)] p-8 rounded-2xl">
+            <h3 className="font-[var(--font-display)] text-[32px] font-bold text-[var(--color-on-surface)] mb-6">Industry Endorsements</h3>
             <div className="flex flex-col gap-6">
               {endorsements.length === 0 ? (
                 <p className="text-[var(--color-on-surface-variant)] text-sm">No endorsements yet.</p>
@@ -206,7 +206,7 @@ export default function CinematicProfile({
                       )}
                     </div>
                     <div>
-                      <p className="text-white font-bold">{e.author_name}</p>
+                      <p className="text-[var(--color-on-surface)] font-bold">{e.author_name}</p>
                       <p className="font-semibold text-sm text-[var(--color-primary)] mb-2 italic">{e.author_role || "Industry Professional"}</p>
                       <p className="text-[16px] text-[var(--color-on-surface-variant)] line-clamp-3">"{e.text}"</p>
                     </div>
@@ -215,15 +215,15 @@ export default function CinematicProfile({
               )}
             </div>
             {endorsements.length > 3 && (
-              <button className="w-full mt-8 py-3 border border-[var(--color-outline-variant)]/30 text-white font-semibold text-sm rounded-lg hover:bg-white/5 transition-all">
+              <button className="w-full mt-8 py-3 border border-[var(--color-outline-variant)]/30 text-[var(--color-on-surface)] font-semibold text-sm rounded-lg hover:bg-[rgb(var(--as-fg-rgb)/0.05)] transition-all">
                 View All {endorsements.length} Endorsements
               </button>
             )}
           </section>
 
           {/* Booking & Management */}
-          <section className="bg-[rgba(22,22,24,0.7)] backdrop-blur-[20px] border border-white/5 p-8 rounded-2xl bg-gradient-to-br from-[var(--color-surface-container-high)] to-[var(--color-surface)]">
-            <h3 className="font-[var(--font-syne)] text-[32px] font-bold text-white mb-6">Booking &amp; Management</h3>
+          <section className="bg-[var(--as-glass)] backdrop-blur-[20px] border border-[rgb(var(--as-fg-rgb)/0.05)] p-8 rounded-2xl bg-gradient-to-br from-[var(--color-surface-container-high)] to-[var(--color-surface)]">
+            <h3 className="font-[var(--font-display)] text-[32px] font-bold text-[var(--color-on-surface)] mb-6">Booking &amp; Management</h3>
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-3 text-[var(--color-on-surface-variant)]">
                 <Building2 className="w-5 h-5 text-[var(--color-primary)]" />
@@ -236,7 +236,7 @@ export default function CinematicProfile({
               {Object.entries(talent.social_links || {}).map(([platform, url]) => (
                 <div key={platform} className="flex items-center gap-3 text-[var(--color-on-surface-variant)]">
                   <Globe className="w-5 h-5 text-[var(--color-primary)]" />
-                  <a href={url as string} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  <a href={url as string} target="_blank" rel="noreferrer" className="hover:text-[var(--color-on-surface)] transition-colors">
                     {String(url).replace(/^https?:\/\//, '')}
                   </a>
                 </div>
@@ -250,13 +250,13 @@ export default function CinematicProfile({
       {/* Confirmation Modals */}
       {showConnectConfirm && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-          <div className="relative w-full max-w-sm bg-[#201f20]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-6 shadow-2xl">
-            <h3 className="font-[var(--font-syne)] text-[#fff6df] text-xl font-bold mb-2">Send Connection Request</h3>
-            <p className="text-[#d0c6ab] font-outfit text-sm mb-6">Are you sure you want to connect with {name}?</p>
+          <div className="relative w-full max-w-sm bg-[var(--as-surface-2)]/90 backdrop-blur-2xl border border-[rgb(var(--as-fg-rgb)/0.1)] rounded-2xl p-6 shadow-2xl">
+            <h3 className="font-[var(--font-display)] text-[var(--as-text)] text-xl font-bold mb-2">Send Connection Request</h3>
+            <p className="text-[var(--as-text-secondary)] font-outfit text-sm mb-6">Are you sure you want to connect with {name}?</p>
             <div className="flex gap-3">
               <button 
                 onClick={() => setShowConnectConfirm(false)}
-                className="flex-1 py-2.5 rounded-full border border-white/10 text-[#d0c6ab] hover:text-[#fff6df] hover:bg-white/5 transition-all font-outfit text-sm font-semibold"
+                className="flex-1 py-2.5 rounded-full border border-[rgb(var(--as-fg-rgb)/0.1)] text-[var(--as-text-secondary)] hover:text-[var(--as-text)] hover:bg-[rgb(var(--as-fg-rgb)/0.05)] transition-all font-outfit text-sm font-semibold"
               >
                 Cancel
               </button>
@@ -265,7 +265,7 @@ export default function CinematicProfile({
                   setShowConnectConfirm(false);
                   if (onConnect) onConnect();
                 }}
-                className="flex-1 py-2.5 rounded-full bg-[#a80000] text-white hover:brightness-110 transition-all font-outfit text-sm font-semibold shadow-lg shadow-[#a80000]/20"
+                className="flex-1 py-2.5 rounded-full bg-[#ffd700] text-[#705e00] hover:brightness-110 transition-all font-outfit text-sm font-semibold shadow-lg shadow-[#ffd700]/20"
               >
                 Connect
               </button>
@@ -276,13 +276,13 @@ export default function CinematicProfile({
 
       {showWithdrawConfirm && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-          <div className="relative w-full max-w-sm bg-[#201f20]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-6 shadow-2xl">
-            <h3 className="font-[var(--font-syne)] text-[#fff6df] text-xl font-bold mb-2">Withdraw Request</h3>
-            <p className="text-[#d0c6ab] font-outfit text-sm mb-6">Are you sure you want to withdraw this connection request? This action cannot be undone.</p>
+          <div className="relative w-full max-w-sm bg-[var(--as-surface-2)]/90 backdrop-blur-2xl border border-[rgb(var(--as-fg-rgb)/0.1)] rounded-2xl p-6 shadow-2xl">
+            <h3 className="font-[var(--font-display)] text-[var(--as-text)] text-xl font-bold mb-2">Withdraw Request</h3>
+            <p className="text-[var(--as-text-secondary)] font-outfit text-sm mb-6">Are you sure you want to withdraw this connection request? This action cannot be undone.</p>
             <div className="flex gap-3">
               <button 
                 onClick={() => setShowWithdrawConfirm(false)}
-                className="flex-1 py-2.5 rounded-full border border-white/10 text-[#d0c6ab] hover:text-[#fff6df] hover:bg-white/5 transition-all font-outfit text-sm font-semibold"
+                className="flex-1 py-2.5 rounded-full border border-[rgb(var(--as-fg-rgb)/0.1)] text-[var(--as-text-secondary)] hover:text-[var(--as-text)] hover:bg-[rgb(var(--as-fg-rgb)/0.05)] transition-all font-outfit text-sm font-semibold"
               >
                 Cancel
               </button>
